@@ -375,6 +375,25 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 .personal-practice-table th .anno{margin-left:4px}
 .personal-practice-table td .tag{margin-left:0}
 @media(max-width:760px){.personal-student-control{flex-basis:150px}}
+
+/* Compact read-only selection summary with expandable curriculum hierarchy. */
+.student-details-range{flex-wrap:nowrap;max-width:100%;margin-left:auto}
+.student-range-details{position:relative;min-width:0;max-width:min(360px,55vw)}
+.student-range-details summary{list-style:none;display:flex;align-items:center;gap:9px;background:#f0f6f2;color:#42604e;border:1px solid transparent;border-radius:6px;padding:5px 10px;cursor:pointer;min-width:0}
+.student-range-details summary::-webkit-details-marker{display:none}
+.student-details-range .student-range-details #studentDetailsScope{padding:0;background:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.student-range-chevron{color:#6a8d78;flex:none;font-size:16px;line-height:1}
+.student-range-details[open] summary{border-color:#a8d5b9}
+.student-range-details[open] .student-range-chevron{transform:rotate(180deg)}
+.student-range-popup{position:absolute;right:0;top:calc(100% + 8px);width:min(350px,82vw);z-index:15;background:#fff;border:1px solid #dfe9e2;border-radius:9px;box-shadow:0 8px 26px #244d3520;padding:13px 15px}
+.student-range-popup-head{display:flex;align-items:center;justify-content:space-between;color:#31483a;padding-bottom:9px;border-bottom:1px solid #edf1ee}
+.student-range-popup-head button{border:0;background:none;color:#829087;font-size:20px;padding:0 4px}
+.student-range-list{max-height:290px;overflow:auto;padding-top:6px;overscroll-behavior:contain}
+.student-range-group{padding:9px 0;border-bottom:1px solid #f0f3f1}
+.student-range-group:last-child{border-bottom:0}
+.student-range-group-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px;color:#35473b;overflow-wrap:anywhere}
+.student-range-group-title .student-range-full{font-size:11px;font-weight:400;background:#eaf6ee;color:#4d9868;padding:2px 6px;border-radius:4px;flex:none}
+.student-range-item{font-size:13px;color:#58675e;margin:7px 0 0 12px;padding-left:10px;border-left:2px solid #d9e8dd;overflow-wrap:anywhere}
 </style></head><body><div class="shell">
 <header class="top" id="reportHeader"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
 
@@ -385,7 +404,7 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 <section class="panel report-result" hidden><div class="section-head"><h2>学习详情</h2><div class="legend" id="legend"></div></div><div class="table-wrap"><table><thead><tr><th>知识点名称<span id="a11"></span></th><th>班级掌握度<span id="a12"></span><button class="sort" id="sort" aria-label="切换班级掌握度排序">▲▼</button></th><th>已评估人数<span id="a15"></span></th><th>累计练习题次<span id="a16"></span></th></tr></thead><tbody id="pointRows"></tbody></table></div><div class="foot">数据更新时间：2026-12-22 凌晨（模拟）<span id="a18"></span></div></section>
 </main><section id="studentDetailsPage" class="student-details-page" hidden>
 <header class="top student-details-top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><div class="student-details-nav"><button type="button" id="studentDetailsBack">❮ 返回</button><button type="button" id="studentDetailsClose">关闭</button></div><h1 id="studentDetailsTitle"></h1></header>
-<main class="student-details-main"><section class="panel student-details-table-panel"><div class="student-details-heading"><div class="student-details-heading-title"><h2>学生知识点掌握度详情</h2><span id="a29"></span></div><div class="student-details-range"><span class="student-range-label">章节范围</span><span id="studentDetailsScope"></span></div></div><div class="table-wrap student-details-table-wrap"><table class="student-details-table"><thead><tr><th>姓名<span id="a31"></span></th><th>已评估知识点<span id="a32"></span></th><th>整体掌握等级<span id="a33"></span></th><th>精通<span id="a34"></span></th><th>熟练掌握<span id="a35"></span></th><th>基本掌握<span id="a36"></span></th><th>初步掌握<span id="a37"></span></th><th>未掌握<span id="a38"></span></th><th>红花累计数量<span id="a39"></span></th><th>操作<span id="a40"></span><span id="a41"></span></th></tr></thead><tbody id="studentDetailsRows"></tbody></table></div></section></main>
+<main class="student-details-main"><section class="panel student-details-table-panel"><div class="student-details-heading"><div class="student-details-heading-title"><h2>学生知识点掌握度详情</h2><span id="a29"></span></div><div class="student-details-range"><span class="student-range-label">章节范围</span><details class="student-range-details" id="studentRangeDetails"><summary aria-label="查看已选章节范围"><span id="studentDetailsScope"></span><span class="student-range-chevron" aria-hidden="true">⌄</span></summary><div class="student-range-popup"><div class="student-range-popup-head"><strong>已选范围</strong><button type="button" id="studentRangeClose" aria-label="关闭章节范围">×</button></div><div id="studentRangeList" class="student-range-list"></div></div></details></div></div><div class="table-wrap student-details-table-wrap"><table class="student-details-table"><thead><tr><th>姓名<span id="a31"></span></th><th>已评估知识点<span id="a32"></span></th><th>整体掌握等级<span id="a33"></span></th><th>精通<span id="a34"></span></th><th>熟练掌握<span id="a35"></span></th><th>基本掌握<span id="a36"></span></th><th>初步掌握<span id="a37"></span></th><th>未掌握<span id="a38"></span></th><th>红花累计数量<span id="a39"></span></th><th>操作<span id="a40"></span><span id="a41"></span></th></tr></thead><tbody id="studentDetailsRows"></tbody></table></div></section></main>
 </section>
 <section id="personalReportPage" class="student-details-page personal-report-page" hidden>
 <header class="top student-details-top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><div class="student-details-nav"><button type="button" id="personalReportBack">❮ 返回</button><button type="button" id="personalReportClose">关闭</button></div><h1>学生个人报告</h1></header>
@@ -889,7 +908,8 @@ function explain(id){
  ['数据来源','当前班级学生名单、整体已评估人数（字段05）、学生个人整体掌握等级（字段10）、教材章节及小节标识、奖扣系统操作记录。学生端掌握度统一纳入自适应学习与作业系统的相关学习结果，教师端复用其计算结果，不额外计算掌握度。原型暂以浏览器本地记录模拟，不实际发放小红花。']
  ]},
  '29':{title:'学生知识点掌握度详情页面',sections:[
- ['显示说明','页面顶部仅显示当前班级名称。表格上方统一展示学生知识点掌握度详情标题及章节范围，包含多选范围，不单独占用一个卡片。列表展示当前班级全部学生，每名学生一行，包括尚未形成整体评估结果的学生。'],
+ ['显示说明','页面顶部仅显示当前班级名称。表格上方左侧展示学生知识点掌握度详情标题，右侧展示所选章节范围摘要，不单独占用一个卡片。列表展示当前班级全部学生，每名学生一行，包括尚未形成整体评估结果的学生。'],
+ ['章节范围','单个完整章节或单个小节直接显示名称；多选时显示已选章节及小节数量，例如已选2个章节、3个小节。完整章节按1个章节统计，不重复计算其下小节；手动勾选整章全部小节视为完整章节。点击摘要展开按教材目录顺序分组的已选范围，完整章节标记整章，部分选择仅列出对应小节。展开内容仅供查看，不支持更改原筛选条件。'],
  ['排序规则','已形成整体评估结果的学生按个人整体掌握度原始数值降序排列，尚未形成整体评估结果的学生排在其后；相同数值及未评估学生保持原名单顺序。不展示序号列及个人整体掌握度具体数值。'],
  ['操作说明','点击成绩概况的查看详情进入独立页面。沿用上一页的班级、教材版本及章节选择，不新增筛选条件。返回或关闭恢复原报告及筛选结果。'],
  ['数据来源','上一页筛选条件、乐课网班级信息及学生名单、配置后台教材目录及知识点绑定关系、学生端掌握度计算结果。']
@@ -1062,12 +1082,42 @@ function renderStudentDetailsRows(){
    return '<tr><td>'+row.name+'</td><td>'+row.n+'/'+keys.length+'</td><td>'+(row.band===null?'<span class="student-no-level">暂无整体评估结果</span>':'<span class="student-level" style="color:'+levels[row.band].color+'">'+levels[row.band].name+'</span>')+'</td>'+counts.map(c=>'<td>'+(evaluated?c:'—')+'</td>').join('')+'<td>'+studentFlowerTotal(row.id)+'</td><td><div class="student-row-actions">'+personal+'<button type="button" class="student-action" data-detail-action="奖扣红花" data-student-id="'+row.id+'" '+(done?'disabled':'')+'>'+(done?'已奖扣':'奖扣红花')+'</button></div></td></tr>';
  }).join('')||'<tr><td colspan="10" class="empty">暂无学生</td></tr>';
 }
+function summarizeStudentRange(chapters,ids){
+ const selected=new Set(ids),groups=[];
+ for(const chapter of chapters){
+   const chosen=chapter.children.filter(c=>selected.has(c.id));
+   if(!chosen.length)continue;
+   const full=chosen.length===chapter.children.length;
+   groups.push({name:chapter.name,full,children:full?[]:chosen.map(c=>c.name)});
+ }
+ const chapterCount=groups.filter(g=>g.full).length,sectionCount=groups.reduce((n,g)=>n+g.children.length,0);
+ const count=chapterCount+sectionCount;
+ const summary=count===1?(chapterCount?groups[0].name:groups[0].children[0]):[chapterCount?'已选 '+chapterCount+' 个章节':'',sectionCount?(chapterCount?sectionCount+' 个小节':'已选 '+sectionCount+' 个小节'):''].filter(Boolean).join('、');
+ return {groups,summary:summary||'—'};
+}
+function renderStudentRange(){
+ const range=summarizeStudentRange(currentChapters(),state.selected);
+ $('studentDetailsScope').textContent=range.summary;
+ $('studentRangeDetails').open=false;
+ const list=$('studentRangeList');list.replaceChildren();
+ range.groups.forEach(group=>{
+   const block=document.createElement('div');block.className='student-range-group';
+   const title=document.createElement('div');title.className='student-range-group-title';title.textContent=group.name;
+   block.appendChild(title);
+   if(group.full){const full=document.createElement('span');full.className='student-range-full';full.textContent='整章';title.appendChild(full);}
+   else group.children.forEach(name=>{const item=document.createElement('div');item.className='student-range-item';item.textContent=name;block.appendChild(item);});
+   list.appendChild(block);
+ });
+}
+$('studentRangeClose').addEventListener('click',()=>{$('studentRangeDetails').open=false;});
+document.addEventListener('click',e=>{const el=$('studentRangeDetails');if(el.open&&!el.contains(e.target))el.open=false;});
+document.addEventListener('keydown',e=>{const el=$('studentRangeDetails');if(e.key==='Escape'&&el.open){el.open=false;el.querySelector('summary').focus();}});
 function openStudentDetails(){
  const r=state.report;if(!r)return;
  closePop();closeScope();
  const className=teachingAssignments.find(t=>t.subject===state.subject)?.classes.find(c=>c.id===state.cls)?.name||'';
  $('studentDetailsTitle').textContent=className;
- $('studentDetailsScope').textContent=selectionLabel(state.subject,state.selected);
+ renderStudentRange();
  [29,31,32,33,34,35,36,37,38,39,40,41].forEach(id=>$('a'+id).innerHTML=ann(String(id)));
  renderStudentDetailsRows();
  const shell=document.querySelector('.shell');reportScrollBeforeDetails=shell.scrollTop||window.scrollY;
@@ -1103,6 +1153,7 @@ $('individualRewardConfirm').addEventListener('click',()=>{
  $('individualRewardDialog').close();renderStudentDetailsRows();
 });
 function closeStudentDetails(){
+ $('studentRangeDetails').open=false;
  closePop();
  $('studentDetailsPage').hidden=true;$('reportHeader').hidden=false;$('reportMain').hidden=false;
  const shell=document.querySelector('.shell');shell.scrollTop=reportScrollBeforeDetails;
@@ -1146,6 +1197,7 @@ function renderPersonalReport(){
 }
 function openPersonalReport(id){
  if(!personalEligibleRows().some(s=>s.id===id))return;
+ $('studentRangeDetails').open=false;
  closePop();personalStudentId=id;personalFocusKey=null;
  const shell=document.querySelector('.shell');detailsScrollBeforePersonal=shell.scrollTop||window.scrollY;
  $('studentDetailsPage').hidden=true;$('personalReportPage').hidden=false;
