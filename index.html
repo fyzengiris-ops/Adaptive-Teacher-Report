@@ -324,6 +324,25 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 .student-details-heading #a29{display:inline-flex;align-items:center;margin-left:-8px}
 .student-details-table th .anno{margin-left:3px;font-size:10px;min-width:19px}
 .student-details-table th{vertical-align:middle}
+
+/* Compact range header integrated into the table card. */
+.student-details-table-panel .student-details-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 15px;margin:0;flex-wrap:wrap}
+.student-details-heading-title{display:flex;align-items:center;gap:5px}
+.student-details-heading-title #a29{margin-left:0}
+.student-details-range{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.student-details-range .student-range-label{font-size:12px;color:#819087}
+.student-details-range #studentDetailsScope{font-size:14px;color:#42604e;background:#f0f6f2;border-radius:5px;padding:5px 10px}
+.student-details-table{min-width:920px!important}
+.individual-reward-dialog{width:min(600px,88vw)}
+.individual-reward-body{display:grid;gap:22px;padding:44px 37px;min-height:215px;align-content:center}
+.individual-reward-row{display:grid;grid-template-columns:46px repeat(3,minmax(0,1fr));align-items:center;gap:12px}
+.individual-reward-row>strong{font-size:17px;font-weight:500}
+.individual-reward-choice{display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;padding:3px 0;white-space:nowrap;font-size:19px}
+.individual-reward-choice .reward-flower{width:34px;height:34px}
+.individual-radio{display:grid;place-items:center;flex:none;width:25px;height:25px;border:1px solid #d6dcd8;border-radius:50%;color:white;font-size:17px}
+.individual-reward-choice[aria-checked=true] .individual-radio{background:#60ca90;border-color:#60ca90}
+.individual-reward-choice .positive{color:#61c78e}.individual-reward-choice .negative{color:#d73c52}
+@media(max-width:600px){.individual-reward-body{padding:28px 12px;gap:18px;min-height:180px}.individual-reward-row{grid-template-columns:36px repeat(3,minmax(0,1fr));gap:3px}.individual-reward-row>strong{font-size:14px}.individual-reward-choice{gap:3px;font-size:15px}.individual-reward-choice .reward-flower{width:25px;height:25px}.individual-radio{width:20px;height:20px;font-size:13px}}
 </style></head><body><div class="shell">
 <header class="top" id="reportHeader"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
 
@@ -334,8 +353,8 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 <section class="panel report-result" hidden><div class="section-head"><h2>学习详情</h2><div class="legend" id="legend"></div></div><div class="table-wrap"><table><thead><tr><th>知识点名称<span id="a11"></span></th><th>班级掌握度<span id="a12"></span><button class="sort" id="sort" aria-label="切换班级掌握度排序">▲▼</button></th><th>已评估人数<span id="a15"></span></th><th>累计练习题次<span id="a16"></span></th></tr></thead><tbody id="pointRows"></tbody></table></div><div class="foot">数据更新时间：2026-12-22 凌晨（模拟）<span id="a18"></span></div></section>
 </main><section id="studentDetailsPage" class="student-details-page" hidden>
 <header class="top student-details-top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><div class="student-details-nav"><button type="button" id="studentDetailsBack">❮ 返回</button><button type="button" id="studentDetailsClose">关闭</button></div><h1 id="studentDetailsTitle"></h1></header>
-<main class="student-details-main"><section class="panel student-details-heading"><h2>学生知识点掌握度详情</h2><span id="studentDetailsScope"></span><span id="a29"></span></section><section class="panel student-details-table-panel"><div class="table-wrap student-details-table-wrap"><table class="student-details-table"><thead><tr><th>序号<span id="a30"></span></th><th>姓名<span id="a31"></span></th><th>已评估知识点<span id="a32"></span></th><th>整体掌握等级<span id="a33"></span></th><th>精通<span id="a34"></span></th><th>熟练掌握<span id="a35"></span></th><th>基本掌握<span id="a36"></span></th><th>初步掌握<span id="a37"></span></th><th>未掌握<span id="a38"></span></th><th>红花累计数量<span id="a39"></span></th><th>操作<span id="a40"></span><span id="a41"></span></th></tr></thead><tbody id="studentDetailsRows"></tbody></table></div></section></main>
-</section></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><dialog class="reward-dialog" id="rewardDialog" aria-labelledby="rewardTitle"><div class="reward-head"><h2 id="rewardTitle">快速奖扣</h2></div><div class="reward-body" id="rewardOptions"></div><div class="reward-footer"><button type="button" id="rewardCancel">取消</button><button type="button" id="rewardConfirm">确定</button></div></dialog><div class="toast" id="toast" hidden></div>
+<main class="student-details-main"><section class="panel student-details-table-panel"><div class="student-details-heading"><div class="student-details-heading-title"><h2>学生知识点掌握度详情</h2><span id="a29"></span></div><div class="student-details-range"><span class="student-range-label">章节范围</span><span id="studentDetailsScope"></span></div></div><div class="table-wrap student-details-table-wrap"><table class="student-details-table"><thead><tr><th>姓名<span id="a31"></span></th><th>已评估知识点<span id="a32"></span></th><th>整体掌握等级<span id="a33"></span></th><th>精通<span id="a34"></span></th><th>熟练掌握<span id="a35"></span></th><th>基本掌握<span id="a36"></span></th><th>初步掌握<span id="a37"></span></th><th>未掌握<span id="a38"></span></th><th>红花累计数量<span id="a39"></span></th><th>操作<span id="a40"></span><span id="a41"></span></th></tr></thead><tbody id="studentDetailsRows"></tbody></table></div></section></main>
+</section></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><dialog class="reward-dialog" id="rewardDialog" aria-labelledby="rewardTitle"><div class="reward-head"><h2 id="rewardTitle">快速奖扣</h2></div><div class="reward-body" id="rewardOptions"></div><div class="reward-footer"><button type="button" id="rewardCancel">取消</button><button type="button" id="rewardConfirm">确定</button></div></dialog><dialog class="reward-dialog individual-reward-dialog" id="individualRewardDialog" aria-labelledby="individualRewardTitle"><div class="reward-head"><h2 id="individualRewardTitle">奖扣红花</h2></div><div class="individual-reward-body" id="individualRewardOptions"></div><div class="reward-footer"><button type="button" id="individualRewardCancel">取消</button><button type="button" id="individualRewardConfirm">确定</button></div></dialog><div class="toast" id="toast" hidden></div>
 <script>
 'use strict';
 function calculate(students, keys, attempts) {
@@ -832,14 +851,10 @@ function explain(id){
  ['数据来源','当前班级学生名单、整体已评估人数（字段05）、学生个人整体掌握等级（字段10）、教材章节及小节标识、奖扣系统操作记录。学生端掌握度统一纳入自适应学习与作业系统的相关学习结果，教师端复用其计算结果，不额外计算掌握度。原型暂以浏览器本地记录模拟，不实际发放小红花。']
  ]},
  '29':{title:'学生知识点掌握度详情页面',sections:[
- ['显示说明','页面顶部显示当前班级名称及数学学科；标题下显示进入页面时的所选章节或小节范围，包含多选范围。列表展示当前班级全部学生，每名学生一行，包括尚未形成整体评估结果的学生。'],
+ ['显示说明','页面顶部仅显示当前班级名称。表格上方统一展示学生知识点掌握度详情标题及章节范围，包含多选范围，不单独占用一个卡片。列表展示当前班级全部学生，每名学生一行，包括尚未形成整体评估结果的学生。'],
+ ['排序规则','已形成整体评估结果的学生按个人整体掌握度原始数值降序排列，尚未形成整体评估结果的学生排在其后；相同数值及未评估学生保持原名单顺序。不展示序号列及个人整体掌握度具体数值。'],
  ['操作说明','点击成绩概况的查看详情进入独立页面。沿用上一页的班级、教材版本及章节选择，不新增筛选条件。返回或关闭恢复原报告及筛选结果。'],
  ['数据来源','上一页筛选条件、乐课网班级信息及学生名单、配置后台教材目录及知识点绑定关系、学生端掌握度计算结果。']
- ]},
- '30':{title:'序号',sections:[
- ['显示说明','按当前表格展示顺序从1开始连续编号，每行递增1。序号不是学号。'],
- ['排序规则','当前原型沿用原详情弹窗排序：已形成整体评估结果的学生按个人整体掌握度原始数值降序排列，尚未形成整体评估结果的学生排在其后；相同数值及未评估学生保持原名单顺序。不直接展示个人整体掌握度具体数值。'],
- ['数据来源','当前班级名单及字段09个人整体掌握度。']
  ]},
  '31':{title:'姓名',sections:[
  ['显示说明','展示当前班级学生姓名，每名学生对应一行。按学生ID识别学生，同名学生分别展示。尚未形成整体评估结果的学生也展示。'],
@@ -862,55 +877,55 @@ function explain(id){
  ['计算公式','精通知识点数 = COUNT(该学生在当前所选范围内掌握度 ≥ 95%且 ≤ 100%的有效末级知识点)。','formula'],
  ['统计规则','等级区间：[95%，100%]。\n按学生单个知识点的原始有效掌握度划分等级，不使用班级掌握度或学生整体掌握等级。所选末级知识点按ID去重；尚无有效掌握度的知识点不参与统计。已有至少一个有效知识点但本等级无对应知识点时显示0；全部未评估时显示—。五档数量之和等于字段32的已评估知识点数（全部未评估时各档均显示—）。'],
  ['计算示例',r.rows[0]?r.rows[0].name+'：'+(r.rows[0].n?studentPointBands(r.rows[0],keys)[0]+'个':'—'):'暂无学生。'],
- ['数据来源',base+'、当前所选教材章节与末级知识点绑定关系、字段17掌握等级划分。']
+ ['数据来源','学生端已有各掌握等级知识点数量统计，正式系统可对接复用；多选时按当前范围内去重后的末级知识点及其最新掌握等级汇总，不直接相加可能重叠的目录统计。原型按模拟掌握度计算展示。']
  ]},
  '35':{title:'熟练掌握知识点数量',sections:[
  ['显示说明','展示该学生在当前所选范围内达到熟练掌握等级的末级知识点数量。'],
  ['计算公式','熟练掌握知识点数 = COUNT(该学生在当前所选范围内掌握度 ≥ 80%且小于95%的有效末级知识点)。','formula'],
  ['统计规则','等级区间：[80%，95%)。\n按学生单个知识点的原始有效掌握度划分等级，不使用班级掌握度或学生整体掌握等级。所选末级知识点按ID去重；尚无有效掌握度的知识点不参与统计。已有至少一个有效知识点但本等级无对应知识点时显示0；全部未评估时显示—。五档数量之和等于字段32的已评估知识点数（全部未评估时各档均显示—）。'],
  ['计算示例',r.rows[0]?r.rows[0].name+'：'+(r.rows[0].n?studentPointBands(r.rows[0],keys)[1]+'个':'—'):'暂无学生。'],
- ['数据来源',base+'、当前所选教材章节与末级知识点绑定关系、字段17掌握等级划分。']
+ ['数据来源','学生端已有各掌握等级知识点数量统计，正式系统可对接复用；多选时按当前范围内去重后的末级知识点及其最新掌握等级汇总，不直接相加可能重叠的目录统计。原型按模拟掌握度计算展示。']
  ]},
  '36':{title:'基本掌握知识点数量',sections:[
  ['显示说明','展示该学生在当前所选范围内达到基本掌握等级的末级知识点数量。'],
  ['计算公式','基本掌握知识点数 = COUNT(该学生在当前所选范围内掌握度 ≥ 60%且小于80%的有效末级知识点)。','formula'],
  ['统计规则','等级区间：[60%，80%)。\n按学生单个知识点的原始有效掌握度划分等级，不使用班级掌握度或学生整体掌握等级。所选末级知识点按ID去重；尚无有效掌握度的知识点不参与统计。已有至少一个有效知识点但本等级无对应知识点时显示0；全部未评估时显示—。五档数量之和等于字段32的已评估知识点数（全部未评估时各档均显示—）。'],
  ['计算示例',r.rows[0]?r.rows[0].name+'：'+(r.rows[0].n?studentPointBands(r.rows[0],keys)[2]+'个':'—'):'暂无学生。'],
- ['数据来源',base+'、当前所选教材章节与末级知识点绑定关系、字段17掌握等级划分。']
+ ['数据来源','学生端已有各掌握等级知识点数量统计，正式系统可对接复用；多选时按当前范围内去重后的末级知识点及其最新掌握等级汇总，不直接相加可能重叠的目录统计。原型按模拟掌握度计算展示。']
  ]},
  '37':{title:'初步掌握知识点数量',sections:[
  ['显示说明','展示该学生在当前所选范围内达到初步掌握等级的末级知识点数量。'],
  ['计算公式','初步掌握知识点数 = COUNT(该学生在当前所选范围内掌握度 ≥ 40%且小于60%的有效末级知识点)。','formula'],
  ['统计规则','等级区间：[40%，60%)。\n按学生单个知识点的原始有效掌握度划分等级，不使用班级掌握度或学生整体掌握等级。所选末级知识点按ID去重；尚无有效掌握度的知识点不参与统计。已有至少一个有效知识点但本等级无对应知识点时显示0；全部未评估时显示—。五档数量之和等于字段32的已评估知识点数（全部未评估时各档均显示—）。'],
  ['计算示例',r.rows[0]?r.rows[0].name+'：'+(r.rows[0].n?studentPointBands(r.rows[0],keys)[3]+'个':'—'):'暂无学生。'],
- ['数据来源',base+'、当前所选教材章节与末级知识点绑定关系、字段17掌握等级划分。']
+ ['数据来源','学生端已有各掌握等级知识点数量统计，正式系统可对接复用；多选时按当前范围内去重后的末级知识点及其最新掌握等级汇总，不直接相加可能重叠的目录统计。原型按模拟掌握度计算展示。']
  ]},
  '38':{title:'未掌握知识点数量',sections:[
  ['显示说明','展示该学生在当前所选范围内达到未掌握等级的末级知识点数量。'],
  ['计算公式','未掌握知识点数 = COUNT(该学生在当前所选范围内掌握度 ≥ 0%且小于40%的有效末级知识点)。','formula'],
  ['统计规则','等级区间：[0%，40%)。\n按学生单个知识点的原始有效掌握度划分等级，不使用班级掌握度或学生整体掌握等级。所选末级知识点按ID去重；尚无有效掌握度的知识点不参与统计。已有至少一个有效知识点但本等级无对应知识点时显示0；全部未评估时显示—。五档数量之和等于字段32的已评估知识点数（全部未评估时各档均显示—）。'],
  ['计算示例',r.rows[0]?r.rows[0].name+'：'+(r.rows[0].n?studentPointBands(r.rows[0],keys)[4]+'个':'—'):'暂无学生。'],
- ['数据来源',base+'、当前所选教材章节与末级知识点绑定关系、字段17掌握等级划分。']
+ ['数据来源','学生端已有各掌握等级知识点数量统计，正式系统可对接复用；多选时按当前范围内去重后的末级知识点及其最新掌握等级汇总，不直接相加可能重叠的目录统计。原型按模拟掌握度计算展示。']
  ]},
  '39':{title:'红花累计数量',sections:[
- ['显示说明','展示该学生的红花累计数量；无相关记录时显示0。'],
- ['当前原型统计口径','累计当前班级、当前教材下该学生已确认的快速奖扣记录，不局限于当前所选章节；章节和小节独立奖扣产生的奖励分别计入。仅使用本地模拟记录。'],
- ['待确认','正式统计范围：按当前所选章节/小节、当前教材，还是其他业务范围累计；是否包含个人奖扣及其他渠道的红花，扣减记录是否以净值累计。','warn'],
- ['数据来源','原型为本地快速奖扣记录；正式数据需对接小红花奖扣系统，以确认后的统计口径获取。']
+ ['显示说明','仅展示该学生在自适应学习系统中由教师奖扣的红花累计数量，无记录显示0。'],
+ ['统计规则','累计该学生在自适应学习系统中的教师快速奖扣与个人奖扣记录，奖励增加、扣除减少，显示净累计数量，可为负数。不包含作业系统等其他系统或非教师奖扣渠道的红花；不因当前所选章节、小节或教材切换而改变统计范围。'],
+ ['数据来源','自适应学习系统教师奖扣红花记录及学生ID；原型仅累计本地快速奖扣和个人奖扣模拟记录。']
  ]},
  '40':{title:'个人报告',sections:[
- ['显示说明','操作列展示个人报告入口。当前原型中，学生在当前所选范围内至少有一个已评估知识点时入口可点击；全部未评估时入口置灰。'],
- ['操作说明','当前仅保留入口，点击提示业务待确认，不实际跳转。'],
- ['待确认','个人报告的进入条件是否需要全部评估完成；具体目标页面、字段展示及交互。','warn'],
- ['数据来源','当前学生ID、班级ID、教材版本ID、所选章节或小节及学生掌握度结果。']
+ ['显示条件','仅在当前所选范围为单个完整章节或单个小节时展示个人报告入口。多个章节、多个部分小节或章节与小节混合选择时，不显示入口。手动勾选某章全部小节按完整章节处理。'],
+ ['可操作条件','该学生在当前所选范围内的全部末级知识点均已形成有效掌握度，即已形成个人整体评估结果时，入口可点击；否则置灰不可点击。仅判断当前学生，不要求班级全员评估完成。'],
+ ['操作说明','进入对应学生、当前章节或小节的个人报告。原型当前仅保留入口，具体目标页面尚未提供。'],
+ ['待确认','个人报告具体页面及字段展示。','warn'],
+ ['数据来源','当前学生ID、班级ID、教材版本ID、章节或小节ID及学生端掌握度结果。']
  ]},
  '41':{title:'奖扣红花',sections:[
- ['显示说明','操作列展示针对单个学生的奖扣红花入口，当前原型所有学生均显示该入口。'],
- ['操作说明','当前仅保留入口，点击提示业务待确认，不实际发放或扣减小红花。'],
- ['待确认','个人奖扣弹窗、可操作条件、奖扣数量、是否允许重复操作，以及与字段28快速奖扣的关系及对字段39的影响。','warn'],
- ['数据来源','当前班级学生ID及小红花奖扣系统；具体对接口径待确认。']
+ ['显示说明','当前详情页所有学生均展示奖扣红花入口，不限制个人或全班是否完成评估；多选范围仍可操作。'],
+ ['操作说明','点击奖扣红花，弹窗标题显示奖扣红花-学生姓名；奖励：+1、+2、+3朵；扣除：-1、-2、-3朵。六个选项互斥，默认选中+1。点击取消或关闭不记录；点击确定后记录本次奖扣、关闭弹窗，同步更新红花累计数量（字段39）。'],
+ ['操作限制','个人奖扣与快速奖扣独立记录；快速奖扣后仍可以单独进行个人奖扣。个人奖扣完成后，本次范围内该学生的入口置灰显示已奖扣，不允许重复操作。'],
+ ['原型口径','暂按学生ID、班级、教材及当前所选目录范围（单章节/小节或多选组合）独立记忆个人奖扣状态，切换其他范围可另行操作。不同范围之间的个人奖扣限制如有需要可进一步明确。'],
+ ['数据来源','当前班级学生ID、所选目录范围、自适应学习系统教师个人奖扣记录；原型使用本地模拟记录，不实际发放红花。']
  ]}
-
 
  };return fields[id];
 }
@@ -935,38 +950,82 @@ function studentPointBands(student,keys){
  }
  return counts;
 }
-// Only confirmed local prototype quick-award records are available.
-// The final red-flower accounting scope is not yet confirmed.
+// The demo contains only teacher-originated adaptive-learning awards.
+const individualRewardStorageKey='adaptive-teacher-report.individual-rewards.v1';
+let individualRewardRecords={};
+try{const saved=JSON.parse(localStorage.getItem(individualRewardStorageKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))individualRewardRecords=saved;}catch(e){}
+function individualRewardKey(studentId){
+ // Independent of quick awards; one manual award per student and selected directory scope.
+ const scope=resolveRewardScope(currentChapters(),state.selected);
+ const identity=scope?[scope.dimension,scope.id]:['selection',[...new Set(state.selected)].sort()];
+ return JSON.stringify([state.subject,state.cls,state.book,...identity,studentId]);
+}
 function studentFlowerTotal(studentId){
  let total=0;
  const seen=new Set();
  for(const [raw,record] of Object.entries(rewardRecords)){
    let key;try{key=JSON.parse(raw);}catch(e){continue;}
-   if(!Array.isArray(key)||key[0]!==state.subject||key[1]!==state.cls||key[2]!==state.book)continue;
-   const fingerprint=JSON.stringify([key.slice(0,3),record?.confirmedAt,record?.recipients]);
+   if(!Array.isArray(key)||!record)continue;
+   const fingerprint=JSON.stringify([key.slice(0,3),record.confirmedAt,record.recipients]);
    if(seen.has(fingerprint))continue;seen.add(fingerprint);
-   for(const item of record?.recipients||[])if(item.studentId===studentId&&Number.isFinite(item.amount))total+=item.amount;
+   for(const item of record.recipients||[])if(item.studentId===studentId&&Number.isFinite(item.amount))total+=item.amount;
+ }
+ for(const record of Object.values(individualRewardRecords)){
+   if(record?.studentId===studentId&&Number.isFinite(record.amount))total+=record.amount;
  }
  return total;
 }
-let reportScrollBeforeDetails=0;
+let reportScrollBeforeDetails=0,individualRewardStudent=null,individualRewardAmount=1;
+function renderStudentDetailsRows(){
+ const r=state.report;if(!r)return;
+ const keys=selectedKeys(state.selected),singleScope=Boolean(resolveRewardScope(currentChapters(),state.selected));
+ const list=[...r.rows].sort((a,b)=>(b.overall??-1)-(a.overall??-1));
+ $('studentDetailsRows').innerHTML=list.map(row=>{
+   const counts=studentPointBands(row,keys),evaluated=row.n>0,done=Boolean(individualRewardRecords[individualRewardKey(row.id)]);
+   const personal=singleScope?'<button type="button" class="student-action" data-detail-action="个人报告" data-student-id="'+row.id+'" '+(row.overall!==null?'':'disabled')+'>个人报告</button>':'';
+   return '<tr><td>'+row.name+'</td><td>'+row.n+'/'+keys.length+'</td><td>'+(row.band===null?'<span class="student-no-level">暂无整体评估结果</span>':'<span class="student-level" style="color:'+levels[row.band].color+'">'+levels[row.band].name+'</span>')+'</td>'+counts.map(c=>'<td>'+(evaluated?c:'—')+'</td>').join('')+'<td>'+studentFlowerTotal(row.id)+'</td><td><div class="student-row-actions">'+personal+'<button type="button" class="student-action" data-detail-action="奖扣红花" data-student-id="'+row.id+'" '+(done?'disabled':'')+'>'+(done?'已奖扣':'奖扣红花')+'</button></div></td></tr>';
+ }).join('')||'<tr><td colspan="10" class="empty">暂无学生</td></tr>';
+}
 function openStudentDetails(){
  const r=state.report;if(!r)return;
  closePop();closeScope();
- const keys=selectedKeys(state.selected),className=teachingAssignments.find(t=>t.subject===state.subject)?.classes.find(c=>c.id===state.cls)?.name||'';
- $('studentDetailsTitle').textContent=className+' | 数学';
- $('studentDetailsScope').textContent='（章节：'+selectionLabel(state.subject,state.selected)+'）';
- for(let id=29;id<=41;id++)$('a'+id).innerHTML=ann(String(id));
- const list=[...r.rows].sort((a,b)=>(b.overall??-1)-(a.overall??-1));
- $('studentDetailsRows').innerHTML=list.map((row,index)=>{
-   const counts=studentPointBands(row,keys);
-   const evaluated=row.n>0;
-   return '<tr><td>'+(index+1)+'</td><td>'+row.name+'</td><td>'+row.n+'/'+keys.length+'</td><td>'+(row.band===null?'<span class="student-no-level">暂无整体评估结果</span>':'<span class="student-level" style="color:'+levels[row.band].color+'">'+levels[row.band].name+'</span>')+'</td>'+counts.map(c=>'<td>'+(evaluated?c:'—')+'</td>').join('')+'<td>'+studentFlowerTotal(row.id)+'</td><td><div class="student-row-actions"><button type="button" class="student-action" data-detail-action="个人报告" data-student-id="'+row.id+'" '+(evaluated?'':'disabled')+'>个人报告</button><button type="button" class="student-action" data-detail-action="奖扣红花" data-student-id="'+row.id+'">奖扣红花</button></div></td></tr>';
- }).join('')||( '<tr><td colspan="11" class="empty">暂无学生</td></tr>');
+ const className=teachingAssignments.find(t=>t.subject===state.subject)?.classes.find(c=>c.id===state.cls)?.name||'';
+ $('studentDetailsTitle').textContent=className;
+ $('studentDetailsScope').textContent=selectionLabel(state.subject,state.selected);
+ [29,31,32,33,34,35,36,37,38,39,40,41].forEach(id=>$('a'+id).innerHTML=ann(String(id)));
+ renderStudentDetailsRows();
  const shell=document.querySelector('.shell');reportScrollBeforeDetails=shell.scrollTop||window.scrollY;
  $('reportHeader').hidden=true;$('reportMain').hidden=true;$('studentDetailsPage').hidden=false;
  shell.scrollTop=0;window.scrollTo(0,0);
 }
+function renderIndividualRewardOptions(){
+ $('individualRewardOptions').innerHTML=[[1,2,3],[-1,-2,-3]].map((amounts,i)=>'<div class="individual-reward-row"><strong>'+(i?'扣除':'奖励')+'</strong>'+amounts.map(amount=>'<button type="button" class="individual-reward-choice" data-individual-amount="'+amount+'" role="radio" aria-checked="'+(individualRewardAmount===amount)+'"><span class="individual-radio" aria-hidden="true">'+(individualRewardAmount===amount?'✓':'')+'</span>'+rewardFlower()+'<span class="'+(amount>0?'positive':'negative')+'">'+(amount>0?'+':'')+amount+'</span></button>').join('')+'</div>').join('');
+}
+function openIndividualReward(studentId){
+ const row=state.report?.rows.find(s=>s.id===studentId);
+ if(!row||individualRewardRecords[individualRewardKey(studentId)])return;
+ closePop();individualRewardStudent=studentId;individualRewardAmount=1;
+ $('individualRewardTitle').textContent='奖扣红花-'+row.name;
+ renderIndividualRewardOptions();$('individualRewardDialog').showModal();
+}
+$('individualRewardOptions').setAttribute('role','radiogroup');
+$('individualRewardOptions').setAttribute('aria-label','选择奖扣红花数量');
+$('individualRewardOptions').addEventListener('click',e=>{
+ const b=e.target.closest('[data-individual-amount]');if(!b)return;
+ const amount=Number(b.dataset.individualAmount);if(![1,2,3,-1,-2,-3].includes(amount))return;
+ individualRewardAmount=amount;renderIndividualRewardOptions();
+ $('individualRewardOptions').querySelector('[data-individual-amount="'+amount+'"]')?.focus();
+});
+$('individualRewardCancel').addEventListener('click',()=>$('individualRewardDialog').close());
+$('individualRewardDialog').addEventListener('close',()=>{individualRewardStudent=null;});
+$('individualRewardConfirm').addEventListener('click',()=>{
+ const studentId=individualRewardStudent,amount=individualRewardAmount;
+ if(!state.report?.rows.some(r=>r.id===studentId)||![1,2,3,-1,-2,-3].includes(amount))return;
+ const key=individualRewardKey(studentId);if(individualRewardRecords[key])return;
+ individualRewardRecords[key]={studentId,amount,confirmedAt:new Date().toISOString(),source:'自适应学习教师个人奖扣'};
+ try{localStorage.setItem(individualRewardStorageKey,JSON.stringify(individualRewardRecords));}catch(e){}
+ $('individualRewardDialog').close();renderStudentDetailsRows();
+});
 function closeStudentDetails(){
  closePop();
  $('studentDetailsPage').hidden=true;$('reportHeader').hidden=false;$('reportMain').hidden=false;
@@ -977,7 +1036,9 @@ $('studentDetailsBack').addEventListener('click',closeStudentDetails);
 $('studentDetailsClose').addEventListener('click',closeStudentDetails);
 $('studentDetailsRows').addEventListener('click',e=>{
  const b=e.target.closest('[data-detail-action]');if(!b||b.disabled)return;
- toast(b.dataset.detailAction+'：暂保留入口，具体业务待确认');
+ if(b.dataset.detailAction==='奖扣红花'){openIndividualReward(b.dataset.studentId);return;}
+ const row=state.report?.rows.find(s=>s.id===b.dataset.studentId);
+ if(resolveRewardScope(currentChapters(),state.selected)&&row&&row.overall!==null)toast('个人报告：目标页面待确认');
 });
 function showDetails(onlyIncomplete){closePop();const r=state.report;if(!r||(onlyIncomplete&&r.rows.every(s=>s.overall!==null)))return;const list=onlyIncomplete?r.rows.filter(s=>s.overall===null):[...r.rows].sort((a,b)=>(b.overall??-1)-(a.overall??-1));$('dialogTitle').textContent=onlyIncomplete?'尚未形成整体评估结果的学生':'学生整体掌握详情';$('detailAnno').innerHTML=onlyIncomplete?ann('26'):'';$('detailBody').innerHTML='<div class="table-wrap"><table><thead><tr><th>学生姓名</th><th>已评估知识点</th><th>个人整体掌握度</th><th>整体掌握等级</th></tr></thead><tbody>'+list.map(s=>'<tr><td>'+s.name+'</td><td>'+s.n+'/'+selectedKeys(state.selected).length+'</td><td>'+pct(s.overall)+'</td><td>'+(s.band===null?'暂无整体评估结果':levels[s.band].name)+'</td></tr>').join('')+'</tbody></table></div>'+(list.length?'':'<p class="empty">暂无学生</p>');$('details').showModal();}
 let toastTimer;function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2300);}
