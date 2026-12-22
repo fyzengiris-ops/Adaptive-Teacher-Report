@@ -367,6 +367,14 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 .personal-context-divider{width:1px;height:17px;align-self:center;background:#dfe6e1;flex-shrink:0}
 .personal-report-context .personal-report-scope{flex:1 1 220px}
 @media(max-width:760px){.personal-report-context{gap:5px 10px}.personal-report-class{font-size:14px}.personal-context-divider{display:none}.personal-report-context .personal-report-scope{flex-basis:100%}}
+
+.personal-student-control{display:flex;align-items:center;gap:6px;flex:0 0 205px;max-width:43%;min-width:0}
+.personal-student-control .personal-student-select{flex:1;max-width:none;min-width:0}
+.personal-report-context #a42,.personal-report-context #a43,.personal-student-control #a44{display:inline-flex;align-self:center;flex:none}
+.personal-graph-panel #a45{display:inline-flex;vertical-align:middle}
+.personal-practice-table th .anno{margin-left:4px}
+.personal-practice-table td .tag{margin-left:0}
+@media(max-width:760px){.personal-student-control{flex-basis:150px}}
 </style></head><body><div class="shell">
 <header class="top" id="reportHeader"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
 
@@ -381,9 +389,9 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 </section>
 <section id="personalReportPage" class="student-details-page personal-report-page" hidden>
 <header class="top student-details-top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><div class="student-details-nav"><button type="button" id="personalReportBack">❮ 返回</button><button type="button" id="personalReportClose">关闭</button></div><h1>学生个人报告</h1></header>
-<main class="personal-report-main"><section class="panel personal-report-filters"><div class="personal-report-context"><div class="personal-report-class"><strong>班级：</strong><span id="personalReportClass"></span></div><span class="personal-context-divider" aria-hidden="true"></span><div class="personal-report-scope"><strong>章节：</strong><span id="personalReportScope"></span></div></div><div class="personal-student-select"><select id="personalStudentSelect" aria-label="学生"></select></div></section>
-<section class="panel personal-graph-panel"><div class="section-head"><h2>知识图谱</h2></div><div class="focus-layout"><div class="graph-window" id="personalGraphWindow" tabindex="0" aria-label="个人章节知识图谱，支持横向滚动"><div class="graph-track" id="personalGraphTrack"></div></div></div><div class="graph-legend" id="personalGraphLegend"></div></section>
-<section class="panel personal-practice-panel"><div class="section-head"><h2>知识点练习详情</h2></div><div class="table-wrap"><table class="personal-practice-table"><thead><tr><th>知识点名称</th><th>个人掌握度</th><th>累计练习题数</th></tr></thead><tbody id="personalPracticeRows"></tbody></table></div></section></main></section></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><dialog class="reward-dialog" id="rewardDialog" aria-labelledby="rewardTitle"><div class="reward-head"><h2 id="rewardTitle">快速奖扣</h2></div><div class="reward-body" id="rewardOptions"></div><div class="reward-footer"><button type="button" id="rewardCancel">取消</button><button type="button" id="rewardConfirm">确定</button></div></dialog><dialog class="reward-dialog individual-reward-dialog" id="individualRewardDialog" aria-labelledby="individualRewardTitle"><div class="reward-head"><h2 id="individualRewardTitle">奖扣红花</h2></div><div class="individual-reward-body" id="individualRewardOptions"></div><div class="reward-footer"><button type="button" id="individualRewardCancel">取消</button><button type="button" id="individualRewardConfirm">确定</button></div></dialog><div class="toast" id="toast" hidden></div>
+<main class="personal-report-main"><section class="panel personal-report-filters"><div class="personal-report-context"><div class="personal-report-class"><strong>班级：</strong><span id="personalReportClass"></span><span id="a43"></span></div><span class="personal-context-divider" aria-hidden="true"></span><div class="personal-report-scope"><strong>章节：</strong><span id="personalReportScope"></span><span id="a42"></span></div></div><div class="personal-student-control"><div class="personal-student-select"><select id="personalStudentSelect" aria-label="学生"></select></div><span id="a44"></span></div></section>
+<section class="panel personal-graph-panel"><div class="section-head"><h2>知识图谱 <span id="a45"></span></h2></div><div class="focus-layout"><div class="graph-window" id="personalGraphWindow" tabindex="0" aria-label="个人章节知识图谱，支持横向滚动"><div class="graph-track" id="personalGraphTrack"></div></div></div><div class="graph-legend" id="personalGraphLegend"></div></section>
+<section class="panel personal-practice-panel"><div class="section-head"><h2>知识点练习详情</h2></div><div class="table-wrap"><table class="personal-practice-table"><thead><tr><th>知识点名称<span id="a46"></span></th><th>掌握程度<span id="a47"></span></th><th>累计练习题数<span id="a48"></span></th></tr></thead><tbody id="personalPracticeRows"></tbody></table></div></section></main></section></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><dialog class="reward-dialog" id="rewardDialog" aria-labelledby="rewardTitle"><div class="reward-head"><h2 id="rewardTitle">快速奖扣</h2></div><div class="reward-body" id="rewardOptions"></div><div class="reward-footer"><button type="button" id="rewardCancel">取消</button><button type="button" id="rewardConfirm">确定</button></div></dialog><dialog class="reward-dialog individual-reward-dialog" id="individualRewardDialog" aria-labelledby="individualRewardTitle"><div class="reward-head"><h2 id="individualRewardTitle">奖扣红花</h2></div><div class="individual-reward-body" id="individualRewardOptions"></div><div class="reward-footer"><button type="button" id="individualRewardCancel">取消</button><button type="button" id="individualRewardConfirm">确定</button></div></dialog><div class="toast" id="toast" hidden></div>
 <script>
 'use strict';
 function calculate(students, keys, attempts) {
@@ -945,7 +953,7 @@ function explain(id){
  '40':{title:'个人报告',sections:[
  ['显示条件','仅在当前所选范围为单个完整章节或单个小节时展示个人报告入口。多个章节、多个部分小节或章节与小节混合选择时，不显示入口。手动勾选某章全部小节按完整章节处理。'],
  ['可操作条件','该学生在当前所选范围内的全部末级知识点均已形成有效掌握度，即已形成个人整体评估结果时，入口可点击；否则置灰不可点击。仅判断当前学生，不要求班级全员评估完成。'],
- ['操作说明','进入对应学生、当前章节或小节的个人报告；顶部显示学生个人报告，左侧静态回显上一页所选班级名称及章节范围，不支持修改；右侧学生下拉选项支持切换已形成整体评估结果的同班学生，未形成整体评估结果的学生置灰不可选。图谱固定为章节树模式，按学生个人知识点掌握等级着色；知识点练习详情仅展示知识点名称、个人掌握度及累计练习题数。'],
+ ['操作说明','进入对应学生、当前章节或小节的个人报告；顶部显示学生个人报告，左侧静态回显上一页所选班级名称及章节范围，不支持修改；右侧学生下拉选项支持切换已形成整体评估结果的同班学生，未形成整体评估结果的学生置灰不可选。图谱固定为章节树模式，按学生个人知识点掌握等级着色；知识点练习详情仅展示知识点名称、掌握程度及累计练习题数，不显示掌握度具体数值。详细规则见字段42～48。'],
  ['数据来源','当前学生ID、上一页班级ID及乐课网班级名称、教材版本ID、章节或小节ID及学生端掌握度结果。']
  ]},
  '41':{title:'奖扣红花',sections:[
@@ -954,6 +962,44 @@ function explain(id){
  ['操作限制','个人奖扣与快速奖扣独立记录；快速奖扣后仍可以单独进行个人奖扣。个人奖扣完成后，本次范围内该学生的入口置灰显示已奖扣，不允许重复操作。'],
  ['原型口径','暂按学生ID、班级、教材及当前所选目录范围（单章节/小节或多选组合）独立记忆个人奖扣状态，切换其他范围可另行操作。不同范围之间的个人奖扣限制如有需要可进一步明确。'],
  ['数据来源','当前班级学生ID、所选目录范围、自适应学习系统教师个人奖扣记录；原型使用本地模拟记录，不实际发放红花。']
+ ]},
+ '42':{title:'章节信息',sections:[
+ ['显示说明','静态回显教师在同步学报告首页选择的章节或小节名称。仅支持单个完整章节或单个小节进入个人报告；手动勾选某章全部小节按完整章节展示。'],
+ ['操作说明','该页面不支持切换章节或小节；切换学生时章节范围保持不变。需调整范围时返回同步学报告首页重新选择。'],
+ ['数据来源','上一页继承的教材版本ID、章节或小节ID，及配置后台对应已发布教材的章节目录名称。']
+ ]},
+ '43':{title:'班级信息',sections:[
+ ['显示说明','静态回显教师在同步学报告首页选择的班级名称，不附加学科名称。'],
+ ['操作说明','班级信息不可修改；切换学生时班级保持不变。需调整班级时返回同步学报告首页重新选择。'],
+ ['数据来源','上一页继承的班级ID及乐课网对应班级名称。']
+ ]},
+ '44':{title:'学生列表',sections:[
+ ['显示说明','下拉列表展示当前班级的全部学生姓名，按学生ID识别。默认选中从学生知识点掌握度详情页点击个人报告时对应的学生。'],
+ ['可操作条件','仅当该学生在当前所选章节或小节范围内的全部末级知识点均已形成有效掌握度，即已有个人整体评估结果时，学生选项可选中；未形成整体评估结果的学生置灰不可选择。仅判断该学生，不要求全班完成评估。'],
+ ['操作说明','切换学生后，班级及章节范围保持不变；图谱中的个人知识点掌握等级及下方练习详情同步更新，清除原选中知识点状态。'],
+ ['数据来源','乐课网当前班级学生名单、进入页面时的学生ID、字段09个人整体掌握度及学生端知识点掌握度结果。']
+ ]},
+ '45':{title:'个人知识图谱',sections:[
+ ['显示说明','复用教师端章节树模式的图谱样式及知识点关系布局。固定展示当前所选章节或小节绑定的去重末级知识点，以及这些知识点之间的前后置连接关系。不展示范围外知识点，不提供知识树切换或上级路径按钮。'],
+ ['节点与连接线','节点使用宝石样式，按照当前学生各知识点的个人掌握程度着色，不使用班级平均掌握度；等级及配色同字段17。连接线表示知识点前后置关系，箭头方向与教师端一致，不区分前置、后置颜色。'],
+ ['操作说明','支持横向拖动及滚动查看；点击知识点突出其相关连接并同步标记下方对应列表行，再次点击取消选中。不展示额外侧边栏；切换学生后清除选中状态。'],
+ ['数据来源','配置后台教材体系知识树与末级知识点绑定关系、通用知识树前后置关系、学生端当前学生最新知识点掌握度及等级结果。']
+ ]},
+ '46':{title:'知识点名称',sections:[
+ ['显示说明','知识点练习详情中，每行展示当前所选章节或小节绑定的一个末级知识点名称，按知识点ID去重。与上方章节树的末级知识点范围一致，不包含扩展知识点及上级模块名称。'],
+ ['数据来源','配置后台已发布教材的章节目录与末级知识点绑定关系、通用知识树知识点名称。']
+ ]},
+ '47':{title:'掌握程度',sections:[
+ ['显示说明','仅展示当前学生对应知识点的掌握等级及对应颜色，不显示具体掌握度百分比。'],
+ ['等级规则','复用学生端最新知识点掌握度及等级结果，等级划分同字段17：\n'+levels.map(x=>x.name+'：'+x.range).join('\n')+'。\n与个人知识图谱同一知识点的着色等级一致。正常进入个人报告时，当前范围内全部知识点已有有效掌握度。'],
+ ['数据来源','学生端当前学生最新有效知识点掌握度及等级结果，不重新定义掌握度算法。']
+ ]},
+ '48':{title:'累计练习题数',sections:[
+ ['显示说明','展示当前学生在作业系统中针对该知识点的历史有效作答题次，无有效作答记录时显示0。'],
+ ['计算公式','累计练习题数 = COUNT(当前学生在作业系统历史记录中已完成批改且绑定该知识点的大题作答记录)。','formula'],
+ ['统计规则','有效作答：仅统计已完成批改的题目，未完成批改不计入。\n带子题：按大题维度统计，整道大题完成批改后计1次，不按子题累加；无子题的题目按一道题计1次。\n多知识点归属：同一道题绑定多个知识点，每个绑定知识点分别+1。\n历史统计范围：当前学生在作业系统中的全部历史作答记录，不限当前章节学习时间。同一道题不同次作答完成批改后分别累计。\n与字段16口径一致，仅将统计对象由当前班级全部学生调整为当前学生。'],
+ ['计算示例','学生完成一道绑定知识点A、B的三子题大题并完成批改，则A、B各增加1题次。'],
+ ['数据来源','当前学生ID、作业系统历史题目作答及批改记录、题目与知识点绑定关系。']
  ]}
 
  };return fields[id];
@@ -1084,6 +1130,7 @@ function personalPointResults(row,keys){
 function renderPersonalReport(){
  const row=personalEligibleRows().find(s=>s.id===personalStudentId);if(!row)return;
  const keys=selectedKeys(state.selected),results=personalPointResults(row,keys);
+ [42,43,44,45,46,47,48].forEach(id=>$('a'+id).innerHTML=ann(String(id)));
  $('personalReportClass').textContent=teachingAssignments.find(t=>t.subject===state.subject)?.classes.find(c=>c.id===state.cls)?.name||'';
  $('personalReportScope').textContent=selectionLabel(state.subject,state.selected);
  $('personalStudentSelect').innerHTML=state.report.rows.map(s=>'<option value="'+s.id+'" '+(s.overall===null?'disabled':'')+'>'+s.name+'</option>').join('');
@@ -1093,7 +1140,7 @@ function renderPersonalReport(){
  const canvas=makeNetworkCanvas({points:results},keys,{focusState,windowId:'personalGraphWindow',markerPrefix:'personal-network',fixedScope:true});
  $('personalGraphTrack').innerHTML=canvas.html;win.scrollLeft=prev;
  $('personalGraphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未评估</span>';
- $('personalPracticeRows').innerHTML=results.map(p=>'<tr data-personal-point="'+p.key+'" class="'+(p.key===personalFocusKey?'personal-point-selected':'')+'"><td>'+points[p.key]+'</td><td>'+pct(p.value)+tag(p)+'</td><td>'+p.count+'</td></tr>').join('');
+ $('personalPracticeRows').innerHTML=results.map(p=>'<tr data-personal-point="'+p.key+'" class="'+(p.key===personalFocusKey?'personal-point-selected':'')+'"><td>'+points[p.key]+'</td><td>'+tag(p)+'</td><td>'+p.count+'</td></tr>').join('');
 }
 function openPersonalReport(id){
  if(!personalEligibleRows().some(s=>s.id===id))return;
