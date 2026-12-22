@@ -444,7 +444,7 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 <nav class="tabs report-tabs" id="reportTabs" role="tablist" aria-label="报告类型"><button type="button" id="dailyTab" data-report-tab="daily" role="tab" aria-controls="dailyMain" aria-selected="false">日报告</button><button type="button" id="chapterTab" class="active" data-report-tab="chapter" role="tab" aria-controls="reportMain" aria-selected="true">章节报告</button><span id="a49" class="daily-tab-anno"></span></nav>
 <main id="dailyMain" hidden><section class="panel daily-filters"><div class="daily-date-control"><button type="button" id="dailyPrev" class="daily-date-arrow" aria-label="前一天">‹</button><label class="daily-date-field"><input type="date" id="dailyDate" aria-label="报告日期"></label><button type="button" id="dailyNext" class="daily-date-arrow" aria-label="后一天">›</button><span id="a50"></span></div><div class="selectbox daily-class"><select id="dailyClass" aria-label="班级"></select><span id="a51"></span></div></section>
 <section class="panel daily-overview-panel"><div class="section-head"><h2>学习概况</h2><button type="button" class="greenbtn" data-placeholder="日报告快速奖扣">快速奖扣</button></div><div class="daily-overview"><div class="daily-rate"><div id="dailyRate"></div><span id="a52"></span></div><div class="daily-roster"><h3><span id="dailyLearnedTitle"></span><span id="a53"></span></h3><div class="daily-names" id="dailyLearnedNames"></div></div><div class="daily-roster"><h3><span id="dailyUnlearnedTitle"></span><span id="a54"></span></h3><div class="daily-names" id="dailyUnlearnedNames"></div></div></div></section>
-<section class="panel daily-detail-panel"><div class="section-head"><h2>学习详情</h2></div><div class="table-wrap"><table class="daily-table"><thead><tr><th>学生姓名<span id="a55"></span></th><th>答题正确率<span id="a56"></span><button type="button" class="sort daily-sort" data-daily-sort="accuracy" aria-label="按答题正确率排序">▲▼</button></th><th>答题数(道)<span id="a57"></span><button type="button" class="sort daily-sort" data-daily-sort="questions" aria-label="按答题数排序">▲▼</button></th><th>学习时长(min)<span id="a58"></span><button type="button" class="sort daily-sort" data-daily-sort="minutes" aria-label="按学习时长排序">▲▼</button></th><th>新掌握知识点(个)<span id="a59"></span><button type="button" class="sort daily-sort" data-daily-sort="newPoints" aria-label="按新掌握知识点排序">▲▼</button></th><th>操作</th></tr></thead><tbody id="dailyRows"></tbody></table></div><div class="foot">模拟数据<span id="a60"></span></div></section></main>
+<section class="panel daily-detail-panel"><div class="section-head"><h2>学习详情</h2></div><div class="table-wrap"><table class="daily-table"><thead><tr><th>学生姓名<span id="a55"></span></th><th>学习时长(min)<span id="a58"></span><button type="button" class="sort daily-sort" data-daily-sort="minutes" aria-label="按学习时长排序">▲▼</button></th><th>答题数(道)<span id="a57"></span><button type="button" class="sort daily-sort" data-daily-sort="questions" aria-label="按答题数排序">▲▼</button></th><th>答题正确率<span id="a56"></span><button type="button" class="sort daily-sort" data-daily-sort="accuracy" aria-label="按答题正确率排序">▲▼</button></th><th>新掌握知识点(个)<span id="a59"></span><button type="button" class="sort daily-sort" data-daily-sort="newPoints" aria-label="按新掌握知识点排序">▲▼</button></th><th>操作</th></tr></thead><tbody id="dailyRows"></tbody></table></div><div class="foot">模拟数据<span id="a60"></span></div></section></main>
 <main id="reportMain"><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-arrow">⌄</span></button><span id="a22"></span></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select id="classSelect" aria-label="班级"></select><span class="filter-anno" id="a21"></span></div></section>
 <section class="panel report-empty" id="reportEmpty" hidden><div class="empty-symbol" aria-hidden="true">▤</div><h2>暂无报告</h2><p>请选择班级、教材版本及章节后查看同步学报告</p></section>
 <section class="panel map-panel report-result" hidden><div class="section-head graph-heading"><h2>知识图谱</h2><div class="focus-toolbar" id="graphPath" aria-label="知识图谱路径"></div><div class="graph-view-switch" role="group" aria-label="知识图谱展示范围"><button type="button" data-graph-view="chapter" aria-pressed="false">章节树</button><button type="button" data-graph-view="knowledge" aria-pressed="true">知识树</button><span id="a23"></span></div></div><div class="focus-layout" id="graphLayout"><div class="graph-window" id="graphWindow" tabindex="0" aria-label="知识图谱，支持横向滚动或拖动"><div class="graph-track" id="graphTrack"></div></div><aside class="focus-info" id="graphInfo" aria-label="当前图谱焦点详情" hidden></aside></div><div class="graph-legend" id="graphLegend"></div></section>
@@ -636,9 +636,25 @@ function confirmReward(){
  renderRewardButton();
 }
 // Daily report is a separate demo data view; it does not change chapter calculations.
-const reportTabState={mode:'chapter',dailyClass:'',date:'',sort:'newPoints',direction:-1};
+const reportTabState={mode:'chapter',dailyClass:'',date:'',sort:'minutes',direction:-1};
 function localDateString(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function shiftReportDate(date,days){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return localDateString(d);}
+// In the demo only, the last 30 completed dates represent generated student reports.
+// Production must read the actual available-date list from the student-side service.
+function dailyGeneratedDates(now=new Date()){
+ const today=localDateString(now);
+ return Array.from({length:30},(_,i)=>shiftReportDate(today,-1-i)).sort();
+}
+function isDailyDateAvailable(date,now=new Date()){return dailyGeneratedDates(now).includes(date);}
+function sortDailyLearnedRows(rows,key,direction){
+ const compareId=(a,b)=>String(a.id).localeCompare(String(b.id),'en',{numeric:true});
+ return rows.filter(r=>r.learned).sort((a,b)=>{
+   const av=a[key],bv=b[key];
+   if(av===null&&bv!==null)return 1;
+   if(bv===null&&av!==null)return -1;
+   return (av===null&&bv===null?0:direction*(av-bv))||compareId(a,b);
+ });
+}
 function dailyMockRows(classId,date){
  const stamp=Number(date.replaceAll('-',''));
  return students.filter(s=>s.cls===classId).map((student,i)=>{
@@ -653,19 +669,20 @@ function renderDaily(){
  for(let id=49;id<=60;id++)$('a'+id).innerHTML=ann(String(id));
  const available=teachingAssignments.find(t=>t.subject===state.subject)?.classes||[];
  if(!available.some(c=>c.id===reportTabState.dailyClass))reportTabState.dailyClass=available.some(c=>c.id===state.cls)?state.cls:(available[0]?.id||'');
- const today=localDateString(new Date());
- if(!reportTabState.date)reportTabState.date=shiftReportDate(today,-1);
+ const dates=dailyGeneratedDates(),first=dates[0],last=dates[dates.length-1];
+ if(!dates.includes(reportTabState.date))reportTabState.date=last;
  $('dailyClass').innerHTML='<option value="" disabled>请选择班级</option>'+available.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join('');
  $('dailyClass').value=reportTabState.dailyClass;
- $('dailyDate').max=today;$('dailyDate').value=reportTabState.date;$('dailyNext').disabled=reportTabState.date>=today;
+ $('dailyDate').min=first;$('dailyDate').max=last;$('dailyDate').value=reportTabState.date;
+ $('dailyPrev').disabled=reportTabState.date===first;$('dailyNext').disabled=reportTabState.date===last;
  const rows=dailyMockRows(reportTabState.dailyClass,reportTabState.date),learned=rows.filter(r=>r.learned),unlearned=rows.filter(r=>!r.learned);
  const rate=rows.length?Math.round(learned.length/rows.length*100):0;
  $('dailyRate').innerHTML='<svg viewBox="0 0 180 180" role="img" aria-label="学习率 '+rate+'%"><circle cx="90" cy="90" r="71" fill="none" stroke="#f1f3f2" stroke-width="17"/>'+(rate?'<circle cx="90" cy="90" r="71" fill="none" stroke="#60ca90" stroke-width="17" stroke-linecap="round" stroke-dasharray="'+(rate*4.46106)+' 446.106" transform="rotate(-90 90 90)"/>':'')+'<text x="90" y="90" text-anchor="middle" font-size="25" fill="#353c37">'+(rows.length?rate+'%':'—')+'</text><text x="90" y="113" text-anchor="middle" font-size="13" fill="#929d95">学习率</text></svg>';
  const names=list=>list.map(r=>'<span>'+r.name+'</span>').join('')||'<p class="daily-empty-names">暂无学生</p>';
  $('dailyLearnedTitle').textContent='已学习：'+learned.length+'人';$('dailyUnlearnedTitle').textContent='未学习：'+unlearned.length+'人';
  $('dailyLearnedNames').innerHTML=names(learned);$('dailyUnlearnedNames').innerHTML=names(unlearned);
- const ordered=[...rows].sort((a,b)=>{const group=Number(b.learned)-Number(a.learned);if(group)return group;const av=a[reportTabState.sort],bv=b[reportTabState.sort];return av===null?(bv===null?0:1):bv===null?-1:reportTabState.direction*(av-bv);});
- $('dailyRows').innerHTML=ordered.map(r=>'<tr><td>'+r.name+'</td><td>'+(r.accuracy===null?'—':r.accuracy+'%')+'</td><td>'+r.questions+'</td><td>'+r.minutes+'</td><td>'+r.newPoints+'</td><td><div class="student-row-actions"><button type="button" class="student-action" data-placeholder="日报告个人报告" '+(r.learned?'':'disabled')+'>个人报告</button><button type="button" class="student-action" data-placeholder="日报告奖扣红花">奖扣红花</button></div></td></tr>').join('')||'<tr><td colspan="6" class="empty">暂无学生</td></tr>';
+ const ordered=sortDailyLearnedRows(rows,reportTabState.sort,reportTabState.direction);
+ $('dailyRows').innerHTML=ordered.map(r=>'<tr><td>'+r.name+'</td><td>'+r.minutes+'</td><td>'+r.questions+'</td><td>'+(r.accuracy===null?'—':r.accuracy+'%')+'</td><td>'+r.newPoints+'</td><td><div class="student-row-actions"><button type="button" class="student-action" data-placeholder="日报告个人报告" '+(r.learned?'':'disabled')+'>个人报告</button><button type="button" class="student-action" data-placeholder="日报告奖扣红花">奖扣红花</button></div></td></tr>').join('')||'<tr><td colspan="6" class="empty">暂无已学习学生</td></tr>';
  document.querySelectorAll('[data-daily-sort]').forEach(b=>{const active=b.dataset.dailySort===reportTabState.sort;b.textContent=active?(reportTabState.direction===-1?'▼':'▲'):'▲▼';b.classList.toggle('daily-sort-active',active);});
 }
 function switchReportTab(mode){
@@ -678,9 +695,13 @@ function switchReportTab(mode){
  const shell=document.querySelector('.shell');shell.scrollTop=0;window.scrollTo(0,0);
 }
 $('reportTabs').addEventListener('click',e=>{const b=e.target.closest('[data-report-tab]');if(b&&b.dataset.reportTab!==reportTabState.mode)switchReportTab(b.dataset.reportTab);});
-$('dailyDate').addEventListener('change',e=>{if(e.target.value&&e.target.value<=localDateString(new Date()))reportTabState.date=e.target.value;renderDaily();});
-$('dailyPrev').addEventListener('click',()=>{reportTabState.date=shiftReportDate(reportTabState.date,-1);renderDaily();});
-$('dailyNext').addEventListener('click',()=>{const next=shiftReportDate(reportTabState.date,1);if(next<=localDateString(new Date())){reportTabState.date=next;renderDaily();}});
+$('dailyDate').addEventListener('change',e=>{if(isDailyDateAvailable(e.target.value))reportTabState.date=e.target.value;renderDaily();});
+function moveDailyDate(step){
+ const dates=dailyGeneratedDates(),index=dates.indexOf(reportTabState.date),next=dates[index+step];
+ if(index>=0&&next){reportTabState.date=next;renderDaily();}
+}
+$('dailyPrev').addEventListener('click',()=>moveDailyDate(-1));
+$('dailyNext').addEventListener('click',()=>moveDailyDate(1));
 $('dailyClass').addEventListener('change',e=>{reportTabState.dailyClass=e.target.value;renderDaily();});
 $('dailyMain').addEventListener('click',e=>{const b=e.target.closest('[data-daily-sort]');if(!b)return;const key=b.dataset.dailySort;reportTabState.direction=key===reportTabState.sort?-reportTabState.direction:-1;reportTabState.sort=key;renderDaily();});
 function render(){
@@ -926,68 +947,65 @@ function explainDaily(id){
  ['数据来源','页面报告类型及各自筛选条件。']
  ]},
  '50':{title:'日期选择',sections:[
- ['显示说明','展示当前日报告所属自然日。首次打开日报告时默认前一天。当前原型允许选择今天及历史日期，不允许未来日期。'],
- ['操作说明','点击日期打开日期选择器；左右箭头分别切换前一天、后一天。切换日期后，保留当前班级，刷新学习概况及学习详情。'],
- ['统计时间','按学校所在业务时区的自然日统计，即当日00:00:00至次日00:00:00之前，不采用滚动24小时。当前原型按浏览器日期模拟。'],
- ['待确认','正式日报是否仅开放已生成的历史日期；当天是否可展示实时数据，最早可选日期及历史保留范围。','warn'],
- ['数据来源','所选报告日期、系统业务日期、日报数据生成状态。']
+ ['显示说明','仅开放学生端已生成日报的历史日期，当天及未来日期不可查看。首次打开日报告默认前一日；最早可选日期与学生端保持一致。'],
+ ['操作说明','点击日期打开日期选择器；左右箭头切换至上一个或下一个可查看的历史日期，不可选日期不支持切换。切换日期后，保留当前班级，刷新学习概况及学习详情。'],
+ ['统计时间','按学生端日报的自然日统计范围，使用学校业务时区，不采用滚动24小时。若前一日日报尚未生成，不将缺失数据视为0，待生成后开放。'],
+ ['原型说明','原型暂模拟最近30个已完成自然日均已生成日报，当天不可选。30天仅为演示范围，不是正式最早可选日期规则。'],
+ ['数据来源','学生端已生成日报的可用日期及最早可选日期。']
  ]},
  '51':{title:'班级选择',sections:[
- ['显示说明','仅展示当前教师在乐课网任教数学的班级，按班级ID去重。当前原型首次打开日报告时优先沿用章节报告已选的有效班级，否则默认第一个可选班级。'],
+ ['显示说明','仅展示当前教师在乐课网任教数学的班级，按班级ID去重。首次进入日报告默认选中一个班级和前一日日期，不展示首次选择缺省页。原型优先沿用章节报告已选的有效班级，否则默认第一个可选班级。'],
  ['操作说明','切换班级时保留日期，刷新学习概况及学习详情；两个报告Tab的班级筛选独立保留，不相互覆盖。'],
- ['待确认','历史日报使用报告当日班级名单还是当前班级名单；学生转班、退班及新增学生的历史统计处理。正式默认班级是否与章节报告一致采用缺省页。','warn'],
- ['数据来源','乐课网教师任教关系、班级ID、班级名称及学生名单。']
+ ['历史数据','查看历史日报时使用当前班级学生名单，按学生ID关联所选日期的历史学习记录。学生转班、退班或新增时，不改写原有历史学习记录及历史统计数据；当前名单变化只影响本次查询的展示对象。当前班级中无该日有效学习记录的学生按未学习展示，不补造历史记录。'],
+ ['数据来源','乐课网当前教师任教关系、当前班级及学生名单；学生端按学生ID和日期保存的历史日报数据。']
  ]},
  '52':{title:'学习率',sections:[
  ['字段意义','反映当前班级在所选日期内参与学习的学生比例。'],
  ['计算公式','学习率 = 已学习人数 ÷ 班级学生总人数 × 100%。','formula'],
- ['计算规则','已学习人数同字段53；班级学生总人数为本次日报统计名单人数。四舍五入取整。班级有学生但无人学习时显示0%；班级人数为0时显示—。'],
+ ['计算规则','已学习人数同字段53；班级学生总人数为字段51的当前班级学生名单人数。四舍五入取整。班级有学生但无人学习时显示0%；班级人数为0时显示—。'],
  ['计算示例',total?learned.length+' ÷ '+total+' × 100% = '+Math.round(learned.length/total*100)+'%（模拟）。':'班级人数为0，显示—。'],
- ['数据来源','字段53已学习人数、当前报告班级学生名单。']
+ ['数据来源','字段53已学习人数、乐课网当前班级学生名单。']
  ]},
  '53':{title:'已学习人数及名单',sections:[
- ['显示说明','展示所选日期内符合已学习条件的学生人数及姓名，每名学生仅显示一次。无人符合时显示0人及暂无学生。'],
- ['计算公式','已学习人数 = COUNT(所选日期内具有有效学习行为的班级学生ID)。','formula'],
- ['统计规则（建议）','有效学习行为：在自适应学习系统内产生有效资源学习记录或有效题目练习记录；仅进入应用、打开页面但未实际学习不计入。只学习资源、没有作答的学生也可计入已学习。按学生ID去重，不以学习次数累计人数。'],
- ['待确认','有效资源学习的判定条件、有效练习的判定时点，以及是否纳入作业系统学习行为。建议优先复用学生端已有日报口径。','warn'],
- ['数据来源','自适应学习系统学生资源学习记录、题目练习记录、当前报告班级学生名单；作业系统是否纳入待确认。']
+ ['显示说明','展示所选日期内符合已学习条件的当前班级学生人数及姓名，每名学生仅显示一次。无人符合时显示0人及暂无学生。'],
+ ['计算公式','已学习人数 = COUNT(所选日期内具有有效学习行为的当前班级学生ID)。','formula'],
+ ['统计规则','有效资源学习、有效题目练习的判定条件及判定时点与学生端保持一致。产生任一符合学生端口径的有效学习行为即可计入；同一学生按ID去重，不以学习次数累计人数。不纳入作业系统学习行为。'],
+ ['数据来源','学生端自适应学习系统的有效资源学习、题目练习记录或已学习状态，以及乐课网当前班级学生名单。']
  ]},
  '54':{title:'未学习人数及名单',sections:[
- ['显示说明','展示所选日期内不符合字段53已学习条件的班级学生人数及姓名。无人符合时显示0人及暂无学生。'],
+ ['显示说明','展示所选日期内不符合字段53已学习条件的当前班级学生人数及姓名。无人符合时显示0人及暂无学生。'],
  ['计算公式','未学习人数 = 班级学生总人数 − 已学习人数。','formula'],
- ['统计规则','以同一班级名单为全集，排除字段53已学习学生ID后得到未学习名单；已学习与未学习互斥且覆盖本次报告全部学生。'],
+ ['统计规则','以字段51当前班级名单为全集，排除字段53已学习学生ID后得到未学习名单；已学习与未学习互斥且覆盖本次查询全部学生。'],
  ['计算示例',total+' − '+learned.length+' = '+(total-learned.length)+'人（模拟）。'],
- ['数据来源','当前报告班级学生名单、字段53已学习学生名单。']
+ ['数据来源','乐课网当前班级学生名单、字段53已学习学生名单。']
  ]},
  '55':{title:'学生姓名与列表排序',sections:[
- ['显示说明','学习详情展示本次报告班级的全部学生，每名学生一行，包括未学习学生，姓名取班级名单。按学生ID区分同名学生。'],
- ['排序规则','默认已学习学生在前、未学习学生在后；已学习学生按新掌握知识点数量降序。答题正确率、答题数、学习时长、新掌握知识点均支持点击列头切换升降序，始终保持未学习学生在后；无数值的记录排在同组末尾，同值保留名单顺序。'],
- ['空值说明','未学习学生答题正确率显示—，答题数、学习时长及新掌握知识点显示0；已学习但无有效作答时，正确率显示—，答题数显示0。'],
- ['数据来源','乐课网班级学生名单、字段53学习状态及字段56～59统计结果。']
+ ['显示说明','学习详情仅展示当前班级在所选日期内已学习的学生（字段53），每名学生一行，姓名取当前班级名单。未学习学生仅在学习概况中展示，不进入学习详情列表。无已学习学生时显示暂无已学习学生。'],
+ ['字段顺序','学生姓名、学习时长、答题数、答题正确率、新掌握知识点、操作。'],
+ ['排序规则','默认按学习时长降序排列，学习时长越长越靠前；学习时长相同按学生ID升序排列。答题正确率、答题数、学习时长、新掌握知识点均支持点击列头切换升降序；同值按学生ID升序，无数值的记录始终排在末尾。'],
+ ['空值说明','已学习但无有效作答时，答题正确率显示—、答题数显示0；无新增掌握显示0。'],
+ ['数据来源','乐课网当前班级学生名单、字段53学习状态及字段56～59统计结果。']
  ]},
  '56':{title:'答题正确率',sections:[
- ['字段意义','反映当前学生在所选日期内的有效答题正确情况，不是知识点掌握度。'],
- ['计算公式','答题正确率 = 当日答对题次 ÷ 当日有效答题题次 × 100%。','formula'],
- ['计算规则（建议）','分子与分母使用相同统计范围及题目粒度。按已完成批改的作答记录统计，整道大题完全正确计入答对题次；部分正确暂不计入全对题次。四舍五入取整；无有效答题时显示—，有答题但全部答错时显示0%。'],
- ['计算示例','当日完成批改的20道题中有15道完全正确，正确率为75%。'],
- ['待确认','带子题、部分得分、未自批及跨日批改的正式正确率口径，以学生端已有统计规则为准；是否包含作业系统。','warn'],
- ['数据来源','学生端自适应学习答题记录及批改结果、字段57有效答题题次；作业系统是否纳入待确认。']
+ ['字段意义','反映当前学生在所选日期内自适应学习系统中的有效答题正确情况，不是知识点掌握度。'],
+ ['计算公式','答题正确率 = 当日答对题次 ÷ 当日有效答题题次（字段57） × 100%。','formula'],
+ ['计算规则','统计范围：仅自适应学习系统当日有效作答，不包含作业系统。\n题目粒度：带子题的题目按大题维度统计，不按子题累加。\n判定规则：整道题全部答对计为正确；半对、答错、未答均按错误计算。未自批的题目不纳入分子及分母。\n显示规则：四舍五入取整；无有效答题时显示—，存在有效答题但全部错误时显示0%。'],
+ ['计算示例','当日共20道已自批有效作答，其中15道全对、2道半对、2道答错、1道未答，正确率为15 ÷ 20 = 75%；另有未自批题目不计入。'],
+ ['数据来源','学生端自适应学习系统当日答题、批改记录及字段57有效答题题次，日期归属沿用学生端日报。']
  ]},
  '57':{title:'答题数（道）',sections:[
- ['字段意义','反映学生在所选日期内的答题练习量，不是累计历史题数。'],
- ['计算公式','答题数 = COUNT(当前学生当日有效题目作答记录)。','formula'],
- ['计算规则（建议）','仅统计所选自然日内的有效作答。有效作答暂按完成批改的大题记录统计，带子题的大题计1次；同一道题不同次有效作答分别累计，不按题目ID去重。一个题目绑定多个知识点仍仅计1次，因为本字段为学生总答题量而非按知识点统计。无有效作答显示0。'],
- ['计算示例','同一道大题练习2次，另一道大题绑定两个知识点并练习1次，合计3道（题次）。'],
- ['待确认','日报是否包含尚未完成批改但已提交的题目、跨日批改归属日期，以及是否纳入作业系统；需与学生端现有答题量口径核对。','warn'],
- ['数据来源','学生端自适应学习历史题目作答及批改记录、作答日期；作业系统是否纳入待确认。']
+ ['字段意义','反映学生在所选日期内自适应学习系统中的答题练习量，不是累计历史题数。'],
+ ['计算公式','答题数 = COUNT(当前学生当日符合统计条件的大题作答记录)。','formula'],
+ ['计算规则','统计范围：仅自适应学习系统当日作答，不包含作业系统。\n有效作答：未自批的题目不纳入统计；已完成批改且符合学生端统计口径的全对、半对、答错、未答均纳入题数，其中后三者按错误计入字段56。\n题目粒度：带子题的大题计1次，不按子题累加；无子题的题目计1次。同一道题不同次有效作答分别累计；一道题绑定多个知识点仍只计1次。\n无有效作答显示0。'],
+ ['计算示例','同一道大题完成2次有效作答，另一道带3个子题且绑定两个知识点的大题完成1次有效作答，合计3道；未自批题目不计入。'],
+ ['数据来源','学生端自适应学习系统当日作答、批改记录；日期归属沿用学生端日报。']
  ]},
  '58':{title:'学习时长（min）',sections:[
- ['字段意义','反映当前学生所选日期内的有效学习投入时间。'],
- ['计算公式','学习时长（min） = 当日有效学习时长（秒）合计 ÷ 60。','formula'],
- ['计算规则（建议）','复用学生端有效学习时长统计，纳入符合有效学习条件的资源学习和题目练习时长，不直接以应用开启至关闭的时间代替。跨自然日的记录按实际发生日期分段统计；重叠时段不重复累计；最终四舍五入取整，无有效学习时长显示0。'],
- ['计算示例','有效学习时长1500秒，展示25分钟。'],
- ['待确认','学生端有效时长的采集方式、暂停、离开页面、闲置、视频倍速等处理及是否包含作业系统学习时长。','warn'],
- ['数据来源','学生端自适应学习有效学习时长记录或已生成的日报时长指标；作业系统是否纳入待确认。']
+ ['字段意义','反映当前学生所选日期内在自适应学习系统相关学习页面的学习时长。'],
+ ['计算公式','学习时长（min） = 当日题目练习页面时长 + 知识卡片页面时长 + 视频页面时长 + 试卷页面时长（统一换算为分钟）。','formula'],
+ ['计算规则','统计范围：学生端进入任何题目练习页面、知识卡片页面、视频页面及试卷页面产生的时长，不包含作业系统时长。\n时长采集：复用学生端各页面时长统计结果，跨日、暂停、离开等处理与学生端一致，不重新定义有效时长算法。\n显示规则：合计后换算为分钟，四舍五入取整，无时长显示0。'],
+ ['计算示例','题目练习页面15分钟、知识卡片5分钟、视频10分钟、试卷20分钟，合计50分钟；作业系统时长不纳入。'],
+ ['数据来源','学生端自适应学习系统四类页面的时长记录或已有日报时长统计结果。']
  ]},
  '59':{title:'新掌握知识点（个）',sections:[
  ['字段意义','反映当前学生在所选日期内新增达到掌握条件的末级知识点数量，不是累计掌握数量。'],
@@ -999,7 +1017,8 @@ function explainDaily(id){
  '60':{title:'日报数据统计范围及更新时间',sections:[
  ['显示说明','当前原型展示模拟日报数据，不代表实际后台结果。正式页面应展示真实日报生成或更新时点，避免将尚未生成的数据误显示为0。'],
  ['统计规则（建议）','以所选自然日及班级为统计范围，不受章节报告的教材和章节筛选影响。建议统一复用学生端日报指标，教师端聚合展示；有掌握度依赖的指标需等待学生端计算完成。'],
- ['待确认','日报生成及更新时间、是否支持当日实时查询、作业系统数据纳入范围、迟到或补批数据的更新机制。当前原型未接入正式日报任务。','warn'],
+ ['已确认范围','仅开放学生端已生成的历史日报，当天不可查看。学习行为、答题量、正确率及学习时长均仅统计自适应学习系统，不纳入作业系统；新掌握知识点仍按字段59的待确认口径处理。历史学习记录不因班级名单变化而改写。'],
+ ['待确认','日报具体生成及更新时间、迟到或补批数据更新机制。当前原型未接入正式日报任务。','warn'],
  ['数据来源','学生端日报统计、班级名单及日报生成任务记录。']
  ]}
  };return fields[id];
