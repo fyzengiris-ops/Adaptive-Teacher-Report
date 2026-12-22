@@ -480,8 +480,7 @@ function renderGraphInfo(r,keys){
    if(p){
      html+='<div class="focus-main-score">'+pct(p.value)+'</div><div class="focus-status">'+(p.band!==null?levels[p.band].name:p.status==='pending'?'待评估':'未练习')+' · 班级掌握度</div>'+graphStat('已评估人数',p.n+'/'+r.rows.length+'人')+graphStat('累计练习题次',p.count);
    }else html+='<div class="focus-scope-off">非所选章节范围</div>';
-   const rel=(demoRelations[state.subject]||[]).filter(([a,b])=>graphFocus.view!=='chapter'||(selected.has(a)&&selected.has(b)));
-   html+='<div class="focus-divider"></div><div class="focus-label">直接前置知识点</div>'+links(rel.filter(x=>x[1]===k).map(x=>({id:x[0],name:points[x[0]]})))+'<div class="focus-label">直接后置知识点</div>'+links(rel.filter(x=>x[0]===k).map(x=>({id:x[1],name:points[x[1]]})));
+
  }else if(graphFocus.mode==='module'&&m){
    const ids=moduleKeys(m),chosen=ids.filter(k=>selected.has(k));
    html='<p class="focus-kicker">当前知识模块</p><h3>'+m.name+'</h3><p class="focus-parent">'+m.root+'</p>'+graphStat('下属末级知识点',ids.length+'个')+graphStat('所选章节知识点',chosen.length+'个')+'<div class="focus-divider"></div><div class="focus-label">本次范围</div>'+links(chosen.map(k=>({id:k,name:points[k]})));
