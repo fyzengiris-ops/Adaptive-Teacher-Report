@@ -394,9 +394,44 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 .student-range-group-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px;color:#35473b;overflow-wrap:anywhere}
 .student-range-group-title .student-range-full{font-size:11px;font-weight:400;background:#eaf6ee;color:#4d9868;padding:2px 6px;border-radius:4px;flex:none}
 .student-range-item{font-size:13px;color:#58675e;margin:7px 0 0 12px;padding-left:10px;border-left:2px solid #d9e8dd;overflow-wrap:anywhere}
-</style></head><body><div class="shell">
-<header class="top" id="reportHeader"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
 
+/* Daily and chapter reports share the header, but not the report filters. */
+#reportTabs[hidden],#dailyMain[hidden]{display:none!important}
+#reportHeader.daily-mode .book-entry{display:none}
+.report-tabs{height:49px;gap:14%;background:#fff;border-bottom:1px solid #eef1ef}
+.report-tabs button{font-size:17px;padding:0 12px}
+.report-tabs .active:after{bottom:0;width:34px;height:3px}
+#dailyMain{padding-top:18px;gap:15px}
+.daily-filters{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px}
+.daily-date-control{display:flex;align-items:center;gap:9px}
+.daily-date-arrow{width:32px;height:40px;border:1px solid #e1e5e2;background:white;border-radius:5px;color:#627268;font-size:25px;line-height:1}
+.daily-date-arrow:disabled{color:#c7cec9;background:#f7f8f7;cursor:default}
+.daily-date-field{display:flex;align-items:center;border:1px solid #e1e5e2;border-radius:5px;min-height:40px;background:#fff}
+.daily-date-field input{font:inherit;border:0;background:none;padding:7px 12px;color:#35453b;width:166px;min-width:0}
+.daily-class{width:178px;max-width:42%;height:40px}
+.daily-class:after{top:12px}
+.daily-overview{display:grid;grid-template-columns:minmax(155px,.85fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.daily-rate{display:grid;place-items:center;min-height:230px}
+.daily-rate svg{width:min(100%,190px);height:auto}
+.daily-roster{background:#f8f9f8;padding:16px 15px 18px;border-radius:5px;min-width:0}
+.daily-roster h3{font-size:15px;text-align:center;margin:0 0 14px;font-weight:600;color:#373c38}
+.daily-names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.daily-names>span{display:block;min-width:0;background:#ebedee;border-radius:4px;padding:8px 3px;text-align:center;font-size:13px;overflow-wrap:anywhere;color:#657069}
+.daily-empty-names{grid-column:1/-1;text-align:center;color:#a0aaa3;font-size:13px}
+#dailyMain .daily-table{min-width:740px;table-layout:auto}
+#dailyMain .daily-table th:nth-child(n){width:auto;text-align:left;white-space:nowrap;font-size:13px}
+#dailyMain .daily-table td{font-size:14px;white-space:nowrap;padding:15px 9px;text-align:left}
+#dailyMain .daily-sort{margin-left:3px;color:#b8c0bb}
+#dailyMain .daily-sort-active{color:#60b98b}
+#dailyMain .table-wrap{overflow-x:auto}
+@media(max-width:760px){.daily-filters{padding:10px 12px;gap:8px}.daily-date-control{gap:4px}.daily-date-field input{width:132px;padding:6px;font-size:13px}.daily-date-arrow{width:27px}.daily-overview{grid-template-columns:1fr 1fr;gap:10px}.daily-rate{grid-column:1/-1;min-height:150px}.daily-rate svg{width:150px}.daily-roster{padding:12px 8px}.daily-names{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.daily-names>span{font-size:12px}.report-tabs button{font-size:15px}}
+</style></head><body><div class="shell">
+<header class="top" id="reportHeader"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
+
+<nav class="tabs report-tabs" id="reportTabs" role="tablist" aria-label="报告类型"><button type="button" id="dailyTab" data-report-tab="daily" role="tab" aria-controls="dailyMain" aria-selected="false">日报告</button><button type="button" id="chapterTab" class="active" data-report-tab="chapter" role="tab" aria-controls="reportMain" aria-selected="true">章节报告</button></nav>
+<main id="dailyMain" hidden><section class="panel daily-filters"><div class="daily-date-control"><button type="button" id="dailyPrev" class="daily-date-arrow" aria-label="前一天">‹</button><label class="daily-date-field"><input type="date" id="dailyDate" aria-label="报告日期"></label><button type="button" id="dailyNext" class="daily-date-arrow" aria-label="后一天">›</button></div><div class="selectbox daily-class"><select id="dailyClass" aria-label="班级"></select></div></section>
+<section class="panel daily-overview-panel"><div class="section-head"><h2>学习概况</h2><button type="button" class="greenbtn" data-placeholder="日报告快速奖扣">快速奖扣</button></div><div class="daily-overview"><div class="daily-rate" id="dailyRate"></div><div class="daily-roster"><h3 id="dailyLearnedTitle"></h3><div class="daily-names" id="dailyLearnedNames"></div></div><div class="daily-roster"><h3 id="dailyUnlearnedTitle"></h3><div class="daily-names" id="dailyUnlearnedNames"></div></div></div></section>
+<section class="panel daily-detail-panel"><div class="section-head"><h2>学习详情</h2></div><div class="table-wrap"><table class="daily-table"><thead><tr><th>学生姓名</th><th>答题正确率<button type="button" class="sort daily-sort" data-daily-sort="accuracy" aria-label="按答题正确率排序">▲▼</button></th><th>答题数(道)<button type="button" class="sort daily-sort" data-daily-sort="questions" aria-label="按答题数排序">▲▼</button></th><th>学习时长(min)<button type="button" class="sort daily-sort" data-daily-sort="minutes" aria-label="按学习时长排序">▲▼</button></th><th>新掌握知识点(个)<button type="button" class="sort daily-sort" data-daily-sort="newPoints" aria-label="按新掌握知识点排序">▲▼</button></th><th>操作</th></tr></thead><tbody id="dailyRows"></tbody></table></div><div class="foot">模拟数据</div></section></main>
 <main id="reportMain"><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-arrow">⌄</span></button><span id="a22"></span></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select id="classSelect" aria-label="班级"></select><span class="filter-anno" id="a21"></span></div></section>
 <section class="panel report-empty" id="reportEmpty" hidden><div class="empty-symbol" aria-hidden="true">▤</div><h2>暂无报告</h2><p>请选择班级、教材版本及章节后查看同步学报告</p></section>
 <section class="panel map-panel report-result" hidden><div class="section-head graph-heading"><h2>知识图谱</h2><div class="focus-toolbar" id="graphPath" aria-label="知识图谱路径"></div><div class="graph-view-switch" role="group" aria-label="知识图谱展示范围"><button type="button" data-graph-view="chapter" aria-pressed="false">章节树</button><button type="button" data-graph-view="knowledge" aria-pressed="true">知识树</button><span id="a23"></span></div></div><div class="focus-layout" id="graphLayout"><div class="graph-window" id="graphWindow" tabindex="0" aria-label="知识图谱，支持横向滚动或拖动"><div class="graph-track" id="graphTrack"></div></div><aside class="focus-info" id="graphInfo" aria-label="当前图谱焦点详情" hidden></aside></div><div class="graph-legend" id="graphLegend"></div></section>
@@ -587,6 +622,52 @@ function confirmReward(){
  $('rewardDialog').close();
  renderRewardButton();
 }
+// Daily report is a separate demo data view; it does not change chapter calculations.
+const reportTabState={mode:'chapter',dailyClass:'',date:'',sort:'newPoints',direction:-1};
+function localDateString(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function shiftReportDate(date,days){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return localDateString(d);}
+function dailyMockRows(classId,date){
+ const stamp=Number(date.replaceAll('-',''));
+ return students.filter(s=>s.cls===classId).map((student,i)=>{
+   const seed=((stamp%97)*13+i*19+Number(classId)*7)%97;
+   const learned=seed%5!==0&&seed%11!==0;
+   const questions=learned?8+seed%29:0,correct=learned?Math.round(questions*(.55+(seed%43)/100)):0;
+   return {id:student.id,name:student.name,learned,questions,accuracy:questions?Math.round(correct/questions*100):null,minutes:learned?12+seed%51:0,newPoints:learned?seed%9:0};
+ });
+}
+function renderDaily(){
+ const available=teachingAssignments.find(t=>t.subject===state.subject)?.classes||[];
+ if(!available.some(c=>c.id===reportTabState.dailyClass))reportTabState.dailyClass=available.some(c=>c.id===state.cls)?state.cls:(available[0]?.id||'');
+ const today=localDateString(new Date());
+ if(!reportTabState.date)reportTabState.date=shiftReportDate(today,-1);
+ $('dailyClass').innerHTML='<option value="" disabled>请选择班级</option>'+available.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join('');
+ $('dailyClass').value=reportTabState.dailyClass;
+ $('dailyDate').max=today;$('dailyDate').value=reportTabState.date;$('dailyNext').disabled=reportTabState.date>=today;
+ const rows=dailyMockRows(reportTabState.dailyClass,reportTabState.date),learned=rows.filter(r=>r.learned),unlearned=rows.filter(r=>!r.learned);
+ const rate=rows.length?Math.round(learned.length/rows.length*100):0;
+ $('dailyRate').innerHTML='<svg viewBox="0 0 180 180" role="img" aria-label="学习率 '+rate+'%"><circle cx="90" cy="90" r="71" fill="none" stroke="#f1f3f2" stroke-width="17"/>'+(rate?'<circle cx="90" cy="90" r="71" fill="none" stroke="#60ca90" stroke-width="17" stroke-linecap="round" stroke-dasharray="'+(rate*4.46106)+' 446.106" transform="rotate(-90 90 90)"/>':'')+'<text x="90" y="90" text-anchor="middle" font-size="25" fill="#353c37">'+(rows.length?rate+'%':'—')+'</text><text x="90" y="113" text-anchor="middle" font-size="13" fill="#929d95">学习率</text></svg>';
+ const names=list=>list.map(r=>'<span>'+r.name+'</span>').join('')||'<p class="daily-empty-names">暂无学生</p>';
+ $('dailyLearnedTitle').textContent='已学习：'+learned.length+'人';$('dailyUnlearnedTitle').textContent='未学习：'+unlearned.length+'人';
+ $('dailyLearnedNames').innerHTML=names(learned);$('dailyUnlearnedNames').innerHTML=names(unlearned);
+ const ordered=[...rows].sort((a,b)=>Number(b.learned)-Number(a.learned)||reportTabState.direction*((a[reportTabState.sort]??-1)-(b[reportTabState.sort]??-1)));
+ $('dailyRows').innerHTML=ordered.map(r=>'<tr><td>'+r.name+'</td><td>'+(r.accuracy===null?'—':r.accuracy+'%')+'</td><td>'+r.questions+'</td><td>'+r.minutes+'</td><td>'+r.newPoints+'</td><td><div class="student-row-actions"><button type="button" class="student-action" data-placeholder="日报告个人报告" '+(r.learned?'':'disabled')+'>个人报告</button><button type="button" class="student-action" data-placeholder="日报告奖扣红花">奖扣红花</button></div></td></tr>').join('')||'<tr><td colspan="6" class="empty">暂无学生</td></tr>';
+ document.querySelectorAll('[data-daily-sort]').forEach(b=>{const active=b.dataset.dailySort===reportTabState.sort;b.textContent=active?(reportTabState.direction===-1?'▼':'▲'):'▲▼';b.classList.toggle('daily-sort-active',active);});
+}
+function switchReportTab(mode){
+ if(mode!=='daily'&&mode!=='chapter')return;
+ closePop();closeScope();reportTabState.mode=mode;
+ $('dailyMain').hidden=mode!=='daily';$('reportMain').hidden=mode!=='chapter';
+ $('reportHeader').classList.toggle('daily-mode',mode==='daily');
+ document.querySelectorAll('[data-report-tab]').forEach(b=>{const active=b.dataset.reportTab===mode;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
+ if(mode==='daily')renderDaily();else render();
+ const shell=document.querySelector('.shell');shell.scrollTop=0;window.scrollTo(0,0);
+}
+$('reportTabs').addEventListener('click',e=>{const b=e.target.closest('[data-report-tab]');if(b&&b.dataset.reportTab!==reportTabState.mode)switchReportTab(b.dataset.reportTab);});
+$('dailyDate').addEventListener('change',e=>{if(e.target.value&&e.target.value<=localDateString(new Date()))reportTabState.date=e.target.value;renderDaily();});
+$('dailyPrev').addEventListener('click',()=>{reportTabState.date=shiftReportDate(reportTabState.date,-1);renderDaily();});
+$('dailyNext').addEventListener('click',()=>{const next=shiftReportDate(reportTabState.date,1);if(next<=localDateString(new Date())){reportTabState.date=next;renderDaily();}});
+$('dailyClass').addEventListener('change',e=>{reportTabState.dailyClass=e.target.value;renderDaily();});
+$('dailyMain').addEventListener('click',e=>{const b=e.target.closest('[data-daily-sort]');if(!b)return;const key=b.dataset.dailySort;reportTabState.direction=key===reportTabState.sort?-reportTabState.direction:-1;reportTabState.sort=key;renderDaily();});
 function render(){
  closePop();
  renderTeachingFilters();
@@ -1121,7 +1202,7 @@ function openStudentDetails(){
  [29,31,32,33,34,35,36,37,38,39,40,41].forEach(id=>$('a'+id).innerHTML=ann(String(id)));
  renderStudentDetailsRows();
  const shell=document.querySelector('.shell');reportScrollBeforeDetails=shell.scrollTop||window.scrollY;
- $('reportHeader').hidden=true;$('reportMain').hidden=true;$('studentDetailsPage').hidden=false;
+ $('reportHeader').hidden=true;$('reportTabs').hidden=true;$('reportMain').hidden=true;$('studentDetailsPage').hidden=false;
  shell.scrollTop=0;window.scrollTo(0,0);
 }
 function renderIndividualRewardOptions(){
@@ -1155,7 +1236,7 @@ $('individualRewardConfirm').addEventListener('click',()=>{
 function closeStudentDetails(){
  $('studentRangeDetails').open=false;
  closePop();
- $('studentDetailsPage').hidden=true;$('reportHeader').hidden=false;$('reportMain').hidden=false;
+ $('studentDetailsPage').hidden=true;$('reportHeader').hidden=false;$('reportTabs').hidden=false;$('reportMain').hidden=false;
  const shell=document.querySelector('.shell');shell.scrollTop=reportScrollBeforeDetails;
  if(!shell.scrollTop)window.scrollTo(0,reportScrollBeforeDetails);
 }
