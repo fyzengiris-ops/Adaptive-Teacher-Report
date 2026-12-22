@@ -207,17 +207,24 @@ th:nth-child(1){width:25%}th:nth-child(2){width:26%}th:nth-child(3){width:16%}th
 .graph-view-switch button[aria-pressed=true]{background:#fff;color:#32815a;font-weight:600;box-shadow:0 1px 4px #35594518}
 .graph-view-switch button:focus-visible{outline:2px solid #65b98a;outline-offset:1px}
 @media(max-width:760px){.graph-view-switch button{padding:5px 8px;font-size:12px}.graph-heading{gap:7px}.graph-view-switch{margin-left:auto}}
+
+/* Four-column learning details after removing grade mastery. */
+main > .panel .table-wrap table{min-width:560px}
+main > .panel .table-wrap th:nth-child(1){width:32%}
+main > .panel .table-wrap th:nth-child(2){width:30%}
+main > .panel .table-wrap th:nth-child(3){width:19%}
+main > .panel .table-wrap th:nth-child(4){width:19%}
 </style></head><body><div class="shell">
 <header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button></header>
 
 <main><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-caption" id="scopeCount"></span><span class="scope-arrow">⌄</span></button></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select aria-label="学科" id="subject"><option value="math">数学</option><option value="english">英语</option></select></div><div class="selectbox small"><select id="classSelect" aria-label="班级"><option value="1">七年级1班</option><option value="2">七年级2班</option></select></div></section>
 <section class="panel map-panel"><div class="section-head graph-heading"><h2>知识图谱</h2><div class="focus-toolbar" id="graphPath" aria-label="知识图谱路径"></div><div class="graph-view-switch" role="group" aria-label="知识图谱展示范围"><button type="button" data-graph-view="chapter" aria-pressed="false">章节树</button><button type="button" data-graph-view="knowledge" aria-pressed="true">知识树</button></div></div><div class="focus-layout"><div class="graph-window" id="graphWindow" tabindex="0" aria-label="知识图谱，支持横向滚动或拖动"><div class="graph-track" id="graphTrack"></div></div><aside class="focus-info" id="graphInfo" aria-label="当前图谱焦点详情"></aside></div><div class="graph-legend" id="graphLegend"></div></section>
 <section class="panel"><div class="section-head"><h2>成绩概况</h2><div class="actions"><button class="greenbtn" data-placeholder="快速奖扣">快速奖扣</button><button class="linkbtn" id="detail">查看详情 〉</button></div></div><div class="overview"><div class="overall" id="overall"></div><div class="right-overview"><div class="rings" id="rings"></div><div class="roster" id="roster"></div><div class="pending" id="pending"></div></div></div></section>
-<section class="panel"><div class="section-head"><h2>学习详情</h2><div class="legend" id="legend"></div></div><div class="table-wrap"><table><thead><tr><th>知识点名称<span id="a11"></span></th><th>班级掌握度<span id="a12"></span><button class="sort" id="sort" aria-label="切换班级掌握度排序">▲▼</button></th><th>年级掌握度<span id="a14"></span></th><th>已评估人数<span id="a15"></span></th><th>累计练习题次<span id="a16"></span></th></tr></thead><tbody id="pointRows"></tbody></table></div><div class="foot">数据更新时间：2026-12-22 凌晨（模拟）<span id="a18"></span></div></section>
+<section class="panel"><div class="section-head"><h2>学习详情</h2><div class="legend" id="legend"></div></div><div class="table-wrap"><table><thead><tr><th>知识点名称<span id="a11"></span></th><th>班级掌握度<span id="a12"></span><button class="sort" id="sort" aria-label="切换班级掌握度排序">▲▼</button></th><th>已评估人数<span id="a15"></span></th><th>累计练习题次<span id="a16"></span></th></tr></thead><tbody id="pointRows"></tbody></table></div><div class="foot">数据更新时间：2026-12-22 凌晨（模拟）<span id="a18"></span></div></section>
 </main></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材-数学</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><h2 id="dialogTitle">学生整体掌握详情</h2><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><div class="toast" id="toast" hidden></div>
 <script>
 'use strict';
-function calculate(students, gradeStudents, keys, attempts) {
+function calculate(students, keys, attempts) {
  const valid=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100;
  const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
  const band=v=>!valid(v)?null:v>=95?0:v>=80?1:v>=60?2:v>=40?3:4;
@@ -229,11 +236,11 @@ function calculate(students, gradeStudents, keys, attempts) {
  const ids=new Set(students.map(s=>s.id));
  const points=keys.map(k=>{
   const vs=students.map(s=>s.mastery[k]).filter(valid);
-  const gv=gradeStudents.map(s=>s.mastery[k]).filter(valid);
   const logs=attempts.filter(a=>ids.has(a.studentId)&&a.keys.includes(k));
-  const cnt=new Set(logs.filter(a=>a.valid).map(a=>a.studentId+":"+a.id)).size;
+  // Count completed grading of whole questions in historical homework records only.
+  const cnt=logs.filter(a=>a.source==='作业系统'&&a.graded===true).length;
   const value=mean(vs);
-  return {key:k,value,grade:mean(gv),n:vs.length,gradeN:gv.length,count:cnt,band:band(value),status:value!==null?"rated":logs.length?"pending":"unpracticed"};
+  return {key:k,value,n:vs.length,count:cnt,band:band(value),status:value!==null?"rated":logs.length?"pending":"unpracticed"};
  });
  return {rows,completed,overall,highest:scores.length?Math.max(...scores):null,lowest:scores.length?Math.min(...scores):null,counts,points,pointCounts:Array.from({length:5},(_,i)=>points.filter(p=>p.band===i).length),unpracticed:points.filter(p=>p.status==="unpracticed").length,pending:points.filter(p=>p.status==="pending").length};
 }
@@ -283,9 +290,20 @@ for(let cls=1;cls<=2;cls++){studentNames.forEach((name,i)=>{
  ['e9','e10','e11','e12','e13'].forEach(k=>mastery[k]=null);
  students.push({id:cls+'-'+i,name:cls===1?name:'二班'+name,cls:String(cls),mastery});
 });}
+// Each mock record represents a student's attempt at one entire question,
+// including a composite question. A record may bind to several knowledge points.
 const attempts=[];
 students.forEach((s,i)=>Object.keys(points).forEach((k,j)=>{
- if(s.mastery[k]!==null){const count=2+(i*3+j*2)%8;for(let n=0;n<count;n++){const item={id:s.id+'-'+k+'-'+n,studentId:s.id,keys:[k],valid:true,source:n%2?'作业系统':'自适应学习'};attempts.push(item);if(n===0&&j===0)attempts.push({...item,source:'作业系统'});}}
+ if(s.mastery[k]!==null){
+   const count=2+(i*3+j*2)%8;
+   for(let n=0;n<count;n++){
+     const keys=[k];
+     if(k==='m7'&&n===1)keys.push('m8');
+     attempts.push({id:s.id+'-'+k+'-'+n,studentId:s.id,keys,graded:true,source:n%2?'作业系统':'自适应学习',subquestions:n%3===0?3:0});
+   }
+   // An ungraded homework question is excluded from cumulative question count.
+   if(j===6&&i%4===0)attempts.push({id:s.id+'-'+k+'-ungraded',studentId:s.id,keys:[k],graded:false,source:'作业系统',subquestions:2});
+ }
 }));
 const $=id=>document.getElementById(id);
 const state={subject:'math',book:'math-rj7a',selected:['m-b'],draft:[],cls:'1',active:0,sort:0,report:null,anchor:null};
@@ -297,24 +315,24 @@ const avgText=(vs)=>vs.length?vs.map(pct).join(' + '):'无有效数据';
 function render(){
  closePop();
  const book=allBooks[state.book];$('bookLabel').textContent=book.publisher+' · '+book.name;$('bookTrigger').title=$('bookLabel').textContent;
- const classStudents=students.filter(s=>s.cls===state.cls),keys=selectedKeys(state.selected),r=state.report=calculate(classStudents,students,keys,attempts),n=r.completed.length,total=r.rows.length;
- $('pointTags').innerHTML=levels.map((l,i)=>'<span class="point-chip" style="color:'+l.color+';background:'+l.bg+'">'+l.name+r.pointCounts[i]+'</span>').join('')+'<span class="point-chip">未练习'+r.unpracticed+'</span>'+(r.pending?'<span class="point-chip">待评估'+r.pending+'</span>':'');
+ const classStudents=students.filter(s=>s.cls===state.cls),keys=selectedKeys(state.selected),r=state.report=calculate(classStudents,keys,attempts),n=r.completed.length,total=r.rows.length;
+ $('pointTags').innerHTML='<span class="point-chip" style="color:'+levels[0].color+';background:'+levels[0].bg+'">精通 '+r.pointCounts[0]+' 个</span>';
  $('pointTags').insertAdjacentHTML('beforeend',ann('01'));
  $('scopeText').textContent=selectionLabel(state.subject,state.selected);$('scopeText').title=$('scopeText').textContent;$('scopeCount').textContent='已选 '+state.selected.length+' 个小节';
  renderGraph(r,keys);
  $('overall').innerHTML='<div class="big">'+pct(r.overall)+'</div><div class="muted">整体掌握度 '+ann('02')+'</div><div class="extremes"><div class="metric muted">最高掌握度 <strong>'+pct(r.highest)+'</strong>'+ann('03')+'</div><div class="metric muted">最低掌握度 <strong>'+pct(r.lowest)+'</strong>'+ann('04')+'</div></div><div class="coverage">已评估人数 <strong>'+n+'/'+total+'人</strong>'+ann('05')+'</div>';
  $('rings').innerHTML=levels.map((l,i)=>{
- const v=n?r.counts[i].length/n*100:null;
+ const v=n?Math.round(r.counts[i].length/n*100):null;
  return '<div class="ring '+(state.active===i?'active':'')+'" style="--level:'+l.color+'"><button class="ring" style="width:100%" data-band="'+i+'" aria-pressed="'+(state.active===i)+'" aria-label="'+l.name+'学生名单"><svg viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="56" stroke="#eeeeee" stroke-width="10" fill="none"/>'+(v?'<circle cx="65" cy="65" r="56" stroke="'+l.color+'" stroke-width="11" stroke-linecap="round" fill="none" stroke-dasharray="'+(v*3.51858)+' 351.858" transform="rotate(-90 65 65)"/>':'')+'<text x="65" y="74" text-anchor="middle" class="ring-value">'+pct(v)+'</text></svg></button><div class="ring-label-row"><button class="ring ringlabel" data-band="'+i+'">'+l.name+'</button>'+(i===0?ann('06'):'')+'</div></div>';
  }).join('');
  renderRoster();
  const incomplete=r.rows.filter(s=>s.overall===null);
  $('pending').innerHTML='<button id="unrated">尚未形成整体评估结果：'+incomplete.length+'人 〉</button>';
  $('legend').innerHTML='<span>掌握程度'+ann('17')+'</span>'+levels.map(l=>'<span class="legend-item"><i class="dot" style="background:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="dot" style="background:#bdbdbd"></i>未练习</span>';
- ['11','12','14','15','16','18'].forEach(id=>$('a'+id).innerHTML=ann(id));
+ ['11','12','15','16','18'].forEach(id=>$('a'+id).innerHTML=ann(id));
  let sorted=[...r.points];if(state.sort)sorted.sort((a,b)=>a.value===null?b.value===null?0:1:b.value===null?-1:state.sort*(a.value-b.value));
  $('sort').textContent=state.sort===1?'▲':state.sort===-1?'▼':'▲▼';
- $('pointRows').innerHTML=sorted.map((p,i)=>'<tr><td>'+points[p.key]+'</td><td>'+pct(p.value)+tag(p)+(i===0?ann('13'):'')+'</td><td>'+pct(p.grade)+'</td><td>'+p.n+'/'+total+'人</td><td>'+p.count+'</td></tr>').join('');
+ $('pointRows').innerHTML=sorted.map((p,i)=>'<tr><td>'+points[p.key]+'</td><td>'+pct(p.value)+tag(p)+(i===0?ann('13'):'')+'</td><td>'+p.n+'/'+total+'人</td><td>'+p.count+'</td></tr>').join('');
 }
 // Graph UI state is independent from the report's selected curriculum range.
 const graphFocus={mode:'subject',root:null,module:null,leaf:null,expanded:false,signature:'',view:'knowledge'};
@@ -455,7 +473,7 @@ function renderGraphInfo(r,keys){
    const p=report.get(k),group=m.groups.find(g=>g.keys.includes(k)),path=m.root+' / '+m.name+(group&&group.name!==m.name?' / '+group.name:'');
    html='<p class="focus-kicker">当前知识点</p><h3>'+points[k]+'</h3><p class="focus-parent">'+path+'</p>';
    if(p){
-     html+='<div class="focus-main-score">'+pct(p.value)+'</div><div class="focus-status">'+(p.band!==null?levels[p.band].name:p.status==='pending'?'待评估':'未练习')+' · 班级掌握度</div>'+graphStat('年级掌握度',pct(p.grade))+graphStat('已评估人数',p.n+'/'+r.rows.length+'人')+graphStat('累计练习题次',p.count);
+     html+='<div class="focus-main-score">'+pct(p.value)+'</div><div class="focus-status">'+(p.band!==null?levels[p.band].name:p.status==='pending'?'待评估':'未练习')+' · 班级掌握度</div>'+graphStat('已评估人数',p.n+'/'+r.rows.length+'人')+graphStat('累计练习题次',p.count);
    }else html+='<div class="focus-scope-off">非所选章节范围</div>';
    const rel=(demoRelations[state.subject]||[]).filter(([a,b])=>graphFocus.view!=='chapter'||(selected.has(a)&&selected.has(b)));
    html+='<div class="focus-divider"></div><div class="focus-label">直接前置知识点</div>'+links(rel.filter(x=>x[1]===k).map(x=>({id:x[0],name:points[x[0]]})))+'<div class="focus-label">直接后置知识点</div>'+links(rel.filter(x=>x[0]===k).map(x=>({id:x[1],name:points[x[1]]})));
@@ -520,22 +538,22 @@ function explain(id){
  const thresholds=levels.map(x=>x.name+' '+x.range).join('；');
  const validRule='未练习及尚无有效掌握度不参与；已评估的0%正常参与；计算及等级判断使用原始精度，最后显示至多一位小数。';
  const fields={
- '01':['各掌握等级知识点数量','快速识别章节或小节下班级共性的薄弱知识点，而非学生人数。','教材知识树、班级知识点掌握度及等级（字段12、13）','某等级知识点数 = COUNT(班级掌握等级为该等级的末级知识点)','仅统计所选章节或小节绑定的末级知识点（多选去重），对知识点纵向聚合后分类；图谱扩展节点不纳入。未练习指班级内无人练习该知识点；有练习但无有效结果另列待评估。',scopeName+'：'+levels.map((x,i)=>x.name+r.pointCounts[i]+'个').join('，')+'，未练习'+r.unpracticed+'个，待评估'+r.pending+'个。'],
- '02':['班级整体掌握度','反映已完成全部知识点评估学生的整体水平，须结合已评估人数理解。', '学生个人整体掌握度（字段09）','班级整体掌握度 = Σ有效学生个人整体掌握度 ÷ 已形成个人整体掌握度的学生人数','仅所有范围内知识点均形成有效掌握度的学生参与；无人符合时显示—。',n?'('+avgText(r.completed.map(s=>s.overall))+') ÷ '+n+' = '+pct(r.overall):'无有效学生，显示—。'],
- '03':['最高掌握度','识别当前范围内整体掌握水平最高的学生。','学生个人整体掌握度（字段09）','MAX(有效学生个人整体掌握度)','未形成个人整体掌握度不参与；无有效学生显示—。','当前最高：'+pct(r.highest)],
- '04':['最低掌握度','识别当前范围内整体掌握水平最低的学生，为个别辅导提供参考。','学生个人整体掌握度（字段09）','MIN(有效学生个人整体掌握度)','未形成个人整体掌握度不参与；无有效学生显示—。','当前最低：'+pct(r.lowest)],
+ '01':['精通知识点数量','反映当前所选范围内，班级整体已达到精通等级的知识点数量。','教材知识树、班级知识点掌握度及等级（字段12、13）','精通知识点数 = COUNT(当前所选范围内班级掌握度 ≥ 95%的末级知识点)','仅统计当前所选章节或小节绑定的末级知识点，多选按知识点ID去重；班级掌握度按字段12计算，达到[95%, 100%]才计入精通；图谱扩展节点不纳入。',scopeName+'：精通'+r.pointCounts[0]+'个。'],
+ '02':['班级整体掌握度','反映当前所选范围内已完成全部知识点评估学生的整体水平，须结合已评估人数理解。','学生个人整体掌握度（字段09）','班级整体掌握度 = Σ有效学生个人整体掌握度 ÷ 有效学生人数','有效学生：当前班级中，在当前所选范围内的全部末级知识点均已形成有效掌握度（0%至100%的学生端最新计算结果）的学生。任一知识点未练习或尚无掌握度计算结果，该学生均不参与整体掌握度计算。无人符合时显示—。',n?'('+avgText(r.completed.map(s=>s.overall))+') ÷ '+n+' = '+pct(r.overall):'无有效学生，显示—。'],
+ '03':['最高掌握度','识别当前所选范围内整体掌握水平最高的学生。','学生个人整体掌握度（字段09）','MAX(有效学生个人整体掌握度)','当前所选范围内，未形成个人整体掌握度的学生不参与；无有效学生显示—。','当前最高：'+pct(r.highest)],
+ '04':['最低掌握度','识别当前所选范围内整体掌握水平最低的学生，为个别辅导提供参考。','学生个人整体掌握度（字段09）','MIN(有效学生个人整体掌握度)','当前所选范围内，未形成个人整体掌握度的学生不参与；无有效学生显示—。','当前最低：'+pct(r.lowest)],
  '05':['整体已评估人数','说明成绩概况覆盖的学生范围，避免将部分学生的结果理解为全班水平。','班级统计名单、学生知识点掌握度','已评估人数 = COUNT(当前范围全部知识点均有有效掌握度的学生)；覆盖率 = 已评估人数 ÷ 班级学生总人数 × 100%','显示已评估人数/班级学生总人数；无有效整体结果仍显示0/总人数。',n+'/'+total+'人，覆盖率'+pct(total?n/total*100:null)],
- '06':['各掌握等级学生占比','了解完成整体评估学生的掌握等级分布。','学生个人整体掌握等级（字段10）','某等级学生占比 = 该等级学生人数 ÷ 已形成个人整体掌握度的学生人数 × 100%','分母不含未完成全部知识点评估的学生；分母为0显示—；等级占比合计因四舍五入可能略有误差。',l.name+'：'+counts+' ÷ '+n+' = '+pct(n?counts/n*100:null)],
- '07':['各掌握等级学生人数','了解需要分层指导的学生数量。','学生个人整体掌握等级（字段10）','COUNT(个人整体掌握等级 = 当前选中等级)','只统计已形成个人整体掌握度的学生；无对应学生显示0。',l.name+'人数：'+counts+'人。'],
+ '06':['各掌握等级学生占比','了解完成整体评估学生的掌握等级分布。','学生个人整体掌握等级（字段10）','某等级学生占比 = 该等级学生人数 ÷ 已形成个人整体掌握度的学生人数 × 100%','分母不含未完成全部知识点评估的学生；分母为0显示—；各等级占比四舍五入取整。',l.name+'：'+counts+' ÷ '+n+' × 100% = '+pct(n?Math.round(counts/n*100):null)],
+ '07':['各掌握等级学生人数','了解需要分层指导的学生数量。','学生个人整体掌握度及掌握等级（字段09、10）','某等级学生人数 = COUNT(个人整体掌握度落入该等级数值区间的有效学生)','先计算学生在当前所选范围内全部末级知识点掌握度的平均值，再按个人整体掌握度的原始数值划分等级：'+thresholds+'；未形成个人整体掌握度的学生不参与；无对应学生显示0。',l.name+'区间：'+l.range+'；符合该区间的学生共'+counts+'人。'],
  '08':['各掌握等级学生名单','定位具体需要关注或可给予进阶学习任务的学生。','班级学生名单、学生个人整体掌握等级','筛选个人整体掌握等级 = 当前所选等级的学生，展示姓名及个人整体掌握度','切换环形图等级时更新名单；名单仅包含已形成整体掌握度的学生。',r.counts[state.active].map(s=>s.name+' '+pct(s.overall)).join('、')||'暂无该等级学生。'],
  '09':['学生个人整体掌握度','将学生在多个知识点上的掌握情况聚合为一个章节或小节指标。',base,'个人整体掌握度 = Σ当前范围内各知识点有效掌握度 ÷ 当前范围末级知识点总数','全部知识点均有有效掌握度才计算，等权平均；章节或多选范围直接按去重后的末级知识点计算，不平均各小节。',sample?sample.name+'：('+avgText(vals)+') ÷ '+keys.length+' = '+pct(sample.overall):'当前无完成全部知识点评估的学生。'],
  '10':['学生个人整体掌握等级','将个人整体掌握度转换为统一等级，支撑学生分组。','学生个人整体掌握度（字段09）','等级 = 按统一阈值映射个人整体掌握度',thresholds+'；无整体结果不分配掌握等级。',sample?sample.name+' '+pct(sample.overall)+' → '+levels[sample.band].name:'暂无有效整体结果。'],
  '11':['知识点名称与统计范围','确定教师报告所覆盖的教学内容，确保上下模块统计范围一致。','教材体系知识树与末级知识点绑定关系','小节：获取直接绑定的末级知识点；章节：汇总各小节绑定的末级知识点；多选时合并所有选中范围，按知识点ID去重。','按当前选定的教材、章节或小节获取范围；图谱中扩展展示的灰色知识点不参与报告统计；本原型采用模拟绑定。',scopeName+'，共'+keys.length+'个：'+keys.map(k=>points[k]).join('、')],
- '12':['班级知识点掌握度','识别班级在单个知识点上的平均掌握水平，支撑共性问题讲解。',base+'、当前班级名单','班级知识点掌握度 = Σ班级学生该知识点有效掌握度 ÷ 已形成该知识点掌握度的学生人数',validRule+'；无有效数据显示—；学生即使未完成整个小节评估，仍参与其已评估知识点统计。',pointName+'：'+(first.n?'('+avgText(pointVals)+') ÷ '+first.n+' = '+pct(first.value):'无有效数据，显示—。')],
- '13':['班级知识点掌握等级','通过等级直观呈现单个知识点的掌握情况，并为顶部知识点数量统计提供分类。','班级知识点掌握度（字段12）','等级 = 按统一阈值映射班级知识点掌握度',thresholds+'；无有效结果时，区分未练习与暂无评估结果，不划为未掌握。',pointName+'：'+pct(first.value)+' → '+(first.band===null?'无掌握等级':levels[first.band].name)],
- '14':['年级知识点掌握度','为教师提供同校同年级的参考水平，辅助判断本班共性薄弱点。',base+'、同校同年级统计名单','年级知识点掌握度 = Σ同年级学生该知识点有效掌握度 ÷ 已形成该知识点掌握度的年级学生人数',validRule+'；直接按学生计算，不对班级平均值再次平均；范围须匹配学科与知识点。',pointName+'：年级'+first.gradeN+'人参与，结果'+pct(first.grade)+'。'],
+ '12':['班级知识点掌握度','识别班级在单个知识点上的平均掌握水平，支撑共性问题讲解。',base+'、当前班级名单','班级知识点掌握度 = Σ班级学生该知识点有效掌握度 ÷ 已形成该知识点有效掌握度的学生人数','有效掌握度：学生端已针对该学生、该知识点生成的最新掌握度数值，取值范围为0%至100%（含0%及100%）。未练习或尚未生成掌握度数值时不参与计算；已评估的0%正常参与；学生即使未完成整个小节评估，仍参与其已评估知识点统计。无有效数据显示—；计算及等级判断使用原始精度，最后显示至多一位小数。',pointName+'：'+(first.n?'('+avgText(pointVals)+') ÷ '+first.n+' = '+pct(first.value):'无有效数据，显示—。')],
+ '13':['班级知识点掌握等级','通过等级直观呈现单个知识点的掌握情况，并为顶部精通知识点数量统计提供依据。','班级知识点掌握度（字段12）','等级 = 按统一阈值映射班级知识点掌握度',thresholds+'；无有效结果时，区分未练习与暂无评估结果，不划为未掌握。',pointName+'：'+pct(first.value)+' → '+(first.band===null?'无掌握等级':levels[first.band].name)],
+
  '15':['知识点已评估人数','说明每个知识点的掌握度基于多少学生，辅助判断结果代表性。','班级学生名单、学生该知识点有效掌握度','COUNT(当前班级该知识点已有有效掌握度的学生)','显示已评估人数/班级学生总人数；0%有效掌握度计入人数；无需完成整个章节评估。',pointName+'：'+first.n+'/'+total+'人。'],
- '16':['累计练习题次','反映班级学生在某知识点上的练习投入量，而非不同习题数量。','自适应学习、作业系统与知识点关联的历史作答记录','COUNT DISTINCT(学生ID + 作答记录唯一ID)，限定当前班级与当前知识点','同一题不同有效作答可重复计数；同一次作答跨系统去重；本原型按有效标记筛选。',pointName+'：'+first.count+'题次。','待确认：有效作答的具体判定、未批改记录、带子题计数粒度、多知识点归属、历史统计范围。'],
+ '16':['累计练习题次','反映当前班级学生在作业系统中针对该知识点的历史练习投入情况。','当前班级学生名单、作业系统历史题目作答与批改记录、题目与知识点绑定关系','累计练习题次 = Σ当前班级学生在作业系统历史记录中已完成批改且绑定该知识点的大题作答次数','有效作答：已完成批改的题目，未完成批改不计入；带子题的题目按大题维度计数，整道大题完成批改后计1次，不按子题累加；无子题题目按一道题计1次；同一道题绑定多个知识点时，每个绑定知识点分别+1；统计范围为当前班级学生在作业系统中的全部历史记录，不限当前章节学习时间；同一道题不同次作答完成批改后分别累计。',pointName+'：'+first.count+'题次。示例：一道已完成批改的大题包含3个子题，且绑定知识点A、B，则A和B各+1。'],
  '17':['掌握等级划分','教师与学生端使用相同口径，保证掌握状态含义一致。','学生端统一掌握等级规则','按数值所在区间确定等级：'+thresholds,'未练习 = 无任何题目练习；与已练习但0%的未掌握不同；有练习但无有效结果单独处理。','40% → 初步掌握；60% → 基本掌握；80% → 熟练掌握；95% → 精通。'],
  '18':['数据更新时间','帮助教师理解报告的统计时点与数据时效。','学生端掌握度计算结果、班级名单、知识点关系及作答记录快照','当日数据截止 → 学生端掌握度计算完成 → 次日凌晨教师端聚合','教师端任务依赖学生端计算完成；原型展示固定模拟快照，未接真实定时任务。','示例：12月21日数据于12月22日凌晨更新。']
  };return fields[id];
