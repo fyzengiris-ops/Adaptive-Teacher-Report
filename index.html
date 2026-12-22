@@ -155,6 +155,25 @@ th:nth-child(1){width:25%}th:nth-child(2){width:26%}th:nth-child(3){width:16%}th
 .rel-line:after{content:"";border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid var(--rel);position:absolute;right:-1px;top:-5px}
 @media(max-width:1050px){.focus-layout{grid-template-columns:minmax(0,1fr) 190px;gap:9px}.focus-info{padding:10px}}
 @media(max-width:760px){.focus-layout{grid-template-columns:minmax(0,1fr)}.focus-info{max-height:none}.focus-toolbar{gap:4px}.focus-crumb{font-size:12px;padding:5px 7px}}
+
+/* Context-aware grouped relation network. Upper modules are labels, never scores. */
+.focus-toolbar{min-height:36px;padding-bottom:9px}
+.focus-reset{margin-left:auto;border:0;background:transparent;color:#55946d;font-size:12px;padding:6px 4px}
+.focus-layout .graph-window{background:#fff;min-height:0}
+.focus-layout .graph-track{display:block;position:relative;min-width:100%;width:max-content}
+.network-canvas{position:relative;isolation:isolate;user-select:none}
+.network-node{position:absolute;transform:translate(-50%,-50%);width:128px;height:46px;display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 7px;border:1px solid #d9e6dc;border-radius:9px;background:#fff;color:#3b5143;font-size:12px;line-height:1.35;text-align:left;cursor:pointer;z-index:2;touch-action:manipulation}
+.network-node .orbit-name{min-width:0;overflow-wrap:anywhere}
+.network-node .node-gem{width:17px;height:17px;flex:0 0 17px;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%);background:linear-gradient(135deg,#ffffffa0,transparent 45%),var(--node-color)}
+.network-node.in-scope{border:1.5px solid color-mix(in srgb,var(--node-color) 72%,white);background:white;font-weight:600;box-shadow:0 2px 6px #264b3410}
+.network-node.unknown{border-color:#82c19a}
+.network-node.out-scope{background:#f5f6f5;border-color:#e1e6e2;color:#98a29b}
+.network-node.is-leaf-focus{border-color:#53b783;box-shadow:0 0 0 3px #53b78335;z-index:4}
+.network-node.related:not(.is-leaf-focus){box-shadow:0 0 0 2px #83a9cd38}
+.network-node:hover{border-color:#65b98a}
+.network-module-label{position:absolute;z-index:3;border:0;background:transparent;color:#547264;font-size:15px;font-weight:600;display:flex;gap:5px;align-items:center;min-height:27px;padding:1px 5px;cursor:pointer}
+.network-module-label:hover{color:#258754}.network-module-label .module-domain{font-size:11px;font-weight:400;color:#8c9e94}
+.focus-info{max-height:400px}
 </style></head><body><div class="shell">
 <header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button></header>
 
@@ -265,7 +284,7 @@ function render(){
  $('pointRows').innerHTML=sorted.map((p,i)=>'<tr><td>'+points[p.key]+'</td><td>'+pct(p.value)+tag(p)+(i===0?ann('13'):'')+'</td><td>'+pct(p.grade)+'</td><td>'+p.n+'/'+total+'人</td><td>'+p.count+'</td></tr>').join('');
 }
 // Graph UI state is independent from the report's selected curriculum range.
-const graphFocus={mode:'overview',root:null,module:null,leaf:null,signature:''};
+const graphFocus={mode:'subject',root:null,module:null,leaf:null,expanded:false,signature:''};
 // Demonstration relationships only: prerequisite -> subsequent point.
 const demoRelations={
  math:[['m1','m2'],['m2','m3'],['m3','m4'],['m3','m9'],['m6','m9'],['m4','m7'],['m3','m7'],['m7','m8'],['m4','m8'],['m7','m13'],['m8','m13'],['m7','m10'],['m5','m11'],['m10','m11'],['m10','m12'],['m13','m19'],['m14','m15'],['m14','m16'],['m16','m17'],['m17','m19'],['m18','m19']],
@@ -274,104 +293,124 @@ const demoRelations={
 function moduleKeys(m){return [...new Set(m.groups.flatMap(g=>g.keys))];}
 function getModule(id){return modules[state.subject].find(m=>m.id===id);}
 function moduleOf(k){return modules[state.subject].find(m=>moduleKeys(m).includes(k));}
-function graphReset(){graphFocus.mode='overview';graphFocus.root=null;graphFocus.module=null;graphFocus.leaf=null;}
+// Automatically choose the closest shared displayed module/domain.
+function initialGraphScope(subject,keys){
+ const ms=includedModules(subject,keys),roots=[...new Set(ms.map(m=>m.root))];
+ if(ms.length===1)return {mode:'module',root:ms[0].root,module:ms[0].id};
+ if(roots.length===1)return {mode:'root',root:roots[0],module:null};
+ return {mode:'subject',root:null,module:null};
+}
+function graphReset(keys=selectedKeys(state.selected)){
+ Object.assign(graphFocus,initialGraphScope(state.subject,keys),{leaf:null,expanded:false});
+}
+function visibleGraphModules(keys){
+ const all=modules[state.subject],relevant=includedModules(state.subject,keys);
+ if(graphFocus.mode==='module')return all.filter(m=>m.id===graphFocus.module);
+ if(graphFocus.mode==='root')return (graphFocus.expanded?all:relevant).filter(m=>m.root===graphFocus.root);
+ return graphFocus.expanded?all:relevant;
+}
 function graphPathButton(kind,id,label,current){
- return '<button type="button" class="focus-crumb'+(current?' current':'')+'" data-graph-kind="'+kind+'" data-graph-id="'+id+'" '+(current?'disabled':'')+'>'+label+'</button>';
+ return '<button type="button" class="focus-crumb'+(current?' current':'')+'" data-graph-kind="'+kind+'" data-graph-id="'+id+'" '+(current?'aria-current="location"':'')+'>'+label+'</button>';
 }
 function graphNav(kind,id){
- if(kind==='overview'){graphReset();}
- else if(kind==='root'){graphFocus.mode='root';graphFocus.root=id;graphFocus.module=null;graphFocus.leaf=null;}
- else if(kind==='module'){const m=getModule(id);if(!m)return;graphFocus.mode='module';graphFocus.root=m.root;graphFocus.module=id;graphFocus.leaf=null;}
+ const keys=selectedKeys(state.selected);
+ if(kind==='overview'){graphReset(keys);}
+ else if(kind==='subject'){graphFocus.mode='subject';graphFocus.root=null;graphFocus.module=null;graphFocus.leaf=null;graphFocus.expanded=true;}
+ else if(kind==='root'){graphFocus.mode='root';graphFocus.root=id;graphFocus.module=null;graphFocus.leaf=null;graphFocus.expanded=true;}
+ else if(kind==='module'){const m=getModule(id);if(!m)return;graphFocus.mode='module';graphFocus.root=m.root;graphFocus.module=id;graphFocus.leaf=null;graphFocus.expanded=true;}
  else if(kind==='leaf'){
    const m=moduleOf(id);if(!m)return;
-   graphFocus.mode='module';graphFocus.root=m.root;graphFocus.module=m.id;graphFocus.leaf=graphFocus.leaf===id?null:id;
+   // Selecting a visible leaf does not change the current module grouping.
+   if(!visibleGraphModules(keys).some(x=>x.id===m.id)){graphFocus.mode='module';graphFocus.root=m.root;graphFocus.module=m.id;graphFocus.expanded=true;}
+   graphFocus.leaf=graphFocus.leaf===id?null:id;
  }
- renderGraph(state.report,selectedKeys(state.selected),true);
+ renderGraph(state.report,keys,true);
 }
-function graphNode(kind,id,label,x,y,options={}){
- const {active=true,band=null,focused=false,related=false,sub='',center=false}=options;
- const cls=['orbit-node',kind==='root'?'is-root':kind==='module'?'is-module':'',center?'center-root':'',active?'in-scope':'out-scope',kind==='leaf'&&active&&band===null?'unknown':'',focused?'is-leaf-focus':'',related?'related':''].filter(Boolean).join(' ');
- const color=active&&band!==null?levels[band].color:'#c1c9c4';
- return '<button type="button" class="'+cls+'" data-graph-kind="'+kind+'" data-graph-id="'+id+'" style="left:'+x+'px;top:'+y+'px;--node-color:'+color+'" '+(focused?'aria-pressed="true"':'')+'>'+ (kind==='leaf'?'<i class="node-gem" aria-hidden="true"></i>':'')+'<span class="orbit-name">'+label+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</button>';
+function graphNode(id,label,x,y,options={}){
+ const {active=true,band=null,focused=false,related=false}=options;
+ const cls=['network-node',active?'in-scope':'out-scope',active&&band===null?'unknown':'',focused?'is-leaf-focus':'',related?'related':''].filter(Boolean).join(' ');
+ const color=active&&band!==null?levels[band].color:'#c7ceca';
+ return '<button type="button" class="'+cls+'" data-graph-kind="leaf" data-graph-id="'+id+'" style="left:'+x+'px;top:'+y+'px;--node-color:'+color+'" aria-pressed="'+focused+'"><i class="node-gem" aria-hidden="true"></i><span class="orbit-name">'+label+'</span></button>';
 }
-function orbitGeometry(n,width,cy=192){
- const rx=Math.min(width/2-82,Math.max(135,n*29)),ry=n>=9?139:n>=5?119:101;
- return {rx,ry,cx:width/2,cy};
+function networkOrder(ids,relations,selected){
+ // Stable topological order for the illustrative prerequisite DAG.
+ // Cyclic/missing relation data falls back to the original module order.
+ const set=new Set(ids),index=new Map(ids.map((k,i)=>[k,i])),degree=new Map(ids.map(k=>[k,0])),out=new Map(ids.map(k=>[k,[]]));
+ relations.forEach(([a,b])=>{if(set.has(a)&&set.has(b)&&a!==b){out.get(a).push(b);degree.set(b,degree.get(b)+1);}});
+ const ready=ids.filter(k=>!degree.get(k)),result=[];
+ while(ready.length){ready.sort((a,b)=>Number(selected.has(b))-Number(selected.has(a))||index.get(a)-index.get(b));const k=ready.shift();result.push(k);for(const next of out.get(k)){degree.set(next,degree.get(next)-1);if(!degree.get(next))ready.push(next);}}
+ return [...result,...ids.filter(k=>!result.includes(k))];
 }
-function orbitPositions(ids,geo){
- return ids.map((id,i)=>{const a=ids.length===2?Math.PI*i:ids.length===1?-Math.PI/2:-Math.PI/2+i*Math.PI*2/ids.length;
- return {id,x:geo.cx+Math.cos(a)*geo.rx,y:geo.cy+Math.sin(a)*geo.ry};});
-}
-function orbitOutline(cx,cy,rx,ry){return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="#eaf6ee" fill-opacity=".25" stroke="#dcece1" stroke-width="1.2" stroke-dasharray="4 5"/>';}
-function graphEdge(a,b,kind){
- const dx=b.x-a.x,dy=b.y-a.y;
- if(!dx&&!dy)return '';
- // Start/end at the approximate node outline, and bend the line so it is
- // visually distinct from the spatial hierarchy.
- const cut=(x,y)=>1/Math.max(Math.abs(x)/66,Math.abs(y)/26);
- const ta=cut(dx,dy),tb=cut(-dx,-dy);
- if(ta+tb>=.97)return '';
- const sx=a.x+dx*ta,sy=a.y+dy*ta,ex=b.x-dx*tb,ey=b.y-dy*tb;
- const d=Math.hypot(dx,dy),bend=Math.min(48,d*.13),mx=(sx+ex)/2-dy/d*bend,my=(sy+ey)/2+dx/d*bend;
- const col=kind==='pre'?'#648eba':'#59a37b';
- return '<path d="M'+sx+' '+sy+' Q'+mx+' '+my+' '+ex+' '+ey+'" fill="none" stroke="'+col+'" stroke-width="1.9" stroke-linecap="round" opacity=".9" marker-end="url(#arrow-'+kind+')"/>';
-}
-function makeOrbitCanvas(r,keys){
- const selected=new Set(keys),report=new Map(r.points.map(p=>[p.key,p]));
- const relevant=includedModules(state.subject,keys);
- const win=$('graphWindow'),available=Math.max(420,win.clientWidth-2);
- let width=available,height=394,lines='',buttons='',positions=new Map();
- const relations=demoRelations[state.subject]||[],focus=graphFocus.leaf;
- const related=new Set(focus?relations.flatMap(([a,b])=>a===focus?[b]:b===focus?[a]:[]):[]);
- function leaf(k,x,y){
-   const p=report.get(k);positions.set(k,{x,y});
-   buttons+=graphNode('leaf',k,points[k],x,y,{active:selected.has(k),band:p?.band??null,focused:focus===k,related:related.has(k)});
- }
- function addCluster(m,ids,left,clusterW,cy){
-   const geo=orbitGeometry(ids.length,clusterW,cy);geo.cx+=left;
-   lines+=orbitOutline(geo.cx,geo.cy,geo.rx,geo.ry);
-   buttons+=graphNode('module',m.id,m.name,geo.cx,geo.cy,{active:moduleKeys(m).some(k=>selected.has(k)),sub:graphFocus.mode==='module'?'知识模块':ids.length+'个知识点'});
-   orbitPositions(ids,geo).forEach(p=>leaf(p.id,p.x,p.y));
- }
- if(graphFocus.mode==='module'&&getModule(graphFocus.module)){
-   const m=getModule(graphFocus.module),ids=moduleKeys(m);
-   width=Math.max(available,ids.length>=9?Math.max(900,ids.length*66):ids.length>=5?650:500);
-   addCluster(m,ids,0,width,193);
- }else if(graphFocus.mode==='root'){
-   const ms=modules[state.subject].filter(m=>m.root===graphFocus.root);
-   width=Math.max(available,ms.length*190,510);const geo={cx:width/2,cy:193,rx:Math.min(width/2-90,Math.max(145,ms.length*64)),ry:116};
-   lines+=orbitOutline(geo.cx,geo.cy,geo.rx,geo.ry);
-   buttons+=graphNode('root',graphFocus.root,graphFocus.root,geo.cx,geo.cy,{center:true});
-   orbitPositions(ms.map(m=>m.id),geo).forEach(p=>{const m=getModule(p.id);buttons+=graphNode('module',m.id,m.name,p.x,p.y,{active:moduleKeys(m).some(k=>selected.has(k)),sub:moduleKeys(m).filter(k=>selected.has(k)).length+'个所选知识点'});});
+function networkEdge(a,b,kind,lane){
+ const col={active:'#568d73',weak:'#b7c6bd',pre:'#638fbd',post:'#3a9e76'}[kind];
+ const opacity=kind==='weak'?.65:1,weight=kind==='weak'?1.2:kind==='active'?2:2.5;
+ const side=b.x>=a.x?1:-1;
+ let d;
+ if(a.region===b.region&&a.row===b.row&&Math.abs(a.col-b.col)===1){
+   d='M'+(a.x+side*64)+' '+a.y+' H'+(b.x-side*68);
+ }else if(a.region===b.region&&a.col===b.col&&Math.abs(a.row-b.row)===1){
+   const v=b.y>a.y?1:-1;d='M'+a.x+' '+(a.y+v*23)+' V'+(b.y-v*27);
  }else{
-   // One continuous canvas. Modules sharing a first-level root form one
-   // spatial domain, never separate graph cards.
-   const groups=new Map();relevant.forEach(m=>{if(!groups.has(m.root))groups.set(m.root,[]);groups.get(m.root).push(m);});
-   const specs=[...groups].map(([root,ms])=>({root,ms:ms.map(m=>{const ids=moduleKeys(m).filter(k=>selected.has(k));return {m,ids,w:ids.length>=9?Math.max(900,ids.length*66):ids.length>=5?650:ids.length>=3?490:390};})}));
-   const total=specs.reduce((sum,g)=>sum+g.ms.reduce((n,m)=>n+m.w,0)+32,0);
-   width=Math.max(available,total);
-   const extra=(width-total)/Math.max(1,relevant.length);let left=0;
-   specs.forEach(g=>{
-     const gw=g.ms.reduce((sum,m)=>sum+m.w+extra,0)+32;
-     lines+='<rect x="'+(left+8)+'" y="38" width="'+(gw-16)+'" height="348" rx="46" fill="#f5faf6" fill-opacity=".6" stroke="#e1ede4"/>';
-     buttons+=graphNode('root',g.root,g.root,left+gw/2,38);
-     let x=left+16;
-     g.ms.forEach(m=>{const w=m.w+extra;addCluster(m.m,m.ids,x,w,211);x+=w;});left+=gw;
-   });
- }
- if(focus){
-   for(const [a,b] of relations){
-     if(a!==focus&&b!==focus)continue;
-     if(positions.has(a)&&positions.has(b))lines+=graphEdge(positions.get(a),positions.get(b),b===focus?'pre':'post');
+   // Route through the empty horizontal corridors between rows and
+   // vertical gutters between columns, avoiding the node boxes.
+   const shift=(lane%5-2)*2.5,sy=a.y+30+shift,ty=b.y+30+shift;
+   const gutter=a.x+side*(a.cell/2),targetGutter=b.x-side*(b.cell/2);
+   if(a.row===b.row){d='M'+a.x+' '+(a.y+23)+' V'+sy+' H'+b.x+' V'+(b.y+27);}
+   else if(a.region!==b.region){
+     const bridge=side>0?(a.right+b.left)/2:(b.right+a.left)/2;
+     d='M'+a.x+' '+(a.y+23)+' V'+sy+' H'+bridge+' V'+ty+' H'+b.x+' V'+(b.y+27);
+   }else{
+     const mid=(gutter+targetGutter)/2;
+     const columnGutter=Math.abs(a.col-b.col)>1?gutter:Math.abs(mid-gutter)<2?gutter:targetGutter;
+     d='M'+a.x+' '+(a.y+23)+' V'+sy+' H'+columnGutter+' V'+ty+' H'+b.x+' V'+(b.y+27);
    }
  }
- const defs='<defs><marker id="arrow-pre" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="#648eba"/></marker><marker id="arrow-post" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="#59a37b"/></marker></defs>';
- return {html:'<div class="orbit-canvas" style="width:'+width+'px;height:'+height+'px"><svg class="orbit-lines" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'+defs+lines+'</svg>'+buttons+'</div>',positions,width};
+ return '<path d="'+d+'" stroke="'+col+'" stroke-width="'+weight+'" opacity="'+opacity+'" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#network-'+kind+')"/>';
+}
+function makeNetworkCanvas(r,keys){
+ const selected=new Set(keys),report=new Map(r.points.map(p=>[p.key,p])),relations=demoRelations[state.subject]||[],focus=graphFocus.leaf;
+ const ms=visibleGraphModules(keys),single=graphFocus.mode==='module',available=Math.max(420,$('graphWindow').clientWidth-2);
+ const gap=24,pad=14,cell=166,rowH=83,head=single?20:54;
+ const specs=ms.map(m=>{
+   const ids=networkOrder(moduleKeys(m),relations,selected);
+   const cols=single?Math.max(3,Math.min(5,Math.floor((available-28)/cell))):ids.length>=10?4:ids.length>=6?3:2;
+   return {m,ids,cols,rows:Math.ceil(ids.length/cols),w:cols*cell+20};
+ });
+ const minWidth=specs.reduce((n,x)=>n+x.w,0)+Math.max(0,specs.length-1)*gap+pad*2,width=Math.max(available,minWidth);
+ const height=Math.max(230,head+Math.max(1,...specs.map(x=>x.rows))*rowH+20);
+ const positions=new Map(),related=new Set(focus?relations.flatMap(([a,b])=>a===focus?[b]:b===focus?[a]:[]):[]);
+ let backgrounds='',buttons='',left=pad+(width-minWidth)/2;
+ specs.forEach((spec,i)=>{
+   const {m,ids,cols,w}=spec,right=left+w;
+   if(!single){
+     const any=ids.some(k=>selected.has(k)),fill=i%2?'#f4f7fa':'#f2f8f4',border=any?(i%2?'#d4e0e9':'#cfe3d4'):'#e4e9e6';
+     backgrounds+='<rect x="'+left+'" y="12" width="'+w+'" height="'+(height-24)+'" rx="18" fill="'+fill+'" fill-opacity=".76" stroke="'+border+'" stroke-width="1.2"/>';
+     buttons+='<button type="button" class="network-module-label" data-graph-kind="module" data-graph-id="'+m.id+'" style="left:'+(left+13)+'px;top:24px">'+(graphFocus.mode==='subject'?'<span class="module-domain">'+m.root+' / </span>':'')+m.name+' <span aria-hidden="true">›</span></button>';
+   }
+   ids.forEach((k,j)=>{
+     const row=Math.floor(j/cols),col=j%cols,x=left+10+cell*(col+.5),y=head+33+row*rowH;
+     const p=report.get(k);positions.set(k,{x,y,row,col,cell,region:m.id,left,right});
+     buttons+=graphNode(k,points[k],x,y,{active:selected.has(k),band:p?.band??null,focused:focus===k,related:related.has(k)});
+   });
+   left=right+gap;
+ });
+ const colors={active:'#568d73',weak:'#b7c6bd',pre:'#638fbd',post:'#3a9e76'};
+ const defs='<defs>'+Object.entries(colors).map(([kind,col])=>'<marker id="network-'+kind+'" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="'+col+'"/></marker>').join('')+'</defs>';
+ const edgeLayers={weak:[],active:[],pre:[],post:[]};
+ relations.forEach(([a,b],i)=>{
+   if(!positions.has(a)||!positions.has(b))return;
+   const aSel=selected.has(a),bSel=selected.has(b);
+   let kind;
+   if(focus===b)kind='pre';else if(focus===a)kind='post';else if(aSel&&bSel)kind='active';else if(aSel||bSel)kind='weak';else return;
+   edgeLayers[kind].push(networkEdge(positions.get(a),positions.get(b),kind,i));
+ });
+ const lines=Object.values(edgeLayers).flat().join('');
+ return {html:'<div class="network-canvas" style="width:'+width+'px;height:'+height+'px"><svg class="orbit-lines" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'+defs+backgrounds+lines+'</svg>'+buttons+'</div>',positions,width};
 }
 function graphLink(kind,id,label){return '<button type="button" class="focus-link" data-graph-kind="'+kind+'" data-graph-id="'+id+'">'+label+'</button>';}
 function graphStat(label,value){return '<div class="focus-stat"><span>'+label+'</span><b>'+value+'</b></div>';}
 function renderGraphInfo(r,keys){
- const selected=new Set(keys),m=getModule(graphFocus.module),k=graphFocus.leaf,report=new Map(r.points.map(p=>[p.key,p]));
+ const selected=new Set(keys),k=graphFocus.leaf,m=k?moduleOf(k):getModule(graphFocus.module),report=new Map(r.points.map(p=>[p.key,p]));
  const links=(arr,kind='leaf')=>'<div class="focus-links">'+(arr.length?arr.map(x=>graphLink(kind,x.id,x.name)).join(''):'<span class="no-links">—</span>')+'</div>';
  let html='';
  if(k&&m){
@@ -386,7 +425,7 @@ function renderGraphInfo(r,keys){
    const ids=moduleKeys(m),chosen=ids.filter(k=>selected.has(k));
    html='<p class="focus-kicker">当前知识模块</p><h3>'+m.name+'</h3><p class="focus-parent">'+m.root+'</p>'+graphStat('下属末级知识点',ids.length+'个')+graphStat('所选章节知识点',chosen.length+'个')+'<div class="focus-divider"></div><div class="focus-label">本次范围</div>'+links(chosen.map(k=>({id:k,name:points[k]})));
  }else if(graphFocus.mode==='root'){
-   const ms=modules[state.subject].filter(m=>m.root===graphFocus.root);
+   const ms=visibleGraphModules(keys);
    html='<p class="focus-kicker">当前知识领域</p><h3>'+graphFocus.root+'</h3>'+graphStat('下属知识模块',ms.length+'个')+graphStat('所选章节知识点',ms.flatMap(moduleKeys).filter(k=>selected.has(k)).length+'个')+'<div class="focus-divider"></div><div class="focus-label">知识模块</div>'+links(ms.map(m=>({id:m.id,name:m.name})),'module');
  }else{
    const ms=includedModules(state.subject,keys),roots=[...new Set(ms.map(m=>m.root))];
@@ -397,22 +436,28 @@ function renderGraphInfo(r,keys){
 let lastGraphView='';
 function renderGraph(r,keys,navigating=false){
  const sig=state.subject+':'+state.book+':'+keys.join(',');
- if(graphFocus.signature!==sig){graphReset();graphFocus.signature=sig;}
- const view=[sig,graphFocus.mode,graphFocus.root,graphFocus.module,graphFocus.leaf].join('|'),win=$('graphWindow'),prev=win.scrollLeft;
- const canvas=makeOrbitCanvas(r,keys);
+ if(graphFocus.signature!==sig){graphReset(keys);graphFocus.signature=sig;}
+ const view=[sig,graphFocus.mode,graphFocus.root,graphFocus.module,graphFocus.expanded].join('|'),win=$('graphWindow'),prev=win.scrollLeft;
+ const canvas=makeNetworkCanvas(r,keys);
  $('graphTrack').innerHTML=canvas.html;
  if(lastGraphView===view){win.scrollLeft=prev;}else{
    const target=graphFocus.leaf&&canvas.positions.get(graphFocus.leaf);
    win.scrollLeft=target?Math.max(0,target.x-win.clientWidth/2):0;
  }
+ if(navigating&&graphFocus.leaf){const p=canvas.positions.get(graphFocus.leaf);if(p&&(p.x<win.scrollLeft+65||p.x>win.scrollLeft+win.clientWidth-65))win.scrollLeft=Math.max(0,p.x-win.clientWidth/2);}
  lastGraphView=view;
- let path=graphPathButton('overview','all','章节知识点',graphFocus.mode==='overview');
- if(graphFocus.root)path+='<span>›</span>'+graphPathButton('root',graphFocus.root,graphFocus.root,graphFocus.mode==='root');
- if(graphFocus.module){const m=getModule(graphFocus.module);if(m)path+='<span>›</span>'+graphPathButton('module',m.id,m.name,graphFocus.mode==='module'&&!graphFocus.leaf);}
- if(graphFocus.leaf)path+='<span>›</span><span class="focus-crumb current">'+points[graphFocus.leaf]+'</span>';
+ const init=initialGraphScope(state.subject,keys),subject=state.subject==='math'?'数学':'英语';
+ let path='';
+ if(graphFocus.mode==='subject')path=graphPathButton('subject','all',subject,true);
+ else if(graphFocus.root){
+   if(init.mode==='subject')path=graphPathButton('subject','all',subject,false)+'<span>›</span>';
+   path+=graphPathButton('root',graphFocus.root,graphFocus.root,graphFocus.mode==='root');
+   if(graphFocus.module){const m=getModule(graphFocus.module);if(m)path+='<span>›</span>'+graphPathButton('module',m.id,m.name,true);}
+ }
+ if(graphFocus.expanded&&(init.mode!==graphFocus.mode||init.module!==graphFocus.module||init.root!==graphFocus.root||graphFocus.mode!=='module'))path+='<button type="button" class="focus-reset" data-graph-kind="overview" data-graph-id="all" title="恢复所选章节对应的图谱范围">恢复所选范围</button>';
  $('graphPath').innerHTML=path;
  $('mapSummary').textContent='所选 '+keys.length+' 个知识点';
- $('graphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未练习 / 待评估</span><span class="legend-item"><i class="graph-gem" style="--gem:#d8dcda"></i>非所选范围</span>'+(graphFocus.leaf?'<span class="rel-legend"><i class="rel-line" style="--rel:#648eba"></i>前置关系</span><span class="rel-legend"><i class="rel-line" style="--rel:#59a37b"></i>后置关系</span>':'');
+ $('graphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未练习 / 待评估</span><span class="legend-item"><i class="graph-gem" style="--gem:#d8dcda"></i>非所选范围</span><span class="rel-legend"><i class="rel-line" style="--rel:#568d73"></i>所选范围关系</span>'+(graphFocus.leaf?'<span class="rel-legend"><i class="rel-line" style="--rel:#638fbd"></i>前置关系</span><span class="rel-legend"><i class="rel-line" style="--rel:#3a9e76"></i>后置关系</span>':'');
  renderGraphInfo(r,keys);
  updateGraphControls();
 }
