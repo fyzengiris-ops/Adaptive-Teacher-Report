@@ -240,15 +240,25 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 .scope-toggle:disabled,.textbook-trigger:disabled,.selectbox select:disabled{cursor:default;color:#9aa59e}
 .poprow p{white-space:pre-line;line-height:1.7;overflow-wrap:anywhere}
 #graphPath .anno{flex-shrink:0}
+
+/* Explicit empty states inside the actual textbook modal. */
+#bookSelectionFields[hidden],#bookNoSubject[hidden]{display:none!important}
+.book-dialog-body #bookSelectionFields .book-section:first-child{margin-top:8px}
+.book-empty{grid-column:1/-1;color:#96a29b;font-size:14px;margin:0;padding:24px 4px;text-align:center;background:#f8faf8;border-radius:6px}
+#bookNoSubject{padding:56px 10px;margin:6px 0;background:transparent}
+.book-dialog{width:min(90vw,880px)}
+.book-dialog-body{min-height:230px}
+.book-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.book-dialog-body{min-height:180px}}
 </style></head><body><div class="shell">
-<header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
+<header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
 
 <main><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-arrow">⌄</span></button><span id="a22"></span></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select aria-label="学科" id="subject"></select><span class="filter-anno" id="a20"></span></div><div class="selectbox small"><select id="classSelect" aria-label="班级"></select><span class="filter-anno" id="a21"></span></div></section>
 <section class="panel report-empty" id="reportEmpty" hidden><div class="empty-symbol" aria-hidden="true">▤</div><h2>暂无报告</h2><p>请选择学科、班级、教材版本及章节后查看同步学报告</p></section>
 <section class="panel map-panel report-result" hidden><div class="section-head graph-heading"><h2>知识图谱</h2><div class="focus-toolbar" id="graphPath" aria-label="知识图谱路径"></div><div class="graph-view-switch" role="group" aria-label="知识图谱展示范围"><button type="button" data-graph-view="chapter" aria-pressed="false">章节树</button><button type="button" data-graph-view="knowledge" aria-pressed="true">知识树</button><span id="a23"></span></div></div><div class="focus-layout" id="graphLayout"><div class="graph-window" id="graphWindow" tabindex="0" aria-label="知识图谱，支持横向滚动或拖动"><div class="graph-track" id="graphTrack"></div></div><aside class="focus-info" id="graphInfo" aria-label="当前图谱焦点详情" hidden></aside></div><div class="graph-legend" id="graphLegend"></div></section>
 <section class="panel report-result" hidden><div class="section-head"><h2>成绩概况</h2><div class="actions"><button class="greenbtn" data-placeholder="快速奖扣">快速奖扣</button><button class="linkbtn" id="detail">查看详情 〉</button></div></div><div class="overview"><div class="overall" id="overall"></div><div class="right-overview"><div class="rings" id="rings"></div><div class="roster" id="roster"></div><div class="pending" id="pending"></div></div></div></section>
 <section class="panel report-result" hidden><div class="section-head"><h2>学习详情</h2><div class="legend" id="legend"></div></div><div class="table-wrap"><table><thead><tr><th>知识点名称<span id="a11"></span></th><th>班级掌握度<span id="a12"></span><button class="sort" id="sort" aria-label="切换班级掌握度排序">▲▼</button></th><th>已评估人数<span id="a15"></span></th><th>累计练习题次<span id="a16"></span></th></tr></thead><tbody id="pointRows"></tbody></table></div><div class="foot">数据更新时间：2026-12-22 凌晨（模拟）<span id="a18"></span></div></section>
-</main></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材-数学</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><div class="toast" id="toast" hidden></div>
+</main></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookNoSubject" class="book-empty" hidden>请先选择学科</div><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><div class="toast" id="toast" hidden></div>
 <script>
 'use strict';
 function calculate(students, keys, attempts) {
@@ -368,7 +378,7 @@ function renderTeachingFilters(){
  $('classSelect').innerHTML='<option value="" disabled>请选择班级</option>'+available.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join('');
  $('classSelect').value=state.cls;
  $('classSelect').disabled=!current||!available.length;
- $('bookTrigger').disabled=!current;
+ $('bookTrigger').disabled=false;
  $('scopeToggle').disabled=!state.book;
 }
 const pct=v=>v===null?'—':Number(v.toFixed(1))+'%';
@@ -632,8 +642,8 @@ function explain(id){
  '17':['掌握等级划分','教师与学生端使用相同口径，保证掌握状态含义一致。','学生端统一掌握等级规则','按数值所在区间确定等级：'+thresholds,'未练习 = 无任何题目练习；与已练习但0%的未掌握不同；有练习但无有效结果单独处理。','40% → 初步掌握；60% → 基本掌握；80% → 熟练掌握；95% → 精通。'],
  '18':['数据更新时间','帮助教师理解报告的统计时点与数据时效。','学生端掌握度计算结果、班级名单、知识点关系及作答记录快照','当日数据截止 → 学生端掌握度计算完成 → 次日凌晨教师端聚合','教师端任务依赖学生端计算完成；原型展示固定模拟快照，未接真实定时任务。','示例：12月21日数据于12月22日凌晨更新。'],
  '19':{title:'教材版本选择',sections:[
- ['显示说明','与学生端教材选择规则一致。仅展示当前学科已发布的教材及对应出版社；没有已发布教材的出版社不展示。'],
- ['操作说明','点击教材版本打开选择弹窗，选择出版社后展示该出版社下已发布的教材。确定切换教材后，重新获取章节目录，清除旧教材的章节选择并刷新报告；取消则保留原选择。'],
+ ['显示说明','与学生端教材选择规则一致。\n出版社：仅展示当前学科下至少有一本已发布教材的出版社，未发布过教材的出版社不展示。\n教材：仅展示当前学科、当前所选出版社下已发布的教材，未发布的教材不展示。'],
+ ['操作说明','点击教材版本打开选择教材弹窗。未选择学科时，提示先选择学科，不展示出版社及教材选项。\n选择出版社后，展示该出版社下已发布的教材。选择教材后点击确定，更新教材版本、重新获取章节目录并清除旧教材的章节选择；取消或关闭则保留原选择。'],
  ['选择记忆','首次进入不默认选中教材或出版社，显示请选择教材；确认选择后记忆本次选择，再次进入恢复上次仍有效的教材。切换学科后不自动选中教材；切换教材后不自动选中章节，待教师重新选择。'],
  ['数据来源','自适应配置后台已发布的教材体系知识树、出版社及教材信息，与学生端一致。']
  ]},
@@ -711,18 +721,29 @@ $('subject').addEventListener('change',e=>{state.subject=e.target.value;state.bo
 document.addEventListener('click',e=>{if(!e.target.closest('#scopeBox'))closeScope();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeScope();});
 function renderBookDialog(){
- const catalog=bookCatalog[state.subject].filter(p=>p.books.length),publisher=catalog.find(p=>p.publisher===bookDraft.publisher);
- $('publisherOptions').innerHTML=catalog.map(p=>'<button type="button" class="book-choice" data-publisher="'+p.publisher+'" aria-pressed="'+(p.publisher===bookDraft.publisher)+'" '+(p.books.length?'':'disabled title="暂无模拟教材数据"')+'>'+p.publisher+'</button>').join('');
+ const subject=teachingAssignments.find(t=>t.subject===state.subject);
+ $('bookNoSubject').hidden=Boolean(subject);
+ $('bookSelectionFields').hidden=!subject;
+ const catalog=(bookCatalog[state.subject]||[]).filter(p=>p.books.length>0),publisher=catalog.find(p=>p.publisher===bookDraft.publisher);
+ $('publisherOptions').innerHTML=catalog.length?catalog.map(p=>'<button type="button" class="book-choice" data-publisher="'+p.publisher+'" aria-pressed="'+(p.publisher===bookDraft.publisher)+'">'+p.publisher+'</button>').join(''):'<p class="book-empty">暂无已发布教材的出版社</p>';
  const volumes=publisher?.books||[];
- $('volumeOptions').innerHTML=volumes.map(b=>'<button type="button" class="book-choice" data-book="'+b.id+'" aria-pressed="'+(b.id===bookDraft.id)+'">'+b.name+'</button>').join('');
- $('bookApply').disabled=!bookDraft.id||!volumes.some(b=>b.id===bookDraft.id);
+ $('volumeOptions').innerHTML=volumes.length?volumes.map(b=>'<button type="button" class="book-choice" data-book="'+b.id+'" aria-pressed="'+(b.id===bookDraft.id)+'">'+b.name+'</button>').join(''):'<p class="book-empty">'+(publisher?'暂无已发布教材':'请先选择出版社')+'</p>';
+ $('bookApply').disabled=!subject||!bookDraft.id||!volumes.some(b=>b.id===bookDraft.id);
 }
-$('bookTrigger').addEventListener('click',()=>{closeScope();closePop();if(!state.subject)return;bookDraft.publisher=allBooks[state.book]?.publisher||'';bookDraft.id=state.book||null;$('bookTitle').textContent='选择教材-'+(state.subject==='math'?'数学':'英语');renderBookDialog();$('bookDialog').showModal();});
+$('bookTrigger').addEventListener('click',()=>{
+ closeScope();closePop();
+ const subject=teachingAssignments.find(t=>t.subject===state.subject);
+ bookDraft.publisher=allBooks[state.book]?.publisher||'';bookDraft.id=state.book||null;
+ $('bookTitle').textContent='选择教材'+(subject?' - '+subject.subjectName:'');
+ renderBookDialog();
+ if(!$('bookDialog').open){$('bookDialog').showModal();$('bookTrigger').setAttribute('aria-expanded','true');}
+});
 $('publisherOptions').addEventListener('click',e=>{const b=e.target.closest('[data-publisher]');if(!b||b.disabled)return;if(bookDraft.publisher!==b.dataset.publisher){bookDraft.publisher=b.dataset.publisher;bookDraft.id=null;renderBookDialog();}});
 $('volumeOptions').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b||b.disabled)return;bookDraft.id=b.dataset.book;renderBookDialog();});
 function closeBookDialog(){$('bookDialog').close();}
+$('bookDialog').addEventListener('close',()=>$('bookTrigger').setAttribute('aria-expanded','false'));
 $('bookCancel').addEventListener('click',closeBookDialog);$('bookClose').addEventListener('click',closeBookDialog);
-$('bookApply').addEventListener('click',()=>{if(!bookDraft.id)return;if(bookDraft.id!==state.book){state.book=bookDraft.id;state.selected=[];state.draft=[];state.sort=0;state.active=0;saveFilterPreferences();render();}closeBookDialog();});
+$('bookApply').addEventListener('click',()=>{if($('bookApply').disabled||!bookDraft.id)return;if(bookDraft.id!==state.book){state.book=bookDraft.id;state.selected=[];state.draft=[];state.sort=0;state.active=0;saveFilterPreferences();render();}closeBookDialog();});
 const graphWindow=$('graphWindow');
 let graphResizeTimer;window.addEventListener('resize',()=>{clearTimeout(graphResizeTimer);graphResizeTimer=setTimeout(()=>{if(state.report)renderGraph(state.report,selectedKeys(state.selected));},120);});
 let dragging=null,blockGraphClick=false;
