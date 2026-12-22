@@ -368,11 +368,12 @@ for(let cls=1;cls<=2;cls++){studentNames.forEach((name,i)=>{
  // Illustrative math scores reuse existing student profiles; no new mastery formula.
  const mathKeys=Object.keys(points).filter(k=>/^m/.test(k));
  mathKeys.forEach((k,j)=>{const v=[...values,...more][j%8];mastery[k]=v===null||v===undefined?null:Math.max(0,Math.min(100,v+(j===6?16:j===7?-8:j===8?-22:j===9?29:0)));});
- // Demonstrate an eligible single-section award in class 2 (1.2).
- // Fill only missing mock results; class 1 retains incomplete assessment examples.
- if(cls===2)['m7','m8','m9'].forEach((k,j)=>{if(mastery[k]===null)mastery[k]=Math.min(100,28+((i*7+j*13)%60));});
- // Demonstrate a selected knowledge point with no practice (m12).
- mastery.m12=null;
+ // Class 1 demonstrates incomplete assessment, including an unpracticed point.
+ // Class 2 demonstrates full assessment across all supported math chapters/sections.
+ if(cls===1)mastery.m12=null;
+ if(cls===2)mathKeys.forEach((k,j)=>{
+   if(typeof mastery[k]!=='number'||!Number.isFinite(mastery[k]))mastery[k]=Math.min(100,28+((i*7+j*13)%60));
+ });
  ['e9','e10','e11','e12','e13'].forEach(k=>mastery[k]=null);
  students.push({id:cls+'-'+i,name:cls===1?name:'二班'+name,cls:String(cls),mastery});
 });}
@@ -795,9 +796,8 @@ function explain(id){
  ['显示条件','同时满足以下条件才显示奖扣入口：\n① 当前所选范围为单个完整章节或单个小节。\n② 当前班级学生总人数大于0。\n③ 当前班级全部学生均已形成当前所选范围内的个人整体评估结果，即字段05已评估人数等于班级学生总人数。\n多个章节、多个部分小节或章节与其他小节混合选择时，不显示入口；未达到全员评估条件时，也不显示入口。'],
  ['状态显示','满足显示条件后，尚未奖扣时显示快速奖扣；已完成奖扣时显示已奖扣，置灰且不可再次点击。'],
  ['奖扣规则','精通：+4朵。\n熟练掌握：+3朵。\n基本掌握：+2朵。\n初步掌握：+1朵。\n未掌握：0朵，不奖扣。\n必须全员形成个人整体评估结果后统一操作；以当前报告中每名学生的个人整体掌握等级（字段10）确定奖励数量。'],
- ['章节与小节独立','章节维度与小节维度的奖扣独立记录、独立判断是否已奖扣。\n小节已完成奖扣，不影响其所属章节再次进行奖扣；章节已完成奖扣，也不影响尚未操作过的下属小节。\n手动勾选某章下全部小节，视为选中该完整章节，按章节维度判断奖扣状态。\n同一班级、教材及章节或小节维度完成奖扣后，不重复操作；按章节ID或小节ID及维度独立记录，不以末级知识点集合替代维度标识。'],
+ ['章节与小节独立','章节维度与小节维度的奖扣独立记录、独立判断是否已奖扣。\n小节已完成奖扣，不影响其所属章节再次进行奖扣；章节已完成奖扣，也不影响尚未操作过的下属小节。\n手动勾选某章下全部小节，视为选中该完整章节，按章节维度判断奖扣状态。\n同一班级、教材及章节或小节维度完成奖扣后，不重复操作；奖扣状态持续保留，不随日期或报告周期重置。按章节ID或小节ID及维度独立记录，不以末级知识点集合替代维度标识。'],
  ['操作说明','点击快速奖扣打开确认弹窗；点击取消或关闭不产生奖扣记录；点击确定时再次校验奖扣范围、全员评估条件及是否已奖扣，符合条件才按对应等级批量发放小红花，成功后关闭弹窗并显示已奖扣。'],
- ['待确认','奖扣状态是否按日期或报告周期重置。','warn'],
  ['数据来源','当前班级学生名单、整体已评估人数（字段05）、学生个人整体掌握等级（字段10）、教材章节及小节标识、奖扣系统操作记录。学生端掌握度统一纳入自适应学习与作业系统的相关学习结果，教师端复用其计算结果，不额外计算掌握度。原型暂以浏览器本地记录模拟，不实际发放小红花。']
  ]}
 
