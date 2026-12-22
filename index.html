@@ -295,6 +295,7 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 .reward-footer button:hover{background:#f7fbf8}
 #quickReward:disabled{background:#e7e9e8!important;color:#a2aba5!important;border-color:#e7e9e8!important;cursor:default;opacity:1}
 @media(max-width:600px){.reward-body{gap:3px;padding:36px 8px;min-height:180px}.reward-amount{font-size:17px;gap:3px}.reward-flower{width:26px;height:26px}.reward-label{font-size:12px}.reward-head h2{font-size:18px}.reward-footer button{font-size:17px;min-height:52px}}
+#quickReward[hidden],#a28[hidden]{display:none!important}
 </style></head><body><div class="shell">
 <header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
 
@@ -331,7 +332,7 @@ const points={a:'定语从句',b:'重点词汇',c:'关系副词',d:'特殊短语
 // Demo curriculum bindings and general knowledge tree: separate display scope from report scope.
 Object.assign(points,{m1:'正数和负数',m2:'有理数的定义与分类',m3:'数轴',m4:'相反数',m5:'倒数',m6:'绝对值',m7:'有理数的加法',m8:'有理数的减法',m9:'有理数的大小比较',m10:'有理数的乘法',m11:'有理数的除法',m12:'有理数的乘方',m13:'有理数的加减混合运算',m14:'单项式',m15:'多项式',m16:'同类项',m17:'合并同类项',m18:'去括号',m19:'整式的加减',e9:'名词',e10:'代词',e11:'句子成分',e12:'阅读策略',e13:'写作结构'});
 const curricula={
- math:[{name:'第一章 有理数',children:[{id:'m-a',name:'1.1 有理数的认识',keys:['m1','m2','m3','m4','m6']},{id:'m-b',name:'1.2 有理数的加减法',keys:['m7','m8','m9']},{id:'m-c',name:'1.3 有理数的乘除法',keys:['m5','m10','m11']},{id:'m-d',name:'1.4 有理数的乘方与混合运算',keys:['m12','m13']}]},{name:'第二章 整式',children:[{id:'m-e',name:'2.1 整式',keys:['m14','m15']},{id:'m-f',name:'2.2 整式的加减',keys:['m16','m17','m18','m19']}]}],
+ math:[{id:'rj7a-ch1',name:'第一章 有理数',children:[{id:'m-a',name:'1.1 有理数的认识',keys:['m1','m2','m3','m4','m6']},{id:'m-b',name:'1.2 有理数的加减法',keys:['m7','m8','m9']},{id:'m-c',name:'1.3 有理数的乘除法',keys:['m5','m10','m11']},{id:'m-d',name:'1.4 有理数的乘方与混合运算',keys:['m12','m13']}]},{id:'rj7a-ch2',name:'第二章 整式',children:[{id:'m-e',name:'2.1 整式',keys:['m14','m15']},{id:'m-f',name:'2.2 整式的加减',keys:['m16','m17','m18','m19']}]}],
  english:[{name:'UNIT 1 Teenage life',children:[{id:'a',name:'Section A',keys:['a','b','c','d','e']},{id:'b',name:'Section B',keys:['f','g','h']}]}]
 };
 const modules={
@@ -341,8 +342,8 @@ const modules={
 // Mock textbook catalogs: only books with demo chapter bindings are enabled.
 const bookCatalog={
  math:[
- {publisher:'人教版',books:[{id:'math-rj7a',name:'七年级上册',chapters:curricula.math,initial:['m-b']},{id:'math-rj7b',name:'七年级下册',chapters:[{name:'整式运算（演示）',children:[{id:'rjb-1',name:'整式的认识',keys:['m14','m15','m16']},{id:'rjb-2',name:'整式的加减',keys:['m17','m18','m19']}]}],initial:['rjb-1']}]},
- {publisher:'浙教版',books:[{id:'math-zj7a',name:'七年级上册',chapters:[{name:'有理数（演示）',children:[{id:'zja-1',name:'有理数的认识',keys:['m1','m2','m3','m4','m5','m6']},{id:'zja-2',name:'有理数的运算',keys:['m7','m8','m9','m10','m11','m12','m13']}]},{name:'整式（演示）',children:[{id:'zja-3',name:'整式与同类项',keys:['m14','m15','m16','m17']},{id:'zja-4',name:'整式的加减',keys:['m18','m19']}]}],initial:['zja-2']}]},
+ {publisher:'人教版',books:[{id:'math-rj7a',name:'七年级上册',chapters:curricula.math,initial:['m-b']},{id:'math-rj7b',name:'七年级下册',chapters:[{id:'rj7b-ch1',name:'整式运算（演示）',children:[{id:'rjb-1',name:'整式的认识',keys:['m14','m15','m16']},{id:'rjb-2',name:'整式的加减',keys:['m17','m18','m19']}]}],initial:['rjb-1']}]},
+ {publisher:'浙教版',books:[{id:'math-zj7a',name:'七年级上册',chapters:[{id:'zj7a-ch1',name:'有理数（演示）',children:[{id:'zja-1',name:'有理数的认识',keys:['m1','m2','m3','m4','m5','m6']},{id:'zja-2',name:'有理数的运算',keys:['m7','m8','m9','m10','m11','m12','m13']}]},{id:'zj7a-ch2',name:'整式（演示）',children:[{id:'zja-3',name:'整式与同类项',keys:['m14','m15','m16','m17']},{id:'zja-4',name:'整式的加减',keys:['m18','m19']}]}],initial:['zja-2']}]},
  ...['北师大版','华师大版','湘教版','沪科版','鲁人版','冀教版','青岛版','鄂教版','沪教五四版','鲁教五四版','苏科版','北京课改版','通用版','北师大新版'].map(publisher=>({publisher,books:[]}))
  ],
  english:[{publisher:'人教版',books:[{id:'eng-rj7a',name:'七年级上册',chapters:curricula.english,initial:['a']}]},{publisher:'外研版',books:[{id:'eng-wy7a',name:'七年级上册',chapters:[{name:'Module 1（演示）',children:[{id:'wy-1',name:'Unit 1 词汇与语法',keys:['a','b','c','d']},{id:'wy-2',name:'Unit 2 阅读与表达',keys:['e','f','g','h']}]}],initial:['wy-1']}]},{publisher:'译林版',books:[]}]
@@ -430,24 +431,42 @@ const avgText=(vs)=>vs.length?vs.map(pct).join(' + '):'无有效数据';
 const rewardAmounts=[4,3,2,1,0],rewardStorageKey='adaptive-teacher-report.rewards.v1';
 let rewardRecords={};
 try{const saved=JSON.parse(localStorage.getItem(rewardStorageKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))rewardRecords=saved;}catch(e){}
-function rewardScopeKey(){return JSON.stringify([state.subject,state.cls,state.book,[...new Set(state.selected)].sort()]);}
+function resolveRewardScope(chapters,ids){
+ const selected=new Set(ids);
+ if(!selected.size)return null;
+ // A complete chapter is one eligible scope, even when its sections were checked individually.
+ const full=chapters.find(ch=>ch.children.length===selected.size&&ch.children.every(c=>selected.has(c.id)));
+ if(full)return {dimension:'chapter',id:full.id};
+ if(selected.size===1){const id=[...selected][0];if(chapters.some(ch=>ch.children.some(c=>c.id===id)))return {dimension:'section',id};}
+ return null;
+}
+function rewardScopeKey(){
+ const scope=resolveRewardScope(currentChapters(),state.selected);
+ return scope?JSON.stringify([state.subject,state.cls,state.book,scope.dimension,scope.id]):null;
+}
+function hasRewardRecord(key){
+ if(!key)return false;
+ const legacy=JSON.stringify([state.subject,state.cls,state.book,[...new Set(state.selected)].sort()]);
+ return Boolean(rewardRecords[key]||rewardRecords[legacy]);
+}
 function renderRewardButton(){
- const done=Boolean(rewardRecords[rewardScopeKey()]);
- const b=$('quickReward');b.disabled=done;b.textContent=done?'已奖扣':'快速奖扣';
+ const key=rewardScopeKey(),done=hasRewardRecord(key);
+ const b=$('quickReward');b.hidden=!key;$('a28').hidden=!key;
+ b.disabled=!key||done;b.textContent=done?'已奖扣':'快速奖扣';
 }
 function rewardFlower(){
  return '<svg class="reward-flower" viewBox="0 0 44 44" aria-hidden="true"><g fill="#ff9299"><circle cx="22" cy="10" r="10"/><circle cx="34" cy="19" r="10"/><circle cx="29" cy="33" r="10"/><circle cx="15" cy="33" r="10"/><circle cx="10" cy="19" r="10"/></g><circle cx="22" cy="22" r="5.7" fill="#fff"/></svg>';
 }
 function openReward(){
- if(!state.report||rewardRecords[rewardScopeKey()])return;
+ const key=rewardScopeKey();if(!state.report||!key||hasRewardRecord(key))return;
  closePop();
  $('rewardOptions').innerHTML=levels.map((l,i)=>'<div class="reward-item"><div class="reward-amount '+(rewardAmounts[i]===0?'reward-zero':'')+'">'+(rewardAmounts[i]?'+'+rewardAmounts[i]:'0')+rewardFlower()+'</div><div class="reward-label">'+l.name+'</div></div>').join('');
  $('rewardDialog').showModal();
 }
 function confirmReward(){
- if(!state.report||rewardRecords[rewardScopeKey()])return;
+ const key=rewardScopeKey();if(!state.report||!key||hasRewardRecord(key))return;
  const recipients=state.report.completed.filter(s=>s.band!==null&&rewardAmounts[s.band]>0).map(s=>({studentId:s.id,amount:rewardAmounts[s.band]}));
- rewardRecords[rewardScopeKey()]={confirmedAt:new Date().toISOString(),recipients};
+ rewardRecords[key]={confirmedAt:new Date().toISOString(),recipients};
  try{localStorage.setItem(rewardStorageKey,JSON.stringify(rewardRecords));}catch(e){}
  $('rewardDialog').close();
  renderRewardButton();
@@ -764,11 +783,11 @@ function explain(id){
  ['数据来源','配置后台通用知识树的父子层级关系、教材体系知识树与末级知识点绑定关系。']
  ]},
  '28':{title:'快速奖扣',sections:[
- ['显示说明','已生成同步学报告时展示快速奖扣入口；点击后展示各掌握等级对应的小红花数量。操作成功后，入口文案变为已奖扣，置灰且不可再次点击。'],
+ ['显示说明','已生成同步学报告且当前仅选择一个完整章节或一个独立小节时展示快速奖扣入口；多个章节、同一章节下部分小节的组合、章节与其他小节混合选择时隐藏入口。点击后展示各掌握等级对应的小红花数量。操作成功后，入口文案变为已奖扣，置灰且不可再次点击。'],
  ['奖扣规则','精通：+4朵。\n熟练掌握：+3朵。\n基本掌握：+2朵。\n初步掌握：+1朵。\n未掌握：0朵，不奖扣。\n尚未形成个人整体评估结果的学生不参与奖扣。以当前报告中的学生个人整体掌握等级（字段10）确定每名学生的奖励数量。'],
- ['章节与小节独立','章节维度与小节维度的奖扣独立记录、独立判断是否已奖扣。\n小节已完成奖扣，不影响其所属章节再次进行奖扣；章节已完成奖扣，也不影响尚未操作过的下属小节。\n同一统计范围完成奖扣后，不重复操作。正式系统需区分章节ID与小节ID及其维度，不以所有绑定末级知识点的集合替代维度标识。'],
+ ['章节与小节独立','章节维度与小节维度的奖扣独立记录、独立判断是否已奖扣。\n小节已完成奖扣，不影响其所属章节再次进行奖扣；章节已完成奖扣，也不影响尚未操作过的下属小节。\n手动勾选某章下全部小节，视为选中该完整章节，按章节维度判断奖扣状态。\n同一班级、教材及章节或小节维度完成奖扣后，不重复操作；按章节ID或小节ID及维度独立记录，不以末级知识点集合替代维度标识。'],
  ['操作说明','点击快速奖扣打开确认弹窗；点击取消或关闭不产生奖扣记录；点击确定后按对应等级批量发放小红花，成功后关闭弹窗并显示已奖扣。'],
- ['待确认','同时选择多个章节、多个小节、章节与小节混合时是否允许奖扣；手动勾选某章全部小节是否视为章节维度；奖扣状态是否按日期或报告周期重置。原型当前仍按所选小节组合记录，不作为多选场景的最终规则。','warn'],
+ ['待确认','是否仅在班级全部学生均已形成当前所选范围内的个人整体评估结果后才开放奖扣；奖扣状态是否按日期或报告周期重置。','warn'],
  ['数据来源','当前班级学生名单、学生个人整体掌握等级（字段10）、教材章节及小节标识、奖扣系统操作记录。原型暂以浏览器本地记录模拟，不实际发放小红花。']
  ]}
 
