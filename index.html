@@ -9,6 +9,9 @@
 .scope.multi:after{display:none}.scope-top{display:flex;align-items:center;gap:7px;min-height:25px}.scope-toggle{border:0;background:none;display:flex;align-items:center;text-align:left;gap:6px;padding:0 2px;flex:1;min-width:0;color:#333}.scope-toggle .scope-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.scope-arrow{font-size:19px;color:#666}.scope-caption{font-size:11px;color:#8a9690;white-space:nowrap}.scope.multi .point-tags{padding:0 2px;gap:5px}.scope-menu{position:absolute;top:calc(100% + 7px);left:0;width:min(500px,86vw);background:white;border:1px solid #dce8e0;border-radius:10px;padding:14px;box-shadow:0 8px 30px #244b3730;z-index:30}.scope-menu[hidden]{display:none}.menu-heading{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:10px}.menu-heading span{color:#85918a;font-size:12px}.menu-scroll{max-height:300px;overflow:auto}.chapter-group{padding:8px 4px;border-top:1px solid #edf0ee}.chapter-check,.sub-check{display:flex;gap:9px;align-items:center;cursor:pointer;padding:6px 4px;font-size:14px}.chapter-check{font-weight:600}.sub-check{margin-left:25px;color:#53605a}.chapter-check input,.sub-check input{width:16px;height:16px;accent-color:#46b780}.menu-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #edf0ee;padding-top:12px}.menu-actions small{font-size:12px;color:#8a938e}.menu-actions button:disabled{opacity:.45;cursor:not-allowed}
 .map-panel{padding-bottom:17px}.map-head-info{display:flex;align-items:center;gap:12px;color:#828d86;font-size:13px;flex-wrap:wrap}.map-controls{display:flex;gap:7px}.map-control{background:#fff;border:1px solid #e0e7e2;border-radius:5px;color:#5d7166;width:32px;height:30px;padding:0;font-size:19px;line-height:1}.map-control:disabled{color:#c6ccc8;background:#f7f8f7;cursor:default}.graph-window{background:linear-gradient(180deg,#f7fcf9 0%,#fff 70%);border:1px solid #e6efe8;border-radius:9px;overflow-x:auto;overflow-y:hidden;cursor:grab;touch-action:pan-x pan-y;scrollbar-color:#a5d8b9 #eef3ef;scrollbar-width:thin;position:relative}.graph-window.dragging{cursor:grabbing;user-select:none}.graph-track{display:flex;align-items:stretch;width:max-content;min-width:100%;padding:14px 16px 17px;gap:18px}.graph-module{border:1px solid #e0ebe3;border-radius:9px;background:#fff;flex:1 0 auto;min-width:610px;overflow:hidden}.graph-module-head{padding:12px 19px 10px;border-bottom:1px solid #eaf1eb;background:#f1faf4;display:flex;align-items:center;justify-content:space-between;gap:20px}.graph-breadcrumb{display:flex;align-items:center;gap:10px;font-size:13px;color:#71877a}.graph-breadcrumb strong{font-size:17px;color:#254e38}.graph-module-head small{color:#69917a;font-size:12px;white-space:nowrap}.graph-svg{display:block;width:100%;height:310px;min-width:610px}.graph-svg text{font-family:inherit;pointer-events:none}.graph-legend{margin-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#68776e;font-size:12px}.graph-legend .legend-item{gap:6px}.graph-gem{width:13px;height:13px;display:inline-block;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:linear-gradient(140deg,#fff8 0%,transparent 35%),var(--gem);vertical-align:middle}.selected-gray{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #75bb90;border-radius:4px}.map-caption{margin-left:auto;color:#929c96}.graph-empty{display:flex;align-items:center;justify-content:center;min-height:240px;color:#999}.graph-tip{font-size:12px;color:#8a968e}
 @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.scope.multi{grid-column:1/-1}.map-head-info{font-size:12px}.map-caption{margin-left:0}.graph-module{min-width:580px}.graph-svg{min-width:580px}.graph-track{padding:10px;gap:10px}}
+
+/* A continuous graph, not separate module cards. */
+.graph-window{background:#fff}.graph-track{display:flex;align-items:center;justify-content:center;min-width:100%;width:max-content;padding:0;gap:0}.unified-tree{flex:none;display:block;max-width:none;overflow:visible}.graph-window:focus-visible{outline:2px solid #66bf91;outline-offset:2px}
 </style></head><body><div class="shell">
 <header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>自适应学习</h1><button class="navbtn rank" data-placeholder="排行榜">🏆 排行榜</button></header>
 <nav class="tabs"><button data-placeholder="日/周报告">日/周报告</button><button class="active" aria-current="page">章节报告</button></nav>
@@ -107,40 +110,65 @@ function graphGem(x,y,color,selected){
  const p='-9,-16 9,-16 16,-9 16,9 9,16 -9,16 -16,9 -16,-9';
  return '<g transform="translate('+x+' '+y+')">'+(selected?'<rect x="-21" y="-21" width="42" height="42" rx="11" fill="none" stroke="#8ac6a0" stroke-width="1.5"/>':'')+'<polygon points="'+p+'" fill="'+color+'"/><polygon points="-9,-16 9,-16 5,-10 -12,-10" fill="#fff" opacity=".55"/><polygon points="-16,-9 -12,-10 -6,3 -16,9" fill="#fff" opacity=".28"/><polygon points="16,-9 16,9 9,16 4,8" fill="#000" opacity=".12"/><path d="M-9 -7 L7 2 M-6 1 L9 9" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".65"/></g>';
 }
-function graphModule(m,selected,report){
- const cols=4,cell=171,left=100,groupRows=m.groups.map(g=>Math.ceil(g.keys.length/cols));
- const rowY=[];let row=0;groupRows.forEach(n=>{rowY.push(row);row+=n;});
- const w=left+cols*cell+32,h=Math.max(310,58+row*86);
- let svg='<svg class="graph-svg" style="height:'+h+'px;min-width:'+w+'px" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+m.root+' '+m.name+' 的完整知识模块，彩色或描边节点属于所选章节">';
- m.groups.forEach((g,gi)=>{
-   const start=rowY[gi],gy=54+start*86,rows=groupRows[gi],mid=gy+(rows-1)*43;
-   if(g.name!==m.name){svg+='<rect x="8" y="'+(mid-15)+'" width="84" height="30" rx="7" fill="#eef6f0" stroke="#dce9df"/><text x="50" y="'+(mid+4)+'" text-anchor="middle" font-size="11" fill="#617c6b">'+g.name+'</text>';}
-   else svg+='<text x="50" y="'+(mid+4)+'" text-anchor="middle" font-size="11" fill="#82928a">基础知识</text>';
-   // Lines reflect tree membership only, not prerequisite relationships.
-   svg+='<path d="M92 '+mid+' H112 M112 '+gy+' V'+(gy+(rows-1)*86)+'" stroke="#d8e6dc" stroke-width="1.5" fill="none"/>';
-   for(let ri=0;ri<rows;ri++){
-     const y=gy+ri*86;const count=Math.min(cols,g.keys.length-ri*cols);const end=left+85+(count-1)*cell;
-     svg+='<path d="M112 '+y+' H'+end+'" fill="none" stroke="#d8e6dc" stroke-width="1.5"/>';
-   }
-   g.keys.forEach((k,i)=>{
-     const x=left+85+(i%cols)*cell,y=gy+Math.floor(i/cols)*86,active=selected.has(k),p=report.get(k);
+// One continuous tree per first-level knowledge domain. Included second-level
+// modules share their real parent; direct leaves and third-level groups stay distinct.
+function buildKnowledgeForest(list){
+ const roots=new Map();
+ for(const m of list){
+   if(!roots.has(m.root))roots.set(m.root,{name:m.root,kind:'root',children:[]});
+   const children=m.groups.flatMap(g=>g.name===m.name?g.keys.map(k=>({kind:'leaf',key:k,name:points[k]})):[{name:g.name,kind:'group',children:g.keys.map(k=>({kind:'leaf',key:k,name:points[k]}))}]);
+   roots.get(m.root).children.push({name:m.name,kind:'module',children});
+ }
+ return [...roots.values()];
+}
+function layoutKnowledgeForest(roots){
+ const cell=144,margin=28,rootGap=50,ys={root:45,module:124,group:203,leaf:306};
+ let nextX=margin;const nodes=[],edges=[];
+ function place(node,parent){
+   const n={...node,y:ys[node.kind],children:[]};nodes.push(n);
+   if(node.kind==='leaf'){n.x=nextX+cell/2;nextX+=cell;}
+   else{n.children=node.children.map(c=>place(c,n));n.x=(n.children[0].x+n.children[n.children.length-1].x)/2;}
+   if(parent)edges.push({parent,child:n});
+   return n;
+ }
+ roots.forEach((r,i)=>{if(i)nextX+=rootGap;place(r,null);});
+ return {nodes,edges,width:nextX+margin,height:383};
+}
+function treeSVG(roots,selected,report){
+ const layout=layoutKnowledgeForest(roots),{nodes,edges,width,height}=layout;
+ const pathColor='#bed9c8';
+ let svg='<svg class="unified-tree" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="统一知识树，所选范围的末级知识点按掌握等级高亮">';
+ // Draw all branches behind nodes. The branch junction corresponds to the actual parent.
+ for(const {parent:p,child:c} of edges){
+   const y1=p.y+17,y2=c.y-(c.kind==='leaf'?22:17),mid=y1+22;
+   svg+='<path d="M'+p.x+' '+y1+' V'+mid+' H'+c.x+' V'+y2+'" fill="none" stroke="'+pathColor+'" stroke-width="1.6" stroke-linejoin="round"/>';
+ }
+ for(const n of nodes){
+   if(n.kind!=='leaf'){
+     const root=n.kind==='root',module=n.kind==='module',w=Math.max(root?114:88,n.name.length*14+26),h=root?38:34;
+     svg+='<g><rect x="'+(n.x-w/2)+'" y="'+(n.y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(root?9:7)+'" fill="'+(root?'#59b987':module?'#e7f6ec':'#f3f8f4')+'" stroke="'+(root?'#59b987':module?'#b5dfc4':'#d9e8de')+'"/><text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" font-size="'+(root?17:module?15:13)+'" font-weight="'+(root||module?600:400)+'" fill="'+(root?'#fff':module?'#32694a':'#647c6d')+'">'+n.name+'</text></g>';
+   }else{
+     const active=selected.has(n.key),p=report.get(n.key);
      const color=active&&p&&p.band!==null?levels[p.band].color:active?'#b9c0bd':'#d8dcda';
-     const label=points[k],labelColor=active?'#34463b':'#a5ada8';
      const status=active?(p&&p.band!==null?levels[p.band].name:p&&p.status==='pending'?'待评估':'未练习'):'非所选范围';
-     svg+='<g><title>'+label+' · '+status+'</title>'+graphGem(x,y,color,active)+'<text x="'+x+'" y="'+(y+34)+'" text-anchor="middle" font-size="13" font-weight="'+(active?600:400)+'" fill="'+labelColor+'">'+label+'</text></g>';
-   });
- });
- svg+='</svg>';
- const count=m.groups.flatMap(g=>g.keys).filter(k=>selected.has(k)).length;
- return '<article class="graph-module"><div class="graph-module-head"><div class="graph-breadcrumb"><span>'+m.root+'</span><span>›</span><strong>'+m.name+'</strong></div><small>本次范围 '+count+' / '+m.groups.flatMap(g=>g.keys).length+' 个知识点</small></div>'+svg+'</article>';
+     const label=n.name,lines=label.length>9?[label.slice(0,9),label.slice(9)]:[label];
+     svg+='<g><title>'+label+' · '+status+'</title>'+graphGem(n.x,n.y,color,active)+'<text x="'+n.x+'" y="'+(n.y+34)+'" text-anchor="middle" font-size="13" font-weight="'+(active?600:400)+'" fill="'+(active?'#34463b':'#a5ada8')+'">'+lines.map((line,i)=>'<tspan x="'+n.x+'" dy="'+(i?17:0)+'">'+line+'</tspan>').join('')+'</text></g>';
+   }
+ }
+ return {html:svg+'</svg>',layout};
 }
 let graphSignature='';
 function renderGraph(r,keys){
- const selected=new Set(keys),list=includedModules(state.subject,keys),byKey=new Map(r.points.map(p=>[p.key,p])),sig=state.subject+':'+keys.join(',');
- const prev=$('graphWindow').scrollLeft;
- $('graphTrack').innerHTML=list.map(m=>graphModule(m,selected,byKey)).join('');
- $('graphWindow').scrollLeft=graphSignature===sig?prev:0;graphSignature=sig;
- $('mapSummary').textContent='涉及 '+list.length+' 个知识模块 · 所选 '+keys.length+' 个知识点';
+ const selected=new Set(keys),list=includedModules(state.subject,keys),roots=buildKnowledgeForest(list),byKey=new Map(r.points.map(p=>[p.key,p])),sig=state.subject+':'+keys.join(',');
+ const win=$('graphWindow'),prev=win.scrollLeft,tree=treeSVG(roots,selected,byKey);
+ $('graphTrack').innerHTML=tree.html;
+ if(graphSignature===sig){win.scrollLeft=prev;}else{
+   // On selection change, start near the first highlighted leaf rather than at unrelated gray leaves.
+   const first=tree.layout.nodes.find(n=>n.kind==='leaf'&&selected.has(n.key));
+   win.scrollLeft=first?Math.max(0,first.x-win.clientWidth*.32):0;
+ }
+ graphSignature=sig;
+ $('mapSummary').textContent='涉及 '+roots.length+' 个一级知识领域 · 所选 '+keys.length+' 个知识点';
  $('graphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>范围内未练习 / 待评估</span><span class="legend-item"><i class="graph-gem" style="--gem:#d8dcda"></i>非所选范围</span><span class="map-caption">按住图谱左右拖动 · 连线表示知识树归属</span>';
  updateGraphControls();
 }
