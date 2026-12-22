@@ -366,7 +366,7 @@ function networkOrder(ids,relations,selected){
  return [...result,...ids.filter(k=>!result.includes(k))];
 }
 function networkEdge(a,b,kind,lane){
- const col={active:'#67b895',weak:'#cbd6d0',pre:'#638fbd',post:'#3a9e76'}[kind];
+ const col={active:'#67b895',weak:'#cbd6d0',pre:'#67b895',post:'#67b895'}[kind];
  const opacity=kind==='weak'?.8:1,weight=kind==='weak'?1.4:kind==='active'?2:2.4;
  const side=b.x>=a.x?1:-1;
  let d;
@@ -417,7 +417,7 @@ function makeNetworkCanvas(r,keys){
    });
    left=right+gap;
  });
- const colors={active:'#67b895',weak:'#cbd6d0',pre:'#638fbd',post:'#3a9e76'};
+ const colors={active:'#67b895',weak:'#cbd6d0',pre:'#67b895',post:'#67b895'};
  const defs='<defs>'+Object.entries(colors).map(([kind,col])=>'<marker id="network-'+kind+'" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="'+col+'"/></marker>').join('')+'</defs>';
  const edgeLayers={weak:[],active:[],pre:[],post:[]};
  relations.forEach(([a,b],i)=>{
@@ -479,7 +479,7 @@ function renderGraph(r,keys,navigating=false){
  }
  if(graphFocus.expanded&&(init.mode!==graphFocus.mode||init.module!==graphFocus.module||init.root!==graphFocus.root||graphFocus.mode!=='module'))path+='<button type="button" class="focus-reset" data-graph-kind="overview" data-graph-id="all" title="恢复所选章节对应的图谱范围">恢复所选范围</button>';
  $('graphPath').innerHTML=path;
- $('graphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未练习 / 待评估</span><span class="legend-item"><i class="graph-gem" style="--gem:#d8dcda"></i>非所选范围</span><span class="rel-legend"><i class="rel-line" style="--rel:#67b895"></i>所选范围关系</span>'+(graphFocus.leaf?'<span class="rel-legend"><i class="rel-line" style="--rel:#638fbd"></i>前置关系</span><span class="rel-legend"><i class="rel-line" style="--rel:#3a9e76"></i>后置关系</span>':'');
+ $('graphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未练习 / 待评估</span><span class="legend-item"><i class="graph-gem" style="--gem:#d8dcda"></i>非所选范围</span><span class="rel-legend"><i class="rel-line" style="--rel:#67b895"></i>所选范围关系</span>';
  renderGraphInfo(r,keys);
 }
 function renderScopeMenu(){
