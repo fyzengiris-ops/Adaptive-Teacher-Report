@@ -301,7 +301,7 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 <main><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-arrow">⌄</span></button><span id="a22"></span></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select id="classSelect" aria-label="班级"></select><span class="filter-anno" id="a21"></span></div></section>
 <section class="panel report-empty" id="reportEmpty" hidden><div class="empty-symbol" aria-hidden="true">▤</div><h2>暂无报告</h2><p>请选择班级、教材版本及章节后查看同步学报告</p></section>
 <section class="panel map-panel report-result" hidden><div class="section-head graph-heading"><h2>知识图谱</h2><div class="focus-toolbar" id="graphPath" aria-label="知识图谱路径"></div><div class="graph-view-switch" role="group" aria-label="知识图谱展示范围"><button type="button" data-graph-view="chapter" aria-pressed="false">章节树</button><button type="button" data-graph-view="knowledge" aria-pressed="true">知识树</button><span id="a23"></span></div></div><div class="focus-layout" id="graphLayout"><div class="graph-window" id="graphWindow" tabindex="0" aria-label="知识图谱，支持横向滚动或拖动"><div class="graph-track" id="graphTrack"></div></div><aside class="focus-info" id="graphInfo" aria-label="当前图谱焦点详情" hidden></aside></div><div class="graph-legend" id="graphLegend"></div></section>
-<section class="panel report-result" hidden><div class="section-head"><h2>成绩概况</h2><div class="actions"><button type="button" class="greenbtn" id="quickReward" aria-haspopup="dialog">快速奖扣</button><button class="linkbtn" id="detail">查看详情 〉</button></div></div><div class="overview"><div class="overall" id="overall"></div><div class="right-overview"><div class="rings" id="rings"></div><div class="roster" id="roster"></div><div class="pending" id="pending"></div></div></div></section>
+<section class="panel report-result" hidden><div class="section-head"><h2>成绩概况</h2><div class="actions"><button type="button" class="greenbtn" id="quickReward" aria-haspopup="dialog">快速奖扣</button><span id="a28"></span><button class="linkbtn" id="detail">查看详情 〉</button></div></div><div class="overview"><div class="overall" id="overall"></div><div class="right-overview"><div class="rings" id="rings"></div><div class="roster" id="roster"></div><div class="pending" id="pending"></div></div></div></section>
 <section class="panel report-result" hidden><div class="section-head"><h2>学习详情</h2><div class="legend" id="legend"></div></div><div class="table-wrap"><table><thead><tr><th>知识点名称<span id="a11"></span></th><th>班级掌握度<span id="a12"></span><button class="sort" id="sort" aria-label="切换班级掌握度排序">▲▼</button></th><th>已评估人数<span id="a15"></span></th><th>累计练习题次<span id="a16"></span></th></tr></thead><tbody id="pointRows"></tbody></table></div><div class="foot">数据更新时间：2026-12-22 凌晨（模拟）<span id="a18"></span></div></section>
 </main></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><dialog class="reward-dialog" id="rewardDialog" aria-labelledby="rewardTitle"><div class="reward-head"><h2 id="rewardTitle">快速奖扣</h2></div><div class="reward-body" id="rewardOptions"></div><div class="reward-footer"><button type="button" id="rewardCancel">取消</button><button type="button" id="rewardConfirm">确定</button></div></dialog><div class="toast" id="toast" hidden></div>
 <script>
@@ -457,7 +457,7 @@ function render(){
  renderTeachingFilters();
  const book=allBooks[state.book];$('bookLabel').textContent=book?book.publisher+' · '+book.name:'请选择教材';$('bookTrigger').title=$('bookLabel').textContent;
  $('scopeText').textContent=state.selected.length?selectionLabel(state.subject,state.selected):'请选择章节 / 小节';$('scopeText').title=$('scopeText').textContent;
- ['11','12','15','16','18','19','21','22','23'].forEach(id=>$('a'+id).innerHTML=ann(id));
+ ['11','12','15','16','18','19','21','22','23','28'].forEach(id=>$('a'+id).innerHTML=ann(id));
  const ready=Boolean(state.cls&&book&&selectedKeys(state.selected).length);
  $('reportEmpty').hidden=ready;
  document.querySelectorAll('.report-result').forEach(el=>el.hidden=!ready);
@@ -478,7 +478,7 @@ function render(){
  $('pending').hidden=!incomplete.length;
  $('pending').innerHTML=incomplete.length?'<button id="unrated">尚未形成整体评估结果：'+incomplete.length+'人 〉</button>'+ann('25'):'';
  $('legend').innerHTML='<span>掌握程度'+ann('17')+'</span>'+levels.map(l=>'<span class="legend-item"><i class="dot" style="background:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="dot" style="background:#bdbdbd"></i>未练习</span>';
- ['11','12','15','16','18','19','21','22','23'].forEach(id=>$('a'+id).innerHTML=ann(id));
+ ['11','12','15','16','18','19','21','22','23','28'].forEach(id=>$('a'+id).innerHTML=ann(id));
  let sorted=[...r.points];if(state.sort)sorted.sort((a,b)=>a.value===null?b.value===null?0:1:b.value===null?-1:state.sort*(a.value-b.value));
  $('sort').textContent=state.sort===1?'▲':state.sort===-1?'▼':'▲▼';
  $('pointRows').innerHTML=sorted.map((p,i)=>'<tr><td>'+points[p.key]+'</td><td>'+pct(p.value)+tag(p)+(i===0?ann('13'):'')+'</td><td>'+p.n+'/'+total+'人</td><td>'+p.count+'</td></tr>').join('');
@@ -762,6 +762,14 @@ function explain(id){
  ['显示说明','根据当前所选章节绑定的去重末级知识点，在通用知识树中定位最近的共同上级知识模块，并按从上级到下级的顺序显示路径。\n同一模块：例如均归属有理数，显示数与代数 ＞ 有理数，图谱展示有理数下全部末级知识点。\n不同同级模块：例如分别归属有理数、整式，显示共同上级数与代数，图谱内分区显示有理数及整式。\n跨知识领域：提升至共同学科层级，展示相关领域及模块。模块名称不代表掌握等级，不展示掌握度。'],
  ['操作说明','点击上级路径按钮扩大展示层级；点击图谱中的模块名称进入对应模块，路径随之更新。恢复所选范围时回到当前章节对应的初始层级。\n层级切换清除末级知识点选中状态并关闭侧边栏，但不改变所选章节或统计范围；章节内知识点保持着色，章节外知识点置灰且不可点击。'],
  ['数据来源','配置后台通用知识树的父子层级关系、教材体系知识树与末级知识点绑定关系。']
+ ]},
+ '28':{title:'快速奖扣',sections:[
+ ['显示说明','已生成同步学报告时展示快速奖扣入口；点击后展示各掌握等级对应的小红花数量。操作成功后，入口文案变为已奖扣，置灰且不可再次点击。'],
+ ['奖扣规则','精通：+4朵。\n熟练掌握：+3朵。\n基本掌握：+2朵。\n初步掌握：+1朵。\n未掌握：0朵，不奖扣。\n尚未形成个人整体评估结果的学生不参与奖扣。以当前报告中的学生个人整体掌握等级（字段10）确定每名学生的奖励数量。'],
+ ['章节与小节独立','章节维度与小节维度的奖扣独立记录、独立判断是否已奖扣。\n小节已完成奖扣，不影响其所属章节再次进行奖扣；章节已完成奖扣，也不影响尚未操作过的下属小节。\n同一统计范围完成奖扣后，不重复操作。正式系统需区分章节ID与小节ID及其维度，不以所有绑定末级知识点的集合替代维度标识。'],
+ ['操作说明','点击快速奖扣打开确认弹窗；点击取消或关闭不产生奖扣记录；点击确定后按对应等级批量发放小红花，成功后关闭弹窗并显示已奖扣。'],
+ ['待确认','同时选择多个章节、多个小节、章节与小节混合时是否允许奖扣；手动勾选某章全部小节是否视为章节维度；奖扣状态是否按日期或报告周期重置。原型当前仍按所选小节组合记录，不作为多选场景的最终规则。','warn'],
+ ['数据来源','当前班级学生名单、学生个人整体掌握等级（字段10）、教材章节及小节标识、奖扣系统操作记录。原型暂以浏览器本地记录模拟，不实际发放小红花。']
  ]}
 
 
