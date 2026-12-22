@@ -361,6 +361,12 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 .personal-practice-panel .personal-practice-table th:nth-child(3){width:24%}
 .personal-practice-table .personal-point-selected td{background:#eaf7ef}
 @media(max-width:760px){.personal-report-main{padding:12px 10px;gap:10px}.personal-report-filters{padding:10px 12px;gap:9px}.personal-report-scope{font-size:14px}.personal-student-select{flex-basis:125px}.personal-student-select select{font-size:13px}}
+
+.personal-report-context{display:flex;align-items:baseline;gap:14px;flex:1;min-width:0;flex-wrap:wrap}
+.personal-report-class{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-size:16px}
+.personal-context-divider{width:1px;height:17px;align-self:center;background:#dfe6e1;flex-shrink:0}
+.personal-report-context .personal-report-scope{flex:1 1 220px}
+@media(max-width:760px){.personal-report-context{gap:5px 10px}.personal-report-class{font-size:14px}.personal-context-divider{display:none}.personal-report-context .personal-report-scope{flex-basis:100%}}
 </style></head><body><div class="shell">
 <header class="top" id="reportHeader"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
 
@@ -375,7 +381,7 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 </section>
 <section id="personalReportPage" class="student-details-page personal-report-page" hidden>
 <header class="top student-details-top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><div class="student-details-nav"><button type="button" id="personalReportBack">❮ 返回</button><button type="button" id="personalReportClose">关闭</button></div><h1>学生个人报告</h1></header>
-<main class="personal-report-main"><section class="panel personal-report-filters"><div class="personal-report-scope"><strong>章节：</strong><span id="personalReportScope"></span></div><div class="personal-student-select"><select id="personalStudentSelect" aria-label="学生"></select></div></section>
+<main class="personal-report-main"><section class="panel personal-report-filters"><div class="personal-report-context"><div class="personal-report-class"><strong>班级：</strong><span id="personalReportClass"></span></div><span class="personal-context-divider" aria-hidden="true"></span><div class="personal-report-scope"><strong>章节：</strong><span id="personalReportScope"></span></div></div><div class="personal-student-select"><select id="personalStudentSelect" aria-label="学生"></select></div></section>
 <section class="panel personal-graph-panel"><div class="section-head"><h2>知识图谱</h2></div><div class="focus-layout"><div class="graph-window" id="personalGraphWindow" tabindex="0" aria-label="个人章节知识图谱，支持横向滚动"><div class="graph-track" id="personalGraphTrack"></div></div></div><div class="graph-legend" id="personalGraphLegend"></div></section>
 <section class="panel personal-practice-panel"><div class="section-head"><h2>知识点练习详情</h2></div><div class="table-wrap"><table class="personal-practice-table"><thead><tr><th>知识点名称</th><th>个人掌握度</th><th>累计练习题数</th></tr></thead><tbody id="personalPracticeRows"></tbody></table></div></section></main></section></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><dialog class="reward-dialog" id="rewardDialog" aria-labelledby="rewardTitle"><div class="reward-head"><h2 id="rewardTitle">快速奖扣</h2></div><div class="reward-body" id="rewardOptions"></div><div class="reward-footer"><button type="button" id="rewardCancel">取消</button><button type="button" id="rewardConfirm">确定</button></div></dialog><dialog class="reward-dialog individual-reward-dialog" id="individualRewardDialog" aria-labelledby="individualRewardTitle"><div class="reward-head"><h2 id="individualRewardTitle">奖扣红花</h2></div><div class="individual-reward-body" id="individualRewardOptions"></div><div class="reward-footer"><button type="button" id="individualRewardCancel">取消</button><button type="button" id="individualRewardConfirm">确定</button></div></dialog><div class="toast" id="toast" hidden></div>
 <script>
@@ -939,8 +945,8 @@ function explain(id){
  '40':{title:'个人报告',sections:[
  ['显示条件','仅在当前所选范围为单个完整章节或单个小节时展示个人报告入口。多个章节、多个部分小节或章节与小节混合选择时，不显示入口。手动勾选某章全部小节按完整章节处理。'],
  ['可操作条件','该学生在当前所选范围内的全部末级知识点均已形成有效掌握度，即已形成个人整体评估结果时，入口可点击；否则置灰不可点击。仅判断当前学生，不要求班级全员评估完成。'],
- ['操作说明','进入对应学生、当前章节或小节的个人报告；顶部显示学生个人报告，左侧回显上一页所选章节范围，右侧学生下拉选项支持切换已形成整体评估结果的同班学生，未形成整体评估结果的学生置灰不可选。图谱固定为章节树模式，按学生个人知识点掌握等级着色；知识点练习详情仅展示知识点名称、个人掌握度及累计练习题数。'],
- ['数据来源','当前学生ID、班级ID、教材版本ID、章节或小节ID及学生端掌握度结果。']
+ ['操作说明','进入对应学生、当前章节或小节的个人报告；顶部显示学生个人报告，左侧静态回显上一页所选班级名称及章节范围，不支持修改；右侧学生下拉选项支持切换已形成整体评估结果的同班学生，未形成整体评估结果的学生置灰不可选。图谱固定为章节树模式，按学生个人知识点掌握等级着色；知识点练习详情仅展示知识点名称、个人掌握度及累计练习题数。'],
+ ['数据来源','当前学生ID、上一页班级ID及乐课网班级名称、教材版本ID、章节或小节ID及学生端掌握度结果。']
  ]},
  '41':{title:'奖扣红花',sections:[
  ['显示说明','当前详情页所有学生均展示奖扣红花入口，不限制个人或全班是否完成评估；多选范围仍可操作。'],
@@ -1078,6 +1084,7 @@ function personalPointResults(row,keys){
 function renderPersonalReport(){
  const row=personalEligibleRows().find(s=>s.id===personalStudentId);if(!row)return;
  const keys=selectedKeys(state.selected),results=personalPointResults(row,keys);
+ $('personalReportClass').textContent=teachingAssignments.find(t=>t.subject===state.subject)?.classes.find(c=>c.id===state.cls)?.name||'';
  $('personalReportScope').textContent=selectionLabel(state.subject,state.selected);
  $('personalStudentSelect').innerHTML=state.report.rows.map(s=>'<option value="'+s.id+'" '+(s.overall===null?'disabled':'')+'>'+s.name+'</option>').join('');
  $('personalStudentSelect').value=row.id;
