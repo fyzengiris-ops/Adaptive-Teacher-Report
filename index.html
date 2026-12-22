@@ -214,6 +214,7 @@ main > .panel .table-wrap th:nth-child(1){width:32%}
 main > .panel .table-wrap th:nth-child(2){width:30%}
 main > .panel .table-wrap th:nth-child(3){width:19%}
 main > .panel .table-wrap th:nth-child(4){width:19%}
+.graph-heading .focus-toolbar[hidden]{display:none}
 </style></head><body><div class="shell">
 <header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button></header>
 
@@ -511,7 +512,8 @@ function renderGraph(r,keys,navigating=false){
    if(graphFocus.module){const m=getModule(graphFocus.module);if(m)path+='<span>›</span>'+graphPathButton('module',m.id,m.name,true);}
  }
  if(graphFocus.expanded&&(init.mode!==graphFocus.mode||init.module!==graphFocus.module||init.root!==graphFocus.root||graphFocus.mode!=='module'))path+='<button type="button" class="focus-reset" data-graph-kind="overview" data-graph-id="all" title="恢复所选章节对应的图谱范围">恢复所选范围</button>';
- $('graphPath').innerHTML=path;
+ $('graphPath').innerHTML=graphFocus.view==='chapter'?'':path;
+ $('graphPath').hidden=graphFocus.view==='chapter';
  document.querySelectorAll('[data-graph-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.graphView===graphFocus.view)));
  $('graphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未评估</span>';
  renderGraphInfo(r,keys);
