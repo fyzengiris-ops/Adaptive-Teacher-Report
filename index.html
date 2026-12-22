@@ -980,13 +980,14 @@ function explain(id){
  ['数据来源','乐课网当前班级学生名单、进入页面时的学生ID、字段09个人整体掌握度及学生端知识点掌握度结果。']
  ]},
  '45':{title:'个人知识图谱',sections:[
- ['显示说明','复用教师端章节树模式的图谱样式及知识点关系布局。固定展示当前所选章节或小节绑定的去重末级知识点，以及这些知识点之间的前后置连接关系。不展示范围外知识点，不提供知识树切换或上级路径按钮。'],
+ ['显示说明','复用教师端章节树模式的图谱样式及知识点关系布局。固定展示当前所选章节或小节绑定的去重末级知识点及其前后置连接关系。图谱中各知识点的掌握程度均为当前所选学生的个人掌握程度，而非班级掌握程度。不展示范围外知识点，不提供知识树切换或上级路径按钮。'],
  ['节点与连接线','节点使用宝石样式，按照当前学生各知识点的个人掌握程度着色，不使用班级平均掌握度；等级及配色同字段17。连接线表示知识点前后置关系，箭头方向与教师端一致，不区分前置、后置颜色。'],
  ['操作说明','支持横向拖动及滚动查看；点击知识点突出其相关连接并同步标记下方对应列表行，再次点击取消选中。不展示额外侧边栏；切换学生后清除选中状态。'],
  ['数据来源','配置后台教材体系知识树与末级知识点绑定关系、通用知识树前后置关系、学生端当前学生最新知识点掌握度及等级结果。']
  ]},
  '46':{title:'知识点名称',sections:[
- ['显示说明','知识点练习详情中，每行展示当前所选章节或小节绑定的一个末级知识点名称，按知识点ID去重。与上方章节树的末级知识点范围一致，不包含扩展知识点及上级模块名称。'],
+ ['显示说明','展示上方知识图谱中的知识点，每个知识点展示一行。'],
+ ['排序规则','按当前学生的知识点掌握程度从高到低排序：精通 → 熟练掌握 → 基本掌握 → 初步掌握 → 未掌握。同一掌握等级内保持原知识点顺序。'],
  ['数据来源','配置后台已发布教材的章节目录与末级知识点绑定关系、通用知识树知识点名称。']
  ]},
  '47':{title:'掌握程度',sections:[
@@ -995,11 +996,11 @@ function explain(id){
  ['数据来源','学生端当前学生最新有效知识点掌握度及等级结果，不重新定义掌握度算法。']
  ]},
  '48':{title:'累计练习题数',sections:[
- ['显示说明','展示当前学生在作业系统中针对该知识点的历史有效作答题次，无有效作答记录时显示0。'],
- ['计算公式','累计练习题数 = COUNT(当前学生在作业系统历史记录中已完成批改且绑定该知识点的大题作答记录)。','formula'],
- ['统计规则','有效作答：仅统计已完成批改的题目，未完成批改不计入。\n带子题：按大题维度统计，整道大题完成批改后计1次，不按子题累加；无子题的题目按一道题计1次。\n多知识点归属：同一道题绑定多个知识点，每个绑定知识点分别+1。\n历史统计范围：当前学生在作业系统中的全部历史作答记录，不限当前章节学习时间。同一道题不同次作答完成批改后分别累计。\n与字段16口径一致，仅将统计对象由当前班级全部学生调整为当前学生。'],
- ['计算示例','学生完成一道绑定知识点A、B的三子题大题并完成批改，则A、B各增加1题次。'],
- ['数据来源','当前学生ID、作业系统历史题目作答及批改记录、题目与知识点绑定关系。']
+ ['显示说明','展示当前学生在作业系统及自适应学习系统中针对该知识点的历史有效作答题次之和，无有效作答记录时显示0。'],
+ ['计算公式','累计练习题数 = 当前学生在作业系统中该知识点的有效作答题次 + 当前学生在自适应学习系统中该知识点的有效作答题次。','formula'],
+ ['统计规则','有效作答：仅统计已完成批改的题目，未完成批改不计入。\n带子题：按大题维度统计，整道大题完成批改后计1次，不按子题累加；无子题的题目按一道题计1次。\n多知识点归属：同一道题绑定多个知识点，每个绑定知识点分别+1。\n历史统计范围：当前学生在作业系统及自适应学习系统中的全部历史作答记录，不限当前章节学习时间。同一道题不同次作答完成批改后分别累计。\n本字段与字段16的有效作答、大题计数及多知识点归属规则一致；统计对象为当前学生，数据范围同时包含两个系统。'],
+ ['计算示例','当前学生在作业系统中针对知识点A有5次有效作答，在自适应学习系统中有3次有效作答，则累计练习题数为8。若一道已完成批改的大题绑定A、B两个知识点，则A、B各增加1题次。'],
+ ['数据来源','当前学生ID、作业系统及自适应学习系统历史题目作答和批改记录、题目与知识点绑定关系。']
  ]}
 
  };return fields[id];
@@ -1123,10 +1124,11 @@ function personalEligibleRows(){
 function personalPointResults(row,keys){
  return keys.map(key=>{
    const v=row.mastery[key],valid=typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100;
-   const count=attempts.filter(a=>a.studentId===row.id&&a.source==='作业系统'&&a.graded===true&&a.keys.includes(key)).length;
+   const count=attempts.filter(a=>a.studentId===row.id&&['作业系统','自适应学习'].includes(a.source)&&a.graded===true&&a.keys.includes(key)).length;
    return {key,value:valid?v:null,band:!valid?null:v>=95?0:v>=80?1:v>=60?2:v>=40?3:4,count,status:valid?'rated':'pending'};
  });
 }
+function personalPracticeOrder(results){return [...results].sort((a,b)=>(a.band??Infinity)-(b.band??Infinity));}
 function renderPersonalReport(){
  const row=personalEligibleRows().find(s=>s.id===personalStudentId);if(!row)return;
  const keys=selectedKeys(state.selected),results=personalPointResults(row,keys);
@@ -1140,7 +1142,7 @@ function renderPersonalReport(){
  const canvas=makeNetworkCanvas({points:results},keys,{focusState,windowId:'personalGraphWindow',markerPrefix:'personal-network',fixedScope:true});
  $('personalGraphTrack').innerHTML=canvas.html;win.scrollLeft=prev;
  $('personalGraphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未评估</span>';
- $('personalPracticeRows').innerHTML=results.map(p=>'<tr data-personal-point="'+p.key+'" class="'+(p.key===personalFocusKey?'personal-point-selected':'')+'"><td>'+points[p.key]+'</td><td>'+tag(p)+'</td><td>'+p.count+'</td></tr>').join('');
+ $('personalPracticeRows').innerHTML=personalPracticeOrder(results).map(p=>'<tr data-personal-point="'+p.key+'" class="'+(p.key===personalFocusKey?'personal-point-selected':'')+'"><td>'+points[p.key]+'</td><td>'+tag(p)+'</td><td>'+p.count+'</td></tr>').join('');
 }
 function openPersonalReport(id){
  if(!personalEligibleRows().some(s=>s.id===id))return;
