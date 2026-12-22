@@ -219,14 +219,25 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 /* Only open the details panel for a selected leaf; use the entire graph width otherwise. */
 .focus-layout:not(.has-leaf-detail){grid-template-columns:minmax(0,1fr)}
 .focus-info[hidden]{display:none}
-</style></head><body><div class="shell">
-<header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button></header>
 
-<main><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-caption" id="scopeCount"></span><span class="scope-arrow">⌄</span></button></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select aria-label="学科" id="subject"><option value="math">数学</option><option value="english">英语</option></select></div><div class="selectbox small"><select id="classSelect" aria-label="班级"><option value="1">七年级1班</option><option value="2">七年级2班</option></select></div></section>
-<section class="panel map-panel"><div class="section-head graph-heading"><h2>知识图谱</h2><div class="focus-toolbar" id="graphPath" aria-label="知识图谱路径"></div><div class="graph-view-switch" role="group" aria-label="知识图谱展示范围"><button type="button" data-graph-view="chapter" aria-pressed="false">章节树</button><button type="button" data-graph-view="knowledge" aria-pressed="true">知识树</button></div></div><div class="focus-layout" id="graphLayout"><div class="graph-window" id="graphWindow" tabindex="0" aria-label="知识图谱，支持横向滚动或拖动"><div class="graph-track" id="graphTrack"></div></div><aside class="focus-info" id="graphInfo" aria-label="当前图谱焦点详情" hidden></aside></div><div class="graph-legend" id="graphLegend"></div></section>
+/* New field anchors, without adding an extra row to the original filters. */
+.top .book-entry{position:absolute;right:16px;top:50%;transform:translateY(-40%);display:flex;align-items:center;gap:5px;max-width:37%}
+.top .book-entry .textbook-trigger{position:static;transform:none;max-width:none;flex:1;min-width:0}
+.top .book-entry>span{flex-shrink:0}
+.selectbox.small .filter-anno{flex-shrink:0;margin-right:5px;display:inline-flex;align-items:center}
+.selectbox.small:after{right:38px;pointer-events:none}
+.selectbox.small select{min-width:0;flex:1;width:100%;padding-right:26px}
+.graph-view-switch #a23{display:inline-flex;align-items:center;padding-right:3px}
+.dialog-title-group{display:flex;align-items:center;gap:6px}
+@media(max-width:760px){.top .book-entry{right:9px;max-width:36%;gap:2px}.top .book-entry .textbook-trigger{max-width:none}.selectbox.small:after{right:35px}}
+</style></head><body><div class="shell">
+<header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
+
+<main><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-arrow">⌄</span></button><span id="a22"></span></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select aria-label="学科" id="subject"></select><span class="filter-anno" id="a20"></span></div><div class="selectbox small"><select id="classSelect" aria-label="班级"></select><span class="filter-anno" id="a21"></span></div></section>
+<section class="panel map-panel"><div class="section-head graph-heading"><h2>知识图谱</h2><div class="focus-toolbar" id="graphPath" aria-label="知识图谱路径"></div><div class="graph-view-switch" role="group" aria-label="知识图谱展示范围"><button type="button" data-graph-view="chapter" aria-pressed="false">章节树</button><button type="button" data-graph-view="knowledge" aria-pressed="true">知识树</button><span id="a23"></span></div></div><div class="focus-layout" id="graphLayout"><div class="graph-window" id="graphWindow" tabindex="0" aria-label="知识图谱，支持横向滚动或拖动"><div class="graph-track" id="graphTrack"></div></div><aside class="focus-info" id="graphInfo" aria-label="当前图谱焦点详情" hidden></aside></div><div class="graph-legend" id="graphLegend"></div></section>
 <section class="panel"><div class="section-head"><h2>成绩概况</h2><div class="actions"><button class="greenbtn" data-placeholder="快速奖扣">快速奖扣</button><button class="linkbtn" id="detail">查看详情 〉</button></div></div><div class="overview"><div class="overall" id="overall"></div><div class="right-overview"><div class="rings" id="rings"></div><div class="roster" id="roster"></div><div class="pending" id="pending"></div></div></div></section>
 <section class="panel"><div class="section-head"><h2>学习详情</h2><div class="legend" id="legend"></div></div><div class="table-wrap"><table><thead><tr><th>知识点名称<span id="a11"></span></th><th>班级掌握度<span id="a12"></span><button class="sort" id="sort" aria-label="切换班级掌握度排序">▲▼</button></th><th>已评估人数<span id="a15"></span></th><th>累计练习题次<span id="a16"></span></th></tr></thead><tbody id="pointRows"></tbody></table></div><div class="foot">数据更新时间：2026-12-22 凌晨（模拟）<span id="a18"></span></div></section>
-</main></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材-数学</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><h2 id="dialogTitle">学生整体掌握详情</h2><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><div class="toast" id="toast" hidden></div>
+</main></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材-数学</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><div class="toast" id="toast" hidden></div>
 <script>
 'use strict';
 function calculate(students, keys, attempts) {
@@ -313,17 +324,32 @@ students.forEach((s,i)=>Object.keys(points).forEach((k,j)=>{
 const $=id=>document.getElementById(id);
 const state={subject:'math',book:'math-rj7a',selected:['m-b'],draft:[],cls:'1',active:0,sort:0,report:null,anchor:null};
 const bookDraft={publisher:'',id:null};
+// Simulated Leke teaching assignments, not live school permissions.
+const teachingAssignments=[
+ {subject:'math',subjectName:'数学',classes:[{id:'1',name:'七年级1班'},{id:'2',name:'七年级2班'}]},
+ {subject:'english',subjectName:'英语',classes:[{id:'2',name:'七年级2班'}]}
+];
+function renderTeachingFilters(){
+ const current=teachingAssignments.find(t=>t.subject===state.subject);
+ $('subject').innerHTML=teachingAssignments.map(t=>'<option value="'+t.subject+'">'+t.subjectName+'</option>').join('');
+ $('subject').value=state.subject;
+ const available=current?.classes||[];
+ if(!available.some(c=>c.id===state.cls))state.cls=available[0]?.id||'';
+ $('classSelect').innerHTML=available.map(c=>'<option value="'+c.id+'">'+c.name+'</option>').join('');
+ $('classSelect').value=state.cls;
+}
 const pct=v=>v===null?'—':Number(v.toFixed(1))+'%';
 const ann=(id)=>'<button type="button" class="anno" data-anno="'+id+'" aria-label="查看 '+id+' 字段计算说明" aria-expanded="false">'+id+'</button>';
 const tag=(p)=>p.band===null?'<span class="tag" style="color:#999;background:#eee">'+(p.status==='pending'?'暂无评估结果':'未练习')+'</span>':'<span class="tag" style="color:'+levels[p.band].color+';background:'+levels[p.band].bg+'">'+levels[p.band].name+'</span>';
 const avgText=(vs)=>vs.length?vs.map(pct).join(' + '):'无有效数据';
 function render(){
  closePop();
+ renderTeachingFilters();
  const book=allBooks[state.book];$('bookLabel').textContent=book.publisher+' · '+book.name;$('bookTrigger').title=$('bookLabel').textContent;
  const classStudents=students.filter(s=>s.cls===state.cls),keys=selectedKeys(state.selected),r=state.report=calculate(classStudents,keys,attempts),n=r.completed.length,total=r.rows.length;
  $('pointTags').innerHTML='<span class="point-chip" style="color:'+levels[0].color+';background:'+levels[0].bg+'">精通 '+r.pointCounts[0]+' 个</span>';
  $('pointTags').insertAdjacentHTML('beforeend',ann('01'));
- $('scopeText').textContent=selectionLabel(state.subject,state.selected);$('scopeText').title=$('scopeText').textContent;$('scopeCount').textContent='已选 '+state.selected.length+' 个小节';
+ $('scopeText').textContent=selectionLabel(state.subject,state.selected);$('scopeText').title=$('scopeText').textContent;
  renderGraph(r,keys);
  $('overall').innerHTML='<div class="big">'+pct(r.overall)+'</div><div class="muted">整体掌握度 '+ann('02')+'</div><div class="extremes"><div class="metric muted">最高掌握度 <strong>'+pct(r.highest)+'</strong>'+ann('03')+'</div><div class="metric muted">最低掌握度 <strong>'+pct(r.lowest)+'</strong>'+ann('04')+'</div></div><div class="coverage">已评估人数 <strong>'+n+'/'+total+'人</strong>'+ann('05')+'</div>';
  $('rings').innerHTML=levels.map((l,i)=>{
@@ -332,9 +358,9 @@ function render(){
  }).join('');
  renderRoster();
  const incomplete=r.rows.filter(s=>s.overall===null);
- $('pending').innerHTML='<button id="unrated">尚未形成整体评估结果：'+incomplete.length+'人 〉</button>';
+ $('pending').innerHTML='<button id="unrated">尚未形成整体评估结果：'+incomplete.length+'人 〉</button>'+ann('25');
  $('legend').innerHTML='<span>掌握程度'+ann('17')+'</span>'+levels.map(l=>'<span class="legend-item"><i class="dot" style="background:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="dot" style="background:#bdbdbd"></i>未练习</span>';
- ['11','12','15','16','18'].forEach(id=>$('a'+id).innerHTML=ann(id));
+ ['11','12','15','16','18','19','20','21','22','23'].forEach(id=>$('a'+id).innerHTML=ann(id));
  let sorted=[...r.points];if(state.sort)sorted.sort((a,b)=>a.value===null?b.value===null?0:1:b.value===null?-1:state.sort*(a.value-b.value));
  $('sort').textContent=state.sort===1?'▲':state.sort===-1?'▼':'▲▼';
  $('pointRows').innerHTML=sorted.map((p,i)=>'<tr><td>'+points[p.key]+'</td><td>'+pct(p.value)+tag(p)+(i===0?ann('13'):'')+'</td><td>'+p.n+'/'+total+'人</td><td>'+p.count+'</td></tr>').join('');
@@ -476,7 +502,7 @@ function renderGraphInfo(r,keys){
  let html='';
  if(k&&m){
    const p=report.get(k),group=m.groups.find(g=>g.keys.includes(k)),path=m.root+' / '+m.name+(group&&group.name!==m.name?' / '+group.name:'');
-   html='<p class="focus-kicker">当前知识点</p><h3>'+points[k]+'</h3><p class="focus-parent">'+path+'</p>';
+   html='<p class="focus-kicker">当前知识点 '+ann('24')+'</p><h3>'+points[k]+'</h3><p class="focus-parent">'+path+'</p>';
    if(p){
      html+='<div class="focus-main-score">'+pct(p.value)+'</div><div class="focus-status">'+(p.band!==null?levels[p.band].name:p.status==='pending'?'待评估':'未练习')+' · 班级掌握度</div>'+graphStat('已评估人数',p.n+'/'+r.rows.length+'人')+graphStat('累计练习题次',p.count);
    }else html+='<div class="focus-scope-off">非所选章节范围</div>';
@@ -544,6 +570,7 @@ function explain(id){
  const pointName=points[first.key],scopeName=selectionLabel(state.subject,state.selected);
  const base='学生知识点最新有效掌握度数值（自适应学习、作业系统结果由学生端算法统一处理）';
  const thresholds=levels.map(x=>x.name+' '+x.range).join('；');
+ const book=allBooks[state.book],teaching=teachingAssignments.find(t=>t.subject===state.subject),incomplete=r.rows.filter(s=>s.overall===null),focused=r.points.find(p=>p.key===graphFocus.leaf);
  const validRule='未练习及尚无有效掌握度不参与；已评估的0%正常参与；计算及等级判断使用原始精度，最后显示至多一位小数。';
  const fields={
  '01':['精通知识点数量','反映当前所选范围内，班级整体已达到精通等级的知识点数量。','教材知识树、班级知识点掌握度及等级（字段12、13）','精通知识点数 = COUNT(当前所选范围内班级掌握度 ≥ 95%的末级知识点)','仅统计当前所选章节或小节绑定的末级知识点，多选按知识点ID去重；班级掌握度按字段12计算，达到[95%, 100%]才计入精通；图谱扩展节点不纳入。',scopeName+'：精通'+r.pointCounts[0]+'个。'],
@@ -563,14 +590,23 @@ function explain(id){
  '15':['知识点已评估人数','说明每个知识点的掌握度基于多少学生，辅助判断结果代表性。','班级学生名单、学生该知识点有效掌握度','COUNT(当前班级该知识点已有有效掌握度的学生)','显示已评估人数/班级学生总人数；0%有效掌握度计入人数；无需完成整个章节评估。',pointName+'：'+first.n+'/'+total+'人。'],
  '16':['累计练习题次','反映当前班级学生在作业系统中针对该知识点的历史练习投入情况。','当前班级学生名单、作业系统历史题目作答与批改记录、题目与知识点绑定关系','累计练习题次 = Σ当前班级学生在作业系统历史记录中已完成批改且绑定该知识点的大题作答次数','有效作答：已完成批改的题目，未完成批改不计入；带子题的题目按大题维度计数，整道大题完成批改后计1次，不按子题累加；无子题题目按一道题计1次；同一道题绑定多个知识点时，每个绑定知识点分别+1；统计范围为当前班级学生在作业系统中的全部历史记录，不限当前章节学习时间；同一道题不同次作答完成批改后分别累计。',pointName+'：'+first.count+'题次。示例：一道已完成批改的大题包含3个子题，且绑定知识点A、B，则A和B各+1。'],
  '17':['掌握等级划分','教师与学生端使用相同口径，保证掌握状态含义一致。','学生端统一掌握等级规则','按数值所在区间确定等级：'+thresholds,'未练习 = 无任何题目练习；与已练习但0%的未掌握不同；有练习但无有效结果单独处理。','40% → 初步掌握；60% → 基本掌握；80% → 熟练掌握；95% → 精通。'],
- '18':['数据更新时间','帮助教师理解报告的统计时点与数据时效。','学生端掌握度计算结果、班级名单、知识点关系及作答记录快照','当日数据截止 → 学生端掌握度计算完成 → 次日凌晨教师端聚合','教师端任务依赖学生端计算完成；原型展示固定模拟快照，未接真实定时任务。','示例：12月21日数据于12月22日凌晨更新。']
+ '18':['数据更新时间','帮助教师理解报告的统计时点与数据时效。','学生端掌握度计算结果、班级名单、知识点关系及作答记录快照','当日数据截止 → 学生端掌握度计算完成 → 次日凌晨教师端聚合','教师端任务依赖学生端计算完成；原型展示固定模拟快照，未接真实定时任务。','示例：12月21日数据于12月22日凌晨更新。'],
+ '19':['教材版本选择','选择本次同步学报告对应的教材出版社及册次。','自适应配置后台已发布的教材体系知识树、出版社及教材信息；与学生端教材选择使用同一数据来源和展示口径。','当前学科 → 已发布教材 → 对应出版社及教材册次。','只展示当前学科已发布的教材和至少有一本已发布教材的出版社；未发布教材及无已发布教材的出版社不展示。选择出版社后展示该出版社已发布的教材；确定切换教材后重新获取目录、重置原目录选择并按新教材刷新报告；取消不改变原选择。教材首次默认值及切换后的默认章节沿用学生端规则的可复用部分，具体默认定位待确认。','当前：'+book.publisher+' · '+book.name+'。原型使用模拟发布目录。'],
+ '20':['任教学科选择','限定教师可查看的学科报告。','乐课网当前登录教师在当前学校的有效任教关系（教师、学科、班级关联）。','根据教师有效任教关系提取学科，按学科ID去重。','仅展示教师任教的学科；切换学科后刷新该学科的任教班级、已发布教材及其目录，并清除不适用的原选择；默认学科及无任教信息时的正式页面处理待确认。',teachingAssignments.map(t=>t.subjectName).join('、')+'（模拟任教数据）。'],
+ '21':['任教班级选择','限定报告的学生统计范围。','乐课网当前登录教师的任教关系、班级及学生名单。','根据当前学科筛选教师任教班级，按班级ID去重；选择班级后获取对应学生名单。','仅显示教师在当前学科任教的班级。切换学科时如原班级仍在可选范围内则保留，否则重新选择有效班级；切换班级后保留适用的教材及章节，刷新图谱、成绩概况和学习详情。教师正式默认班级及无班级时的页面处理待确认。','当前学科：'+teaching.subjectName+'；可选班级：'+teaching.classes.map(c=>c.name).join('、')+'（模拟）。'],
+ '22':['章节与小节目录选择','确定当前报告的统计知识点范围。','配置后台当前所选已发布教材版本的教材体系知识树（章节、小节、末级知识点绑定）。','获取所选教材的目录 → 汇总所选章节/小节绑定的末级知识点 → 按知识点ID去重（字段11）。','按配置后台目录层级及顺序展示，支持章节、小节多选；勾选章节即勾选其下全部小节，部分勾选显示半选；确定后刷新报告，取消保留原选择；至少选择一个小节。切换教材版本时重新获取目录，旧教材的章节选择不直接沿用。','当前：'+scopeName+'；共'+keys.length+'个末级知识点。'],
+ '23':['章节树 / 知识树切换','在当前章节范围与通用知识树上下文之间切换展示。','配置后台教材体系知识树、通用知识树、末级知识点绑定及前后置关系；班级知识点掌握度及等级（字段12、13）。','章节树：仅展示当前所选章节/小节绑定的去重末级知识点及其相互连接；知识树：定位这些末级知识点最近的共同上级模块，展示相关模块下全部末级知识点及对应连接。','默认知识树（当前原型）。章节树隐藏标题后的知识模块路径；知识树显示共同上级路径，单模块直接展示其末级知识点，多模块在同一图谱分区展示，上级模块不显示掌握度。所选章节内节点按掌握等级着色，未评估显示灰色宝石及绿色描边；章节外节点及其连接弱化，节点不可点击；箭头表示前后置方向，不区分前后置线条颜色。切换仅改变图谱展示范围，不改变教材、章节、班级及报告统计口径；切换时清除节点选中状态并收起侧边栏。','当前为'+(graphFocus.view==='chapter'?'章节树':'知识树')+'模式，报告统计仍为'+keys.length+'个所选末级知识点。'],
+ '24':['知识点详情侧边栏','查看单个所选章节内知识点的班级学习情况。','通用知识树知识点名称与上级路径、当前报告的知识点统计结果（字段12、13、15、16）。','知识点名称/所属模块：取选中末级知识点及其上级路径；班级掌握度/等级：字段12、13；已评估人数：字段15；累计练习题次：字段16。','默认隐藏侧边栏，图谱全宽展示；点击当前所选章节内知识点后展示其详情，切换知识点时同步更新；再次点击同一节点取消选中并收起。切换章节、模块或图谱模式时清除选中状态；章节外灰色节点不可点击。无有效掌握度显示—，不赋予掌握等级；已评估人数显示人数/班级总人数；累计练习题次按作业系统历史已完成批改的大题记录统计。侧边栏不重复展示直接前置或后置知识点。',focused?points[focused.key]+'：班级掌握度'+pct(focused.value)+'，'+(focused.band===null?'无掌握等级':levels[focused.band].name)+'，已评估'+focused.n+'/'+total+'人，累计练习'+focused.count+'题次。':'点击所选章节内的知识点查看对应数据。'],
+ '25':['尚未形成整体评估结果人数','说明当前班级中尚未达到个人整体掌握度计算条件的学生人数。','当前班级学生名单、学生个人整体掌握度（字段09）、已评估人数（字段05）。','尚未形成整体评估结果人数 = 班级学生总人数 − 整体已评估人数 = COUNT(当前所选范围内至少一个末级知识点无有效掌握度的学生)。','未练习或尚未生成掌握度数值均可能导致尚未形成整体评估结果；0%是有效掌握度。每名符合条件的学生只计1人；不纳入整体掌握等级占比。切换班级或章节时重新计算；点击辅助信息打开对应学生名单弹窗，人数为0时弹窗显示暂无学生。',total+' − '+n+' = '+incomplete.length+'人。'],
+ '26':['尚未形成整体评估结果学生弹窗','查看哪些学生尚未形成整体评估结果及知识点评估进度。','当前班级名单、当前所选章节末级知识点集合、学生最新知识点掌握度、个人整体掌握度及等级（字段09、10）。','筛选个人整体掌握度为空的学生；已评估知识点数 = COUNT(当前所选范围内该学生已有有效掌握度的末级知识点)，分母为所选范围去重后的末级知识点总数。','学生姓名：取当前班级学生姓名，每人一行；已评估知识点：显示已评估知识点数/当前所选末级知识点总数，0%掌握度计入已评估；个人整体掌握度：显示—；整体掌握等级：显示暂无整体评估结果，不归入未掌握等级。弹窗仅展示字段25统计的学生，行数与该人数一致；无学生显示暂无学生；关闭不改变筛选及报告数据。',incomplete.length?incomplete[0].name+'：已评估知识点'+incomplete[0].n+'/'+keys.length+'，个人整体掌握度—，整体掌握等级暂无整体评估结果。':'当前没有尚未形成整体评估结果的学生。']
+
  };return fields[id];
 }
 const pop=$('popover');
 function closePop(){if(state.anchor){state.anchor.setAttribute('aria-expanded','false');state.anchor=null;}pop.hidden=true;}
 function placePop(){if(!state.anchor)return;const a=state.anchor.getBoundingClientRect();if(a.bottom<0||a.top>innerHeight){closePop();return;}const w=pop.offsetWidth,h=pop.offsetHeight;pop.style.left=Math.max(12,Math.min(innerWidth-w-12,a.left-w/2+a.width/2))+'px';pop.style.top=Math.max(10,Math.min(innerHeight-h-10,a.bottom+h+12<=innerHeight?a.bottom+9:a.top-h-9))+'px';}
-function openPop(el){if(state.anchor===el){closePop();return;}closePop();const id=el.dataset.anno,f=explain(id);if(!f)return;state.anchor=el;el.setAttribute('aria-expanded','true');pop.innerHTML='<div class="pophead"><strong>'+id+' · '+f[0]+'</strong><button class="close" id="popClose" aria-label="关闭说明">×</button></div>'+[['字段意义',1,''],['计算公式',3,'formula'],['计算规则',4,''],['计算示例',5,''],['待确认',6,'warn'],['数据来源',2,'']].filter(([,index])=>index<f.length).map(([label,index,style])=>'<div class="poprow '+style+'"><b>'+label+'</b><p>'+f[index]+'</p></div>').join('');pop.hidden=false;placePop();}
-function showDetails(onlyIncomplete){closePop();const r=state.report;const list=onlyIncomplete?r.rows.filter(s=>s.overall===null):[...r.rows].sort((a,b)=>(b.overall??-1)-(a.overall??-1));$('dialogTitle').textContent=onlyIncomplete?'尚未形成整体评估结果的学生':'学生整体掌握详情';$('detailBody').innerHTML='<div class="table-wrap"><table><thead><tr><th>学生姓名</th><th>已评估知识点</th><th>个人整体掌握度</th><th>整体掌握等级</th></tr></thead><tbody>'+list.map(s=>'<tr><td>'+s.name+'</td><td>'+s.n+'/'+selectedKeys(state.selected).length+'</td><td>'+pct(s.overall)+'</td><td>'+(s.band===null?'暂无整体评估结果':levels[s.band].name)+'</td></tr>').join('')+'</tbody></table></div>'+(list.length?'':'<p class="empty">暂无学生</p>');$('details').showModal();}
+function openPop(el){if(state.anchor===el){closePop();return;}closePop();const id=el.dataset.anno,f=explain(id);if(!f)return;const modal=el.closest('dialog[open]');(modal||document.body).appendChild(pop);state.anchor=el;el.setAttribute('aria-expanded','true');pop.innerHTML='<div class="pophead"><strong>'+id+' · '+f[0]+'</strong><button class="close" id="popClose" aria-label="关闭说明">×</button></div>'+[['字段意义',1,''],['计算公式',3,'formula'],['计算规则',4,''],['计算示例',5,''],['待确认',6,'warn'],['数据来源',2,'']].filter(([,index])=>index<f.length).map(([label,index,style])=>'<div class="poprow '+style+'"><b>'+label+'</b><p>'+f[index]+'</p></div>').join('');pop.hidden=false;placePop();}
+function showDetails(onlyIncomplete){closePop();const r=state.report;const list=onlyIncomplete?r.rows.filter(s=>s.overall===null):[...r.rows].sort((a,b)=>(b.overall??-1)-(a.overall??-1));$('dialogTitle').textContent=onlyIncomplete?'尚未形成整体评估结果的学生':'学生整体掌握详情';$('detailAnno').innerHTML=onlyIncomplete?ann('26'):'';$('detailBody').innerHTML='<div class="table-wrap"><table><thead><tr><th>学生姓名</th><th>已评估知识点</th><th>个人整体掌握度</th><th>整体掌握等级</th></tr></thead><tbody>'+list.map(s=>'<tr><td>'+s.name+'</td><td>'+s.n+'/'+selectedKeys(state.selected).length+'</td><td>'+pct(s.overall)+'</td><td>'+(s.band===null?'暂无整体评估结果':levels[s.band].name)+'</td></tr>').join('')+'</tbody></table></div>'+(list.length?'':'<p class="empty">暂无学生</p>');$('details').showModal();}
 let toastTimer;function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2300);}
 document.addEventListener('click',e=>{const anno=e.target.closest('[data-anno]');if(anno){openPop(anno);return;}if(e.target.closest('#popover')){if(e.target.closest('#popClose'))closePop();return;}closePop();const band=e.target.closest('[data-band]');if(band){state.active=Number(band.dataset.band);render();return;}const placeholder=e.target.closest('[data-placeholder]');if(placeholder){toast(placeholder.dataset.placeholder+'：本次仅复原入口，暂不实现该业务');return;}if(e.target.closest('#unrated'))showDetails(true);});
 $('scopeToggle').addEventListener('click',()=>{$('scopeMenu').hidden?openScope():closeScope();});
@@ -581,10 +617,10 @@ $('subject').addEventListener('change',e=>{state.subject=e.target.value;state.bo
 document.addEventListener('click',e=>{if(!e.target.closest('#scopeBox'))closeScope();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeScope();});
 function renderBookDialog(){
- const catalog=bookCatalog[state.subject],publisher=catalog.find(p=>p.publisher===bookDraft.publisher);
+ const catalog=bookCatalog[state.subject].filter(p=>p.books.length),publisher=catalog.find(p=>p.publisher===bookDraft.publisher);
  $('publisherOptions').innerHTML=catalog.map(p=>'<button type="button" class="book-choice" data-publisher="'+p.publisher+'" aria-pressed="'+(p.publisher===bookDraft.publisher)+'" '+(p.books.length?'':'disabled title="暂无模拟教材数据"')+'>'+p.publisher+'</button>').join('');
  const volumes=publisher?.books||[];
- $('volumeOptions').innerHTML=volumes.map(b=>'<button type="button" class="book-choice" data-book="'+b.id+'" aria-pressed="'+(b.id===bookDraft.id)+'">'+b.name+'</button>').join('')+(state.subject==='math'?['八年级上册','八年级下册','九年级上册','九年级下册'].map(n=>'<button type="button" class="book-choice" disabled title="暂无模拟教材数据">'+n+'</button>').join(''):'');
+ $('volumeOptions').innerHTML=volumes.map(b=>'<button type="button" class="book-choice" data-book="'+b.id+'" aria-pressed="'+(b.id===bookDraft.id)+'">'+b.name+'</button>').join('');
  $('bookApply').disabled=!bookDraft.id||!volumes.some(b=>b.id===bookDraft.id);
 }
 $('bookTrigger').addEventListener('click',()=>{closeScope();closePop();bookDraft.publisher=allBooks[state.book].publisher;bookDraft.id=state.book;$('bookTitle').textContent='选择教材-'+(state.subject==='math'?'数学':'英语');renderBookDialog();$('bookDialog').showModal();});
@@ -610,5 +646,5 @@ graphWindow.addEventListener('pointerup',stopDrag);graphWindow.addEventListener(
 graphWindow.addEventListener('pointerleave',()=>{if(dragging&&!dragging.moved)stopDrag();});
 graphWindow.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){graphWindow.scrollBy({left:e.key==='ArrowLeft'?-180:180});e.preventDefault();}});
 document.querySelector('.map-panel').addEventListener('click',e=>{const toggle=e.target.closest('[data-graph-view]');if(toggle){if(toggle.dataset.graphView!==graphFocus.view){graphFocus.view=toggle.dataset.graphView;graphReset();renderGraph(state.report,selectedKeys(state.selected),true);}return;}const b=e.target.closest('[data-graph-kind]');if(!b||b.disabled||blockGraphClick)return;graphNav(b.dataset.graphKind,b.dataset.graphId);});
-$('classSelect').addEventListener('change',e=>{state.cls=e.target.value;render();});$('sort').addEventListener('click',()=>{state.sort=state.sort===1?-1:1;render();});$('detail').addEventListener('click',()=>showDetails(false));$('closeDetails').addEventListener('click',()=>$('details').close());window.addEventListener('resize',placePop);window.addEventListener('scroll',placePop,true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.anchor){const a=state.anchor;closePop();a.focus();}});render();
+$('classSelect').addEventListener('change',e=>{state.cls=e.target.value;render();});$('sort').addEventListener('click',()=>{state.sort=state.sort===1?-1:1;render();});$('detail').addEventListener('click',()=>showDetails(false));$('closeDetails').addEventListener('click',()=>{closePop();$('details').close();});$('details').addEventListener('close',()=>{closePop();document.body.appendChild(pop);});window.addEventListener('resize',placePop);window.addEventListener('scroll',placePop,true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.anchor){const a=state.anchor;closePop();a.focus();}});render();
 </script></body></html>
