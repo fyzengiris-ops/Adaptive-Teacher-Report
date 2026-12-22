@@ -195,6 +195,11 @@ th:nth-child(1){width:25%}th:nth-child(2){width:26%}th:nth-child(3){width:16%}th
 .graph-legend .graph-gem{width:16px;height:16px;background:linear-gradient(30deg,transparent 37%,#fff9 39%,#fff9 51%,transparent 53%),linear-gradient(135deg,#fff8,transparent 42%),var(--gem)}
 .focus-layout .graph-window{min-height:0}
 @media(max-width:760px){.graph-heading .focus-crumb{font-size:12px;padding:5px 7px}.graph-heading .focus-toolbar{gap:4px}}
+
+/* Context-only gray leaves are visible but not interactive. */
+.network-node:disabled{cursor:default;opacity:1}
+.network-node:disabled:hover .gem-wrap{transform:none}
+.focus-link:disabled{cursor:default;background:#f0f3f1;color:#98a29b;border-color:#e2e7e4}
 </style></head><body><div class="shell">
 <header class="top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学报告</h1><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button></header>
 
@@ -340,6 +345,7 @@ function graphNav(kind,id){
  else if(kind==='root'){graphFocus.mode='root';graphFocus.root=id;graphFocus.module=null;graphFocus.leaf=null;graphFocus.expanded=true;}
  else if(kind==='module'){const m=getModule(id);if(!m)return;graphFocus.mode='module';graphFocus.root=m.root;graphFocus.module=id;graphFocus.leaf=null;graphFocus.expanded=true;}
  else if(kind==='leaf'){
+   if(!keys.includes(id))return;
    const m=moduleOf(id);if(!m)return;
    // Selecting a visible leaf does not change the current module grouping.
    if(!visibleGraphModules(keys).some(x=>x.id===m.id)){graphFocus.mode='module';graphFocus.root=m.root;graphFocus.module=m.id;graphFocus.expanded=true;}
@@ -352,9 +358,9 @@ function gemIcon(){
 }
 function graphNode(id,label,x,y,options={}){
  const {active=true,band=null,focused=false,related=false}=options;
- const cls=['network-node',active?'in-scope':'out-scope',active&&band===null?'unknown':'',focused?'is-leaf-focus':'',related?'related':''].filter(Boolean).join(' ');
+ const cls=['network-node',active?'in-scope':'out-scope',active&&band===null?'unknown':'',focused?'is-leaf-focus':'',active&&related?'related':''].filter(Boolean).join(' ');
  const color=active&&band!==null?levels[band].color:'#c7ceca';
- return '<button type="button" class="'+cls+'" data-graph-kind="leaf" data-graph-id="'+id+'" style="left:'+x+'px;top:'+y+'px;--node-color:'+color+'" aria-pressed="'+focused+'"><span class="gem-wrap" aria-hidden="true">'+gemIcon()+'</span><span class="orbit-name">'+label+'</span></button>';
+ return '<button type="button" class="'+cls+'" data-graph-kind="leaf" data-graph-id="'+id+'" style="left:'+x+'px;top:'+y+'px;--node-color:'+color+'" aria-pressed="'+focused+'" '+(active?'':'disabled aria-disabled="true"')+'><span class="gem-wrap" aria-hidden="true">'+gemIcon()+'</span><span class="orbit-name">'+label+'</span></button>';
 }
 function networkOrder(ids,relations,selected){
  // Stable topological order for the illustrative prerequisite DAG.
@@ -430,7 +436,7 @@ function makeNetworkCanvas(r,keys){
  const lines=Object.values(edgeLayers).flat().join('');
  return {html:'<div class="network-canvas" style="width:'+width+'px;height:'+height+'px"><svg class="orbit-lines" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'+defs+backgrounds+lines+'</svg>'+buttons+'</div>',positions,width};
 }
-function graphLink(kind,id,label){return '<button type="button" class="focus-link" data-graph-kind="'+kind+'" data-graph-id="'+id+'">'+label+'</button>';}
+function graphLink(kind,id,label){const enabled=kind!=='leaf'||selectedKeys(state.selected).includes(id);return '<button type="button" class="focus-link" data-graph-kind="'+kind+'" data-graph-id="'+id+'" '+(enabled?'':'disabled aria-disabled="true"')+'>'+label+'</button>';}
 function graphStat(label,value){return '<div class="focus-stat"><span>'+label+'</span><b>'+value+'</b></div>';}
 function renderGraphInfo(r,keys){
  const selected=new Set(keys),k=graphFocus.leaf,m=k?moduleOf(k):getModule(graphFocus.module),report=new Map(r.points.map(p=>[p.key,p]));
@@ -479,7 +485,7 @@ function renderGraph(r,keys,navigating=false){
  }
  if(graphFocus.expanded&&(init.mode!==graphFocus.mode||init.module!==graphFocus.module||init.root!==graphFocus.root||graphFocus.mode!=='module'))path+='<button type="button" class="focus-reset" data-graph-kind="overview" data-graph-id="all" title="恢复所选章节对应的图谱范围">恢复所选范围</button>';
  $('graphPath').innerHTML=path;
- $('graphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未练习 / 待评估</span><span class="legend-item"><i class="graph-gem" style="--gem:#d8dcda"></i>非所选范围</span><span class="rel-legend"><i class="rel-line" style="--rel:#67b895"></i>所选范围关系</span>';
+ $('graphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未评估</span>';
  renderGraphInfo(r,keys);
 }
 function renderScopeMenu(){
