@@ -514,6 +514,10 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 .daily-personal-selects .selectbox>span{margin-right:5px}
 .daily-ach-label .anno,.daily-status-table th .anno{margin-left:4px;vertical-align:middle}
 .daily-achievements #a69,.daily-personal-status #a76{display:inline-flex;vertical-align:middle}
+
+#dailyPersonalStudent option.has-daily-report{color:#245f43;font-weight:500}
+#dailyPersonalStudent option.no-daily-report,#dailyPersonalStudent option:disabled{color:#a3aaa6;font-weight:400}
+.daily-personal-empty{grid-column:1/-1;padding:38px 12px;text-align:center;color:#939e97}
 </style></head><body><div class="shell">
 
 <section id="tabletHome" class="tablet-home" aria-label="教师平板首页">
@@ -551,7 +555,7 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 <header class="top student-details-top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><div class="student-details-nav"><button type="button" id="dailyPersonalBack">❮ 返回</button><button type="button" id="dailyPersonalClose">关闭</button></div><h1>学情报告</h1></header>
 <main class="daily-personal-main"><section class="panel daily-personal-filters"><div class="daily-date-control"><button type="button" class="daily-date-arrow" id="dailyPersonalPrev" aria-label="前一天">‹</button><label class="daily-date-field"><input type="date" id="dailyPersonalDate" aria-label="报告日期"></label><button type="button" class="daily-date-arrow" id="dailyPersonalNext" aria-label="后一天">›</button><span id="a66"></span></div><div class="daily-personal-selects"><div class="selectbox"><select id="dailyPersonalClass" aria-label="班级"></select><span id="a67"></span></div><div class="selectbox"><select id="dailyPersonalStudent" aria-label="学生"></select><span id="a68"></span></div></div></section>
 <section class="panel daily-achievements"><div class="section-head"><h2>成就明细 <span id="a69"></span></h2></div><div class="daily-ach-grid" id="dailyAchievementGrid"></div></section>
-<section class="panel daily-personal-status"><div class="section-head"><h2>知识点状态 <span id="a76"></span></h2></div><p class="daily-personal-note" id="dailyStatusNote"></p><div class="table-wrap"><table class="daily-status-table"><thead><tr><th>学科<span id="a77"></span></th><th>知识点名称<span id="a78"></span></th><th>学后掌握度<span id="a79"></span></th><th>学前掌握度<span id="a80"></span></th><th>累计练习题数<span id="a81"></span></th></tr></thead><tbody id="dailyStatusRows"></tbody></table></div><div class="foot">模拟数据</div></section></main></section>
+<section class="panel daily-personal-status"><div class="section-head"><h2>知识点状态</h2></div><p class="daily-personal-note" id="dailyStatusNote"></p><div class="table-wrap"><table class="daily-status-table"><thead><tr><th>知识点名称</th><th>学后掌握度</th><th>学前掌握度</th><th>累计练习题数</th></tr></thead><tbody id="dailyStatusRows"></tbody></table></div><div class="foot">模拟数据</div></section></main></section>
 </div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><dialog class="reward-dialog" id="rewardDialog" aria-labelledby="rewardTitle"><div class="reward-head"><h2 id="rewardTitle">快速奖扣</h2></div><div class="reward-body" id="rewardOptions"></div><div class="reward-footer"><button type="button" id="rewardCancel">取消</button><button type="button" id="rewardConfirm">确定</button></div></dialog><dialog class="reward-dialog individual-reward-dialog" id="individualRewardDialog" aria-labelledby="individualRewardTitle"><div class="reward-head"><h2 id="individualRewardTitle">奖扣红花</h2></div><div class="individual-reward-body" id="individualRewardOptions"></div><div class="reward-footer"><button type="button" id="individualRewardCancel">取消</button><button type="button" id="individualRewardConfirm">确定</button></div></dialog><dialog class="reward-dialog individual-reward-dialog daily-reward-dialog" id="dailyAwardDialog" aria-labelledby="dailyAwardTitle"><div class="reward-head"><h2 id="dailyAwardTitle">快速奖扣</h2><span id="dailyAwardRule"></span></div><div class="individual-reward-body" id="dailyAwardOptions"></div><div class="reward-footer"><button type="button" id="dailyAwardCancel">取消</button><button type="button" id="dailyAwardConfirm">确定</button></div></dialog><div class="toast" id="toast" hidden></div>
 <script>
 'use strict';
@@ -1140,15 +1144,15 @@ function explainDailyActions(id){
  ['显示说明','日报告学习概况右侧展示快速奖扣入口。当前原型仅在已生成历史日期且班级有学生时允许操作，不要求全班均已学习；空班级置灰。'],
  ['奖扣规则','已学习：可选+1、+2、+3朵，默认+1。\n未学习：可选-1、-2、-3朵，默认-1。\n两组分别单选、互不影响；以字段53、54对应的学生名单为对象，对每名学生发放对应数量的红花或扣除相应数量。某组人数为0时，无该组奖扣记录。'],
  ['操作说明','点击快速奖扣打开弹窗。点击取消或关闭，不产生记录；点击确定时校验日期、班级及是否已奖扣，按当前名单与所选数量执行批量奖扣。成功后关闭弹窗，入口置灰显示已奖扣。正式系统应以服务端成功结果为准。'],
- ['重复操作限制（建议）','同一班级、同一报告日期的快速奖扣仅允许一次；不同日期或班级独立记录，与章节报告快速奖扣及个人奖扣独立，已完成个人奖扣的学生仍参与本次快速奖扣。已完成快速奖扣后仍允许个人奖扣。奖扣结果计入字段39红花累计数量。'],
- ['待确认','日报快速奖扣是否按班级及报告日期永久限制一次；历史日期是否有额外可操作期限；奖扣后班级名单变化是否允许补发；学校多名教师共用奖扣状态或按教师独立记录。原型暂按班级、日期记录且不补发，使用本地模拟数据。','warn'],
+ ['重复操作限制','同一班级在同一报告日期仅允许完成一次快速奖扣，状态永久保留，不随实际操作日期重置。学校内多名教师共享该班级及报告日期的奖扣状态，不按教师分别记录。奖扣成功后，即使班级名单发生变化，也不允许重复操作或补发。\n不同班级、不同报告日期独立记录；与章节报告快速奖扣及个人奖扣独立，已完成个人奖扣的学生仍参与快速奖扣，已完成快速奖扣后仍允许个人奖扣。奖扣结果计入字段39红花累计数量。'],
+ ['实现说明','正式系统按班级ID及报告日期进行服务端唯一性校验，奖扣成功后统一更新状态，防止多名教师同时操作造成重复发放。原型仅使用本地模拟记录，尚不具备跨教师共享能力。'],
  ['数据来源','所选日期、当前班级名单、学生端学习状态（字段53、54）、自适应学习教师奖扣系统操作记录。']
  ]},
  '64':{title:'日报告个人奖扣红花',sections:[
  ['显示说明','学习详情每名已学习学生均显示奖扣红花入口（未学习学生不在该列表中）。不以该学生答题数量或整体掌握度是否形成作为限制。'],
  ['操作说明','点击奖扣红花，弹窗标题为奖扣红花-学生姓名。奖励：+1、+2、+3朵；扣除：-1、-2、-3朵。六个选项互斥，默认+1。点击取消或关闭不产生记录；点击确定后校验并记录对应学生及奖扣数量，成功后关闭弹窗，该学生入口置灰显示已奖扣。'],
- ['重复操作限制（建议）','同一班级、同一报告日期、同一学生仅允许一次个人奖扣；其他日期独立操作。个人奖扣与日报快速奖扣、章节报告奖扣独立记录，快速奖扣后仍可个人奖扣，个人奖扣后仍可参与快速奖扣。结果纳入字段39红花净累计数量。'],
- ['待确认','日报个人奖扣是否采用上述一次性限制、是否允许针对未学习学生另设个人奖扣入口、是否存在历史日期操作期限及多名教师之间的奖扣状态共享规则。原型暂按上述方案模拟。','warn'],
+ ['重复操作限制','同一学生在同一报告日期仅允许完成一次个人奖扣，状态永久保留，不因教师、班级或实际操作日期变化而重置；按学生ID及报告日期判断，不将班级ID或教师ID作为重复操作判断条件。不同报告日期独立记录。\n个人奖扣与日报快速奖扣、章节报告奖扣独立记录，快速奖扣后仍可个人奖扣，个人奖扣后仍可参与快速奖扣。结果纳入字段39红花净累计数量。'],
+ ['实现说明','正式系统按学生ID及报告日期进行服务端唯一性校验；原型使用本地模拟记录。'],
  ['数据来源','当前学生ID、班级ID、报告日期、自适应学习教师个人奖扣记录。']
  ]},
  '65':{title:'日报告个人报告入口',sections:[
@@ -1158,98 +1162,30 @@ function explainDailyActions(id){
  ]},
  '66':{title:'个人报告日期',sections:[
  ['显示说明','默认展示从日报告进入时所选日期。可选日期与字段50一致：仅开放学生端已生成的历史日报，当天及未来不可查看，最早可选日期与学生端一致。'],
- ['操作说明','日期选择器及左右箭头用于切换可查看的历史日期；切换日期时保留班级及当前学生，刷新成就明细和知识点状态。原型模拟最近30个已完成自然日，不是正式日期限制。'],
+ ['操作说明','日期选择器及左右箭头用于切换可查看的历史日期；切换日期时保留班级，重新判断当前学生是否有该日期的报告；有报告时保留当前学生，无报告时按字段68处理，刷新成就明细和知识点状态。原型模拟最近30个已完成自然日，不是正式日期限制。'],
  ['数据来源','上一页选中日期、学生端日报可用日期及生成状态。']
  ]},
  '67':{title:'个人报告班级选择',sections:[
  ['显示说明','默认选中从上一页带入的班级；可选班级同字段51，仅展示当前教师任教数学的班级。'],
- ['操作说明','切换班级后保留报告日期，更新学生下拉列表及对应个人日报。当前原型默认选中新班级当日第一名已学习学生；没有已学习学生时选中第一名学生；无学生时显示暂无学生。'],
+ ['操作说明','切换班级后保留报告日期，更新学生下拉列表及对应个人日报。当前原型默认选中新班级当日第一名有报告的学生；无有报告学生时不选中任何学生，并显示暂无报告；无学生时显示暂无学生。'],
  ['待确认','切换班级后的默认选中学生规则是否沿用原型。','warn'],
  ['数据来源','乐课网当前教师任教关系、班级ID、班级名称及当前班级名单。']
  ]},
  '68':{title:'个人报告学生选择',sections:[
- ['显示说明','默认选中进入页面时对应的学生。当前原型下拉列表展示当前班级全部学生姓名，包括所选日期未学习的学生，按学生ID区分同名学生。'],
- ['操作说明','选择学生后保持日期、班级不变，同步刷新两个模块。未学习学生在原型中展示无学习记录的结果；无学生时不提供可选项。'],
- ['待确认','学生下拉是否应仅展示当日已学习学生；正式系统应区分已有日报但未学习与日报尚未生成或不存在，不将后者直接视为0。','warn'],
+ ['显示说明','下拉列表展示当前班级全部学生，按学生ID识别。默认选中进入页面时对应的学生。所选日期有报告的学生姓名高亮显示，可选择；无报告的学生姓名置灰，姓名后显示（无报告），不可选择。是否有报告以学生端该日期实际已生成的个人日报为准。'],
+ ['操作说明','选择学生后保持日期、班级不变，同步刷新成就明细和知识点状态。切换日期或班级后重新判断各学生是否有报告。原型中若原学生仍有报告则保留，否则选中首位有报告的学生；若无人有报告，则不选中学生，两个模块展示暂无报告，不将缺失报告显示为0。'],
+ ['原型说明','暂以模拟数据中的已学习状态代表有报告，正式系统需对接学生端个人日报实际存在状态，两者不应直接等同。'],
  ['数据来源','乐课网当前班级名单、学生ID、所选日期的学生端日报数据。']
  ]},
- '69':{title:'成就明细',sections:[
- ['显示说明','复用学生端学情日报的成就明细模块，展示资源学习类、题目练习类、学习结果类三组指标。各项为当前所选日期、当前学生的数据，不是累计总量。'],
- ['对比规则（建议）','视频课程、知识点卡片、答题数量、正确率展示与前一自然日的变化量：本日值减前一日值。正值用绿色向上箭头，负值用红色向下箭头；相等或缺少任一日有效数据时不展示变化量。正确率变化为百分点差值，不是相对增长率。新掌握、等级突破不展示变化量。'],
- ['待确认','正式对比日期、空值及变化量展示样式以学生端实际成就明细规则为准；原型仅模拟。','warn'],
- ['数据来源','学生端所选日期及前一日的成就明细日报统计结果。']
- ]},
- '70':{title:'视频课程',sections:[
- ['显示说明','展示该学生在所选日期内的视频课程学习数量，单位为个；对比值见字段69。'],
- ['统计规则','直接复用学生端日报中视频课程的统计结果，不另行以观看次数或页面进入次数计算。无有效学习记录时按学生端口径显示。'],
- ['待确认','有效视频学习判定、重复学习同一视频的计数规则沿用学生端，具体口径不另行定义。','warn'],
- ['数据来源','学生端日报资源学习类-视频课程统计结果。']
- ]},
- '71':{title:'知识点卡片',sections:[
- ['显示说明','展示该学生在所选日期内的知识点卡片学习数量，单位为个；对比值见字段69。'],
- ['统计规则','直接复用学生端日报中知识点卡片统计结果，不另行按页面进入次数计算。'],
- ['待确认','有效卡片学习及重复学习同一卡片的计数规则以学生端现有口径为准。','warn'],
- ['数据来源','学生端日报资源学习类-知识点卡片统计结果。']
- ]},
- '72':{title:'答题数量',sections:[
- ['显示说明','展示当前学生所选日期的有效答题题次，单位为题；对比值见字段69。'],
- ['统计规则','与字段57完全一致：仅统计自适应学习系统，带子题按大题维度统计，半对、答错及未答在满足统计条件时计入，未自批不纳入；不包含作业系统答题。无有效答题显示0。与同日期同学生班级日报的答题数一致。'],
- ['数据来源','学生端当日答题数量统计结果，字段57。']
- ]},
- '73':{title:'正确率',sections:[
- ['显示说明','展示当前学生所选日期的有效答题正确率；对比值见字段69。'],
- ['计算公式','正确率 = 当日答对题次 ÷ 当日有效答题题次 × 100%。','formula'],
- ['统计规则','与字段56完全一致：全对计正确，半对、答错、未答按错误计算；未自批不纳入分子和分母；带子题按大题统计；不含作业系统。四舍五入取整，无有效答题显示—。'],
- ['数据来源','学生端当日正确率统计结果，字段56、57。']
- ]},
- '74':{title:'新掌握',sections:[
- ['显示说明','展示该学生在所选日期新增掌握的知识点数量，单位为个，不展示与前一日的差值。与同日期同学生的班级日报字段59保持一致。'],
- ['统计规则','直接复用学生端当日新掌握知识点结果，具体掌握门槛及变化判定按字段59待确认规则处理；不另行定义。'],
- ['数据来源','学生端日报学习结果类-新掌握知识点统计结果。']
- ]},
- '75':{title:'等级突破',sections:[
- ['显示说明','展示该学生在所选日期的等级突破次数，单位为次，不展示与前一日差值。'],
- ['统计规则','直接复用学生端日报等级突破统计结果，不按知识点数量或前后等级差自行推算。'],
- ['待确认','学生端等级突破具体定义（跨越多个等级、同日多次升级、下降后恢复等如何计数）及作业系统引起的等级变化是否纳入。','warn'],
- ['数据来源','学生端日报学习结果类-等级突破统计结果。']
- ]},
- '76':{title:'知识点状态',sections:[
- ['显示说明','展示当前学生在所选日期练习过的知识点及学前、学后掌握度和累计练习题数，与学生端知识点状态模块一致。没有对应练习记录时显示当日暂无知识点练习记录。'],
- ['统计规则','每个末级知识点仅展示一行，不受章节报告的教材、章节筛选影响；仅资源学习且未练习的知识点暂不展示。学前和学后均使用所选历史日期对应的结果，不以查询时最新掌握度覆盖历史状态。'],
- ['待确认','正式练习知识点候选范围、未自批练习及作业系统练习是否进入该列表、排序规则，以学生端知识点状态实际口径为准。原型暂用模拟当日练习知识点及固定顺序。','warn'],
- ['数据来源','学生端所选日期知识点状态日报结果、知识点ID及历史掌握等级快照。']
- ]},
- '77':{title:'学科',sections:[
- ['显示说明','展示该知识点所属学科名称。当前系统仅开放数学，统一展示数学，不新增学科筛选。'],
- ['数据来源','配置后台通用知识树知识点所属学科、学生端日报知识点记录。']
- ]},
- '78':{title:'知识点名称',sections:[
- ['显示说明','展示学生端所选日期知识点状态中对应的末级知识点名称，按知识点ID去重，每个知识点一行。'],
- ['操作说明','当前教师端仅静态展示名称，不进入学生学习页面。'],
- ['数据来源','学生端知识点状态记录中的知识点ID及配置后台知识点名称。']
- ]},
- '79':{title:'学后掌握度',sections:[
- ['显示说明','展示该学生在所选日期学习后的知识点掌握等级，使用项目现有五档等级及对应配色，仅显示等级，不显示具体数值。'],
- ['统计规则','直接复用学生端所选日期的学后掌握度结果；不使用当前最新掌握度或班级平均掌握度替代。等级划分同字段17，无有效结果按学生端缺省规则展示。'],
- ['待确认','学后快照的具体截止时点及未评估文案以学生端知识点状态为准。','warn'],
- ['数据来源','学生端所选日期知识点学后掌握等级快照。']
- ]},
- '80':{title:'学前掌握度',sections:[
- ['显示说明','展示该学生在所选日期学习前的知识点掌握等级，等级、配色及缺省展示与字段79一致。'],
- ['统计规则','直接复用学生端所选日期的学前掌握度结果。不得用当前掌握度减当日变化量反推学前结果，也不得将未评估直接视为未掌握。'],
- ['待确认','学前快照是前一日结束还是当日首次学习前，以学生端知识点状态实际规则为准。','warn'],
- ['数据来源','学生端所选日期知识点学前掌握等级快照。']
- ]},
- '81':{title:'累计练习题数',sections:[
- ['显示说明','展示当前学生对应知识点的累计练习题数，为历史累计题次，不等于所选日期的答题数量（字段57、72）。'],
- ['统计规则（建议）','优先复用学生端该历史日报知识点状态已有累计练习题数。若需独立统计，建议与字段48保持一致，包含作业系统及自适应学习系统的已完成批改题次；带子题按大题计数，多知识点归属分别计数。历史日报建议展示截至所选日期的累计结果，不随之后的学习而改变。'],
- ['待确认','学生端知识点状态的累计练习题数是否包含作业系统、统计截止日期、有效作答定义及历史快照机制。正式口径以学生端现有结果为准；当前原型仅模拟。','warn'],
- ['数据来源','学生端所选日期知识点状态累计练习题数统计结果；如需聚合，使用对应系统历史作答、批改及知识点绑定记录。']
+ '69':{title:'成就明细及知识点状态',sections:[
+ ['显示说明','学生个人学情报告的成就明细和知识点状态模块，均直接复用学生端所选日期、所选学生的日报数据及显示逻辑，教师端不重新定义各字段计算规则。知识点状态列表不展示学科列。'],
+ ['对比规则','直接复用学生端日报告逻辑。'],
+ ['数据来源','学生端所选日期、所选学生的日报告数据。']
  ]}
  };return fields[id];
 }
 function explain(id){
- if(Number(id)>=63&&Number(id)<=81)return explainDailyActions(id);
+ if(Number(id)>=63&&Number(id)<=69)return explainDailyActions(id);
  if(id==='61'||id==='62')return explainHome(id);
  if(Number(id)>=49&&Number(id)<=60)return explainDaily(id);
  const r=state.report||calculate([],[],[]),n=r.completed.length,total=r.rows.length,keys=selectedKeys(state.selected),first=r.points.find(p=>p.value!==null)||r.points[0]||{key:'',n:0,value:null,band:null,count:0},l=levels[state.active],sample=r.completed[0],vals=sample?keys.map(k=>sample.mastery[k]):[],pointVals=r.rows.map(s=>s.mastery[first.key]).filter(v=>v!==null),counts=r.counts[state.active].length;
@@ -1734,14 +1670,18 @@ $('classSelect').addEventListener('change',e=>{state.cls=e.target.value;saveFilt
  let records={};try{const stored=JSON.parse(localStorage.getItem(recordsKey)||'{}');if(stored&&typeof stored==='object'&&!Array.isArray(stored))records=stored;}catch(e){}
  function saveRecords(){try{localStorage.setItem(recordsKey,JSON.stringify(records));}catch(e){}}
  const quickKey=(cls,date)=>JSON.stringify(['quick',cls,date]);
- const personKey=(cls,date,id)=>JSON.stringify(['individual',cls,date,id]);
+ const personKey=(date,id)=>JSON.stringify(['individual',date,id]);
+ // Recognize legacy class-scoped records as well, without rewriting past awards.
+ function hasIndividualAward(date,id){
+   return Boolean(records[personKey(date,id)]||Object.values(records).some(rec=>rec?.mode==='individual'&&rec.date===date&&(rec.recipients||[]).some(r=>r.studentId===id)));
+ }
  function wireDailyRows(){
    [63,64,65].forEach(id=>el('a'+id).innerHTML=ann(String(id)));
    const {dailyClass:cls,date}=reportTabState,button=el('dailyQuickAward');
    const done=Boolean(records[quickKey(cls,date)]);
    button.disabled=done||!dailyMockRows(cls,date).length;button.textContent=done?'已奖扣':'快速奖扣';
    el('dailyRows').querySelectorAll('[data-daily-action="individual"]').forEach(b=>{
-     b.disabled=Boolean(records[personKey(cls,date,b.dataset.studentId)]);b.textContent=b.disabled?'已奖扣':'奖扣红花';
+     b.disabled=hasIndividualAward(date,b.dataset.studentId);b.textContent=b.disabled?'已奖扣':'奖扣红花';
    });
  }
  const originalRenderDaily=renderDaily;
@@ -1763,8 +1703,8 @@ $('classSelect').addEventListener('change',e=>{state.cls=e.target.value;saveFilt
  function openAward(mode,id){
    const cls=reportTabState.dailyClass,date=reportTabState.date,rows=dailyMockRows(cls,date);
    if(!isDailyDateAvailable(date)||!rows.length)return;
-   const key=mode==='quick'?quickKey(cls,date):personKey(cls,date,id),row=rows.find(r=>r.id===id);
-   if(records[key]||(mode==='individual'&&!row?.learned))return;
+   const key=mode==='quick'?quickKey(cls,date):personKey(date,id),row=rows.find(r=>r.id===id);
+   if(records[key]||(mode==='individual'&&(!row?.learned||hasIndividualAward(date,id))))return;
    closePop();draft={mode,cls,date,id,key,learned:1,unlearned:-1,amount:1};
    el('dailyAwardTitle').textContent=mode==='quick'?'快速奖扣':'奖扣红花-'+row.name;
    el('dailyAwardRule').innerHTML=ann(mode==='quick'?'63':'64');
@@ -1780,7 +1720,7 @@ $('classSelect').addEventListener('change',e=>{state.cls=e.target.value;saveFilt
  el('dailyAwardCancel').addEventListener('click',()=>el('dailyAwardDialog').close());
  el('dailyAwardDialog').addEventListener('close',()=>{draft=null;});
  el('dailyAwardConfirm').addEventListener('click',()=>{
-   if(!draft||records[draft.key])return;
+   if(!draft||records[draft.key]||(draft.mode==='individual'&&hasIndividualAward(draft.date,draft.id)))return;
    const rows=dailyMockRows(draft.cls,draft.date);
    if(!isDailyDateAvailable(draft.date)||!rows.length||draft.cls!==reportTabState.dailyClass||draft.date!==reportTabState.date)return;
    const recipients=draft.mode==='quick'?rows.map(r=>({studentId:r.id,amount:r.learned?draft.learned:draft.unlearned})):rows.filter(r=>r.id===draft.id&&r.learned).map(r=>({studentId:r.id,amount:draft.amount}));
@@ -1790,6 +1730,9 @@ $('classSelect').addEventListener('change',e=>{state.cls=e.target.value;saveFilt
  });
  const personal={date:'',cls:'',id:'',scroll:0};
  function getStudentRow(cls,date,id){return dailyMockRows(cls,date).find(r=>r.id===id);}
+ // Mock only. Production must use the actual student daily report existence flag.
+ function hasPersonalDailyReport(row){return Boolean(row?.learned);}
+ function chooseDailyReportStudent(rows,id){return rows.some(r=>r.id===id&&hasPersonalDailyReport(r))?id:(rows.find(hasPersonalDailyReport)?.id||'');}
  function hash(text){let n=0;for(const c of String(text))n=(n*31+c.charCodeAt(0))>>>0;return n;}
  function achievement(cls,date,id){
    const r=getStudentRow(cls,date,id);if(!r||!r.learned)return {videos:0,cards:0,questions:0,accuracy:null,newPoints:0,breakthroughs:0};
@@ -1806,31 +1749,37 @@ $('classSelect').addEventListener('change',e=>{state.cls=e.target.value;saveFilt
    });
  }
  function tagLevel(band){const l=levels[band];return l?'<span class="daily-status-level" style="color:'+l.color+';background:'+l.bg+'">'+escapeHTML(l.name)+'</span>':'—';}
- function metric(label,value,unit,previous,compare=true,ruleId){
+ function metric(label,value,unit,previous,compare=true){
    const delta=value===null||previous===null||previous===undefined?null:value-previous;
    const deltaText=compare&&delta!==null&&delta!==0?'<span class="daily-ach-delta '+(delta<0?'down':'')+'">'+(delta>0?'+':'')+delta+(unit==='%'?'%':unit)+(delta>0?' ↑':' ↓')+'</span>':'';
-   return '<div class="daily-ach-metric"><div class="daily-ach-label">'+label+(ruleId?ann(String(ruleId)):'')+'</div><div class="daily-ach-value">'+(value===null?'—':value+'<span class="daily-ach-unit">'+unit+'</span>')+deltaText+'</div></div>';
+   return '<div class="daily-ach-metric"><div class="daily-ach-label">'+label+'</div><div class="daily-ach-value">'+(value===null?'—':value+'<span class="daily-ach-unit">'+unit+'</span>')+deltaText+'</div></div>';
  }
  function renderPersonal(){
-   [66,67,68,69,76,77,78,79,80,81].forEach(id=>el('a'+id).innerHTML=ann(String(id)));
+   [66,67,68,69].forEach(id=>el('a'+id).innerHTML=ann(String(id)));
    const classes=classList(),dates=dailyGeneratedDates(),first=dates[0],last=dates.at(-1);
    if(!dates.includes(personal.date))personal.date=last;
    if(!classes.some(c=>c.id===personal.cls))personal.cls=classes[0]?.id||'';
    const rows=dailyMockRows(personal.cls,personal.date);
-   if(!rows.some(r=>r.id===personal.id))personal.id=rows.find(r=>r.learned)?.id||rows[0]?.id||'';
+   personal.id=chooseDailyReportStudent(rows,personal.id);
    el('dailyPersonalClass').innerHTML=classes.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.name)+'</option>').join('');el('dailyPersonalClass').value=personal.cls;
-   el('dailyPersonalStudent').innerHTML=rows.map(r=>'<option value="'+escapeHTML(r.id)+'">'+escapeHTML(r.name)+'</option>').join('')||'<option value="">暂无学生</option>';
+   el('dailyPersonalStudent').innerHTML=(!personal.id?'<option value="" disabled selected>'+(rows.length?'暂无有报告学生':'暂无学生')+'</option>':'')+rows.map(r=>'<option value="'+escapeHTML(r.id)+'" '+(hasPersonalDailyReport(r)?'class="has-daily-report"':'class="no-daily-report" disabled')+'>'+escapeHTML(r.name)+(hasPersonalDailyReport(r)?'':'（无报告）')+'</option>').join('');
    el('dailyPersonalStudent').value=personal.id;el('dailyPersonalStudent').disabled=!rows.length;
    const date=el('dailyPersonalDate');date.min=first;date.max=last;date.value=personal.date;el('dailyPersonalPrev').disabled=personal.date===first;el('dailyPersonalNext').disabled=personal.date===last;
-   const a=achievement(personal.cls,personal.date,personal.id),prevDate=shiftReportDate(personal.date,-1),p=isDailyDateAvailable(prevDate)?achievement(personal.cls,prevDate,personal.id):{};
+   if(!personal.id){
+     el('dailyAchievementGrid').innerHTML='<div class="daily-personal-empty">暂无报告</div>';
+     el('dailyStatusNote').textContent='当前班级所选日期暂无可查看的学生报告';
+     el('dailyStatusRows').innerHTML='<tr><td colspan="4" class="empty">暂无报告</td></tr>';
+     return;
+   }
+   const a=achievement(personal.cls,personal.date,personal.id),prevDate=shiftReportDate(personal.date,-1),p=isDailyDateAvailable(prevDate)&&hasPersonalDailyReport(getStudentRow(personal.cls,prevDate,personal.id))?achievement(personal.cls,prevDate,personal.id):{};
    const group=(title,body)=>'<div class="daily-ach-card"><h3>'+title+'</h3><div class="daily-ach-card-body">'+body+'</div></div>';
-   el('dailyAchievementGrid').innerHTML=group('资源学习类',metric('视频课程',a.videos,'个',p.videos,true,70)+metric('知识点卡片',a.cards,'个',p.cards,true,71))+group('题目练习类',metric('答题数量',a.questions,'题',p.questions,true,72)+metric('正确率',a.accuracy,'%',p.accuracy,true,73))+group('学习结果类',metric('新掌握',a.newPoints,'个',null,false,74)+metric('等级突破',a.breakthroughs,'次',null,false,75));
+   el('dailyAchievementGrid').innerHTML=group('资源学习类',metric('视频课程',a.videos,'个',p.videos)+metric('知识点卡片',a.cards,'个',p.cards))+group('题目练习类',metric('答题数量',a.questions,'题',p.questions)+metric('正确率',a.accuracy,'%',p.accuracy))+group('学习结果类',metric('新掌握',a.newPoints,'个',null,false)+metric('等级突破',a.breakthroughs,'次',null,false));
    el('dailyStatusNote').textContent='以下是该学生 '+personal.date+' 练习过的知识点，可查看学前、学后的掌握程度变化。';
    const list=statusRows(personal.cls,personal.date,personal.id);
-   el('dailyStatusRows').innerHTML=list.map(r=>'<tr><td>数学</td><td>'+escapeHTML(points[r.key])+'</td><td>'+tagLevel(r.after)+'</td><td>'+tagLevel(r.before)+'</td><td>'+r.cumulative+'</td></tr>').join('')||'<tr><td colspan="5" class="empty">当日暂无知识点练习记录</td></tr>';
+   el('dailyStatusRows').innerHTML=list.map(r=>'<tr><td>'+escapeHTML(points[r.key])+'</td><td>'+tagLevel(r.after)+'</td><td>'+tagLevel(r.before)+'</td><td>'+r.cumulative+'</td></tr>').join('')||'<tr><td colspan="4" class="empty">当日暂无知识点练习记录</td></tr>';
  }
  function openPersonal(id){
-   const r=getStudentRow(reportTabState.dailyClass,reportTabState.date,id);if(!r?.learned)return;
+   const r=getStudentRow(reportTabState.dailyClass,reportTabState.date,id);if(!hasPersonalDailyReport(r))return;
    closePop();personal.date=reportTabState.date;personal.cls=reportTabState.dailyClass;personal.id=id;personal.scroll=shell.scrollTop||window.scrollY;
    el('reportHeader').hidden=true;el('reportTabs').hidden=true;el('dailyMain').hidden=true;el('dailyPersonalPage').hidden=false;
    renderPersonal();shell.scrollTop=0;window.scrollTo(0,0);
@@ -1840,7 +1789,7 @@ $('classSelect').addEventListener('change',e=>{state.cls=e.target.value;saveFilt
  }
  el('dailyPersonalBack').addEventListener('click',closePersonal);el('dailyPersonalClose').addEventListener('click',closePersonal);
  el('dailyPersonalClass').addEventListener('change',e=>{personal.cls=e.target.value;personal.id='';renderPersonal();});
- el('dailyPersonalStudent').addEventListener('change',e=>{personal.id=e.target.value;renderPersonal();});
+ el('dailyPersonalStudent').addEventListener('change',e=>{if(hasPersonalDailyReport(getStudentRow(personal.cls,personal.date,e.target.value)))personal.id=e.target.value;renderPersonal();});
  el('dailyPersonalDate').addEventListener('change',e=>{if(isDailyDateAvailable(e.target.value))personal.date=e.target.value;renderPersonal();});
  function movePersonalDate(step){const dates=dailyGeneratedDates(),next=dates[dates.indexOf(personal.date)+step];if(next){personal.date=next;renderPersonal();}}
  el('dailyPersonalPrev').addEventListener('click',()=>movePersonalDate(-1));el('dailyPersonalNext').addEventListener('click',()=>movePersonalDate(1));
