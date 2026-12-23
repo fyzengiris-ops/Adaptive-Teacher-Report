@@ -438,12 +438,44 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 .daily-roster h3 .anno,#dailyMain th .anno,#dailyMain .foot .anno{margin-left:4px}
 #dailyMain .daily-table{min-width:835px}
 @media(max-width:760px){.daily-tab-anno{left:auto;right:10px}.daily-class{min-width:110px}.daily-rate #a52{bottom:1px}}
+
+/* Daily report action dialogs and student report. */
+#dailyPersonalPage[hidden]{display:none!important}
+#dailyPersonalPage{min-height:100%;background:#f4f5f8}
+.daily-personal-main{padding:16px 16px 30px;gap:14px}
+.daily-personal-filters{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 20px}
+.daily-personal-selects{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.daily-personal-selects .selectbox{height:40px;width:160px}
+.daily-personal-selects .selectbox:after{top:12px}
+.daily-achievements{padding:15px 20px 20px}
+.daily-ach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.daily-ach-card{border:1px solid #a8d5bf;border-radius:8px;overflow:hidden;background:white}
+.daily-ach-card h3{margin:0;padding:10px 8px;background:#e0f5e9;text-align:center;color:#4aaa7a;font-size:16px;font-weight:600}
+.daily-ach-card-body{padding:8px 18px 12px}
+.daily-ach-metric{padding:12px 0;min-height:70px}
+.daily-ach-metric+.daily-ach-metric{border-top:1px solid #edf1ee}
+.daily-ach-label{font-size:14px;color:#819087;margin-bottom:4px}
+.daily-ach-value{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:#26392e;font-size:24px;font-weight:650}
+.daily-ach-unit{font-size:14px;font-weight:400}
+.daily-ach-delta{font-size:13px;font-weight:400;color:#55b482}
+.daily-ach-delta.down{color:#d76b75}
+.daily-personal-note{margin:0 0 12px;background:#edf9f2;border:1px solid #bfdfce;border-radius:5px;color:#557064;padding:10px 12px;font-size:13px;line-height:1.6}
+.daily-status-table{min-width:650px!important;table-layout:auto!important;width:100%}
+.daily-status-table th:nth-child(n),.daily-status-table td:nth-child(n){width:auto;text-align:left;white-space:nowrap;padding:14px 10px;font-size:14px}
+.daily-status-level{display:inline-block;padding:4px 12px;border-radius:14px;font-size:13px;font-weight:500}
+.daily-personal-status .table-wrap{overflow-x:auto}
+.daily-reward-dialog{width:min(600px,88vw)}
+.daily-reward-dialog .individual-reward-row{grid-template-columns:66px repeat(3,minmax(0,1fr))}
+.daily-reward-dialog .individual-reward-body{gap:20px;padding:42px 28px}
+.daily-reward-dialog .individual-reward-choice{font-size:19px}
+#dailyQuickAward:disabled{background:#e7e9e8!important;color:#a2aba5!important;cursor:default;opacity:1}
+@media(max-width:760px){.daily-personal-main{padding:12px 10px}.daily-personal-filters{padding:10px 12px;gap:8px}.daily-personal-selects{gap:8px}.daily-personal-selects .selectbox{width:125px}.daily-ach-grid{gap:8px}.daily-achievements{padding:12px}.daily-ach-card h3{font-size:13px}.daily-ach-card-body{padding:6px 9px}.daily-ach-label{font-size:12px}.daily-ach-value{font-size:19px}.daily-ach-delta{font-size:11px}.daily-reward-dialog .individual-reward-row{grid-template-columns:50px repeat(3,minmax(0,1fr));gap:3px}.daily-reward-dialog .individual-reward-body{padding:28px 10px}.daily-reward-dialog .individual-reward-choice{font-size:15px}}
 </style></head><body><div class="shell">
 <header class="top" id="reportHeader"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" data-placeholder="返回">❮ 返回</button><h1>同步学</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
 
 <nav class="tabs report-tabs" id="reportTabs" role="tablist" aria-label="报告类型"><button type="button" id="dailyTab" data-report-tab="daily" role="tab" aria-controls="dailyMain" aria-selected="false">日报告</button><button type="button" id="chapterTab" class="active" data-report-tab="chapter" role="tab" aria-controls="reportMain" aria-selected="true">章节报告</button><span id="a49" class="daily-tab-anno"></span></nav>
 <main id="dailyMain" hidden><section class="panel daily-filters"><div class="daily-date-control"><button type="button" id="dailyPrev" class="daily-date-arrow" aria-label="前一天">‹</button><label class="daily-date-field"><input type="date" id="dailyDate" aria-label="报告日期"></label><button type="button" id="dailyNext" class="daily-date-arrow" aria-label="后一天">›</button><span id="a50"></span></div><div class="selectbox daily-class"><select id="dailyClass" aria-label="班级"></select><span id="a51"></span></div></section>
-<section class="panel daily-overview-panel"><div class="section-head"><h2>学习概况</h2><button type="button" class="greenbtn" data-placeholder="日报告快速奖扣">快速奖扣</button></div><div class="daily-overview"><div class="daily-rate"><div id="dailyRate"></div><span id="a52"></span></div><div class="daily-roster"><h3><span id="dailyLearnedTitle"></span><span id="a53"></span></h3><div class="daily-names" id="dailyLearnedNames"></div></div><div class="daily-roster"><h3><span id="dailyUnlearnedTitle"></span><span id="a54"></span></h3><div class="daily-names" id="dailyUnlearnedNames"></div></div></div></section>
+<section class="panel daily-overview-panel"><div class="section-head"><h2>学习概况</h2><button type="button" class="greenbtn" id="dailyQuickAward" data-daily-action="quick">快速奖扣</button></div><div class="daily-overview"><div class="daily-rate"><div id="dailyRate"></div><span id="a52"></span></div><div class="daily-roster"><h3><span id="dailyLearnedTitle"></span><span id="a53"></span></h3><div class="daily-names" id="dailyLearnedNames"></div></div><div class="daily-roster"><h3><span id="dailyUnlearnedTitle"></span><span id="a54"></span></h3><div class="daily-names" id="dailyUnlearnedNames"></div></div></div></section>
 <section class="panel daily-detail-panel"><div class="section-head"><h2>学习详情</h2></div><div class="table-wrap"><table class="daily-table"><thead><tr><th>学生姓名<span id="a55"></span></th><th>学习时长(min)<span id="a58"></span><button type="button" class="sort daily-sort" data-daily-sort="minutes" aria-label="按学习时长排序">▲▼</button></th><th>答题数(道)<span id="a57"></span><button type="button" class="sort daily-sort" data-daily-sort="questions" aria-label="按答题数排序">▲▼</button></th><th>答题正确率<span id="a56"></span><button type="button" class="sort daily-sort" data-daily-sort="accuracy" aria-label="按答题正确率排序">▲▼</button></th><th>新掌握知识点(个)<span id="a59"></span><button type="button" class="sort daily-sort" data-daily-sort="newPoints" aria-label="按新掌握知识点排序">▲▼</button></th><th>操作</th></tr></thead><tbody id="dailyRows"></tbody></table></div><div class="foot">模拟数据<span id="a60"></span></div></section></main>
 <main id="reportMain"><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-arrow">⌄</span></button><span id="a22"></span></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select id="classSelect" aria-label="班级"></select><span class="filter-anno" id="a21"></span></div></section>
 <section class="panel report-empty" id="reportEmpty" hidden><div class="empty-symbol" aria-hidden="true">▤</div><h2>暂无报告</h2><p>请选择班级、教材版本及章节后查看同步学报告</p></section>
@@ -458,7 +490,13 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 <header class="top student-details-top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><div class="student-details-nav"><button type="button" id="personalReportBack">❮ 返回</button><button type="button" id="personalReportClose">关闭</button></div><h1>学生个人报告</h1></header>
 <main class="personal-report-main"><section class="panel personal-report-filters"><div class="personal-report-context"><div class="personal-report-class"><strong>班级：</strong><span id="personalReportClass"></span><span id="a43"></span></div><span class="personal-context-divider" aria-hidden="true"></span><div class="personal-report-scope"><strong>章节：</strong><span id="personalReportScope"></span><span id="a42"></span></div></div><div class="personal-student-control"><div class="personal-student-select"><select id="personalStudentSelect" aria-label="学生"></select></div><span id="a44"></span></div></section>
 <section class="panel personal-graph-panel"><div class="section-head"><h2>知识图谱 <span id="a45"></span></h2></div><div class="focus-layout"><div class="graph-window" id="personalGraphWindow" tabindex="0" aria-label="个人章节知识图谱，支持横向滚动"><div class="graph-track" id="personalGraphTrack"></div></div></div><div class="graph-legend" id="personalGraphLegend"></div></section>
-<section class="panel personal-practice-panel"><div class="section-head"><h2>知识点练习详情</h2></div><div class="table-wrap"><table class="personal-practice-table"><thead><tr><th>知识点名称<span id="a46"></span></th><th>掌握程度<span id="a47"></span></th><th>累计练习题数<span id="a48"></span></th></tr></thead><tbody id="personalPracticeRows"></tbody></table></div></section></main></section></div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><dialog class="reward-dialog" id="rewardDialog" aria-labelledby="rewardTitle"><div class="reward-head"><h2 id="rewardTitle">快速奖扣</h2></div><div class="reward-body" id="rewardOptions"></div><div class="reward-footer"><button type="button" id="rewardCancel">取消</button><button type="button" id="rewardConfirm">确定</button></div></dialog><dialog class="reward-dialog individual-reward-dialog" id="individualRewardDialog" aria-labelledby="individualRewardTitle"><div class="reward-head"><h2 id="individualRewardTitle">奖扣红花</h2></div><div class="individual-reward-body" id="individualRewardOptions"></div><div class="reward-footer"><button type="button" id="individualRewardCancel">取消</button><button type="button" id="individualRewardConfirm">确定</button></div></dialog><div class="toast" id="toast" hidden></div>
+<section class="panel personal-practice-panel"><div class="section-head"><h2>知识点练习详情</h2></div><div class="table-wrap"><table class="personal-practice-table"><thead><tr><th>知识点名称<span id="a46"></span></th><th>掌握程度<span id="a47"></span></th><th>累计练习题数<span id="a48"></span></th></tr></thead><tbody id="personalPracticeRows"></tbody></table></div></section></main></section>
+<section id="dailyPersonalPage" class="student-details-page" hidden>
+<header class="top student-details-top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><div class="student-details-nav"><button type="button" id="dailyPersonalBack">❮ 返回</button><button type="button" id="dailyPersonalClose">关闭</button></div><h1>学情报告</h1></header>
+<main class="daily-personal-main"><section class="panel daily-personal-filters"><div class="daily-date-control"><button type="button" class="daily-date-arrow" id="dailyPersonalPrev" aria-label="前一天">‹</button><label class="daily-date-field"><input type="date" id="dailyPersonalDate" aria-label="报告日期"></label><button type="button" class="daily-date-arrow" id="dailyPersonalNext" aria-label="后一天">›</button></div><div class="daily-personal-selects"><div class="selectbox"><select id="dailyPersonalClass" aria-label="班级"></select></div><div class="selectbox"><select id="dailyPersonalStudent" aria-label="学生"></select></div></div></section>
+<section class="panel daily-achievements"><div class="section-head"><h2>成就明细</h2></div><div class="daily-ach-grid" id="dailyAchievementGrid"></div></section>
+<section class="panel daily-personal-status"><div class="section-head"><h2>知识点状态</h2></div><p class="daily-personal-note" id="dailyStatusNote"></p><div class="table-wrap"><table class="daily-status-table"><thead><tr><th>学科</th><th>知识点名称</th><th>学后掌握度</th><th>学前掌握度</th><th>累计练习题数</th></tr></thead><tbody id="dailyStatusRows"></tbody></table></div><div class="foot">模拟数据</div></section></main></section>
+</div><aside id="popover" class="popover" role="dialog" aria-label="字段计算说明" hidden></aside><dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle"><div class="book-dialog-head"><h2 id="bookTitle">选择教材</h2><button type="button" class="book-close" id="bookClose" aria-label="关闭">×</button></div><div class="book-dialog-body"><div id="bookSelectionFields"><section class="book-section"><h3>出版社</h3><div id="publisherOptions" class="book-grid"></div></section><section class="book-section"><h3>教材</h3><div id="volumeOptions" class="book-grid"></div></section></div></div><div class="book-footer"><button type="button" id="bookCancel">取消</button><button type="button" id="bookApply">确定</button></div></dialog><dialog class="dialog" id="details"><div class="dialog-head"><div class="dialog-title-group"><h2 id="dialogTitle">学生整体掌握详情</h2><span id="detailAnno"></span></div><button class="close" id="closeDetails" aria-label="关闭">×</button></div><div id="detailBody"></div></dialog><dialog class="reward-dialog" id="rewardDialog" aria-labelledby="rewardTitle"><div class="reward-head"><h2 id="rewardTitle">快速奖扣</h2></div><div class="reward-body" id="rewardOptions"></div><div class="reward-footer"><button type="button" id="rewardCancel">取消</button><button type="button" id="rewardConfirm">确定</button></div></dialog><dialog class="reward-dialog individual-reward-dialog" id="individualRewardDialog" aria-labelledby="individualRewardTitle"><div class="reward-head"><h2 id="individualRewardTitle">奖扣红花</h2></div><div class="individual-reward-body" id="individualRewardOptions"></div><div class="reward-footer"><button type="button" id="individualRewardCancel">取消</button><button type="button" id="individualRewardConfirm">确定</button></div></dialog><dialog class="reward-dialog individual-reward-dialog daily-reward-dialog" id="dailyAwardDialog" aria-labelledby="dailyAwardTitle"><div class="reward-head"><h2 id="dailyAwardTitle">快速奖扣</h2></div><div class="individual-reward-body" id="dailyAwardOptions"></div><div class="reward-footer"><button type="button" id="dailyAwardCancel">取消</button><button type="button" id="dailyAwardConfirm">确定</button></div></dialog><div class="toast" id="toast" hidden></div>
 <script>
 'use strict';
 function calculate(students, keys, attempts) {
@@ -682,7 +720,7 @@ function renderDaily(){
  $('dailyLearnedTitle').textContent='已学习：'+learned.length+'人';$('dailyUnlearnedTitle').textContent='未学习：'+unlearned.length+'人';
  $('dailyLearnedNames').innerHTML=names(learned);$('dailyUnlearnedNames').innerHTML=names(unlearned);
  const ordered=sortDailyLearnedRows(rows,reportTabState.sort,reportTabState.direction);
- $('dailyRows').innerHTML=ordered.map(r=>'<tr><td>'+r.name+'</td><td>'+r.minutes+'</td><td>'+r.questions+'</td><td>'+(r.accuracy===null?'—':r.accuracy+'%')+'</td><td>'+r.newPoints+'</td><td><div class="student-row-actions"><button type="button" class="student-action" data-placeholder="日报告个人报告" '+(r.learned?'':'disabled')+'>个人报告</button><button type="button" class="student-action" data-placeholder="日报告奖扣红花">奖扣红花</button></div></td></tr>').join('')||'<tr><td colspan="6" class="empty">暂无已学习学生</td></tr>';
+ $('dailyRows').innerHTML=ordered.map(r=>'<tr><td>'+r.name+'</td><td>'+r.minutes+'</td><td>'+r.questions+'</td><td>'+(r.accuracy===null?'—':r.accuracy+'%')+'</td><td>'+r.newPoints+'</td><td><div class="student-row-actions"><button type="button" class="student-action" data-daily-action="report" data-student-id="'+r.id+'">个人报告</button><button type="button" class="student-action" data-daily-action="individual" data-student-id="'+r.id+'">奖扣红花</button></div></td></tr>').join('')||'<tr><td colspan="6" class="empty">暂无已学习学生</td></tr>';
  document.querySelectorAll('[data-daily-sort]').forEach(b=>{const active=b.dataset.dailySort===reportTabState.sort;b.textContent=active?(reportTabState.direction===-1?'▼':'▲'):'▲▼';b.classList.toggle('daily-sort-active',active);});
 }
 function switchReportTab(mode){
@@ -1492,4 +1530,128 @@ graphWindow.addEventListener('pointerleave',()=>{if(dragging&&!dragging.moved)st
 graphWindow.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){graphWindow.scrollBy({left:e.key==='ArrowLeft'?-180:180});e.preventDefault();}});
 document.querySelector('.map-panel').addEventListener('click',e=>{const toggle=e.target.closest('[data-graph-view]');if(toggle){if(toggle.dataset.graphView!==graphFocus.view){graphFocus.view=toggle.dataset.graphView;graphReset();renderGraph(state.report,selectedKeys(state.selected),true);}return;}const b=e.target.closest('[data-graph-kind]');if(!b||b.disabled||blockGraphClick)return;graphNav(b.dataset.graphKind,b.dataset.graphId);});
 $('classSelect').addEventListener('change',e=>{state.cls=e.target.value;saveFilterPreferences();render();});$('sort').addEventListener('click',()=>{state.sort=state.sort===1?-1:1;render();});$('detail').addEventListener('click',openStudentDetails);$('closeDetails').addEventListener('click',()=>{closePop();$('details').close();});$('details').addEventListener('close',()=>{closePop();document.body.appendChild(pop);});window.addEventListener('resize',placePop);window.addEventListener('scroll',placePop,true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.anchor){const a=state.anchor;closePop();a.focus();}});restoreFilterPreferences();render();
+
+/* Integrated daily report addon. Local demo awards, not a live reward service. */
+(()=>{
+ const el=id=>document.getElementById(id),shell=document.querySelector('.shell');
+ const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const classList=()=>teachingAssignments.find(t=>t.subject===state.subject)?.classes||[];
+ const recordsKey='adaptive-teacher-report.daily-awards.v1';
+ let records={};try{const stored=JSON.parse(localStorage.getItem(recordsKey)||'{}');if(stored&&typeof stored==='object'&&!Array.isArray(stored))records=stored;}catch(e){}
+ function saveRecords(){try{localStorage.setItem(recordsKey,JSON.stringify(records));}catch(e){}}
+ const quickKey=(cls,date)=>JSON.stringify(['quick',cls,date]);
+ const personKey=(cls,date,id)=>JSON.stringify(['individual',cls,date,id]);
+ function wireDailyRows(){
+   const {dailyClass:cls,date}=reportTabState,button=el('dailyQuickAward');
+   const done=Boolean(records[quickKey(cls,date)]);
+   button.disabled=done||!dailyMockRows(cls,date).length;button.textContent=done?'已奖扣':'快速奖扣';
+   el('dailyRows').querySelectorAll('[data-daily-action="individual"]').forEach(b=>{
+     b.disabled=Boolean(records[personKey(cls,date,b.dataset.studentId)]);b.textContent=b.disabled?'已奖扣':'奖扣红花';
+   });
+ }
+ const originalRenderDaily=renderDaily;
+ renderDaily=function(){originalRenderDaily();wireDailyRows();};
+ const originalFlowerTotal=studentFlowerTotal;
+ studentFlowerTotal=function(studentId){
+   let total=originalFlowerTotal(studentId);
+   for(const rec of Object.values(records))for(const recipient of rec?.recipients||[])if(recipient.studentId===studentId&&Number.isFinite(recipient.amount))total+=recipient.amount;
+   return total;
+ };
+ let draft=null;
+ function renderAwardOptions(){
+   const rows=draft.mode==='quick'?[['已学习',[1,2,3],'learned'],['未学习',[-1,-2,-3],'unlearned']]:[['奖励',[1,2,3],'amount'],['扣除',[-1,-2,-3],'amount']];
+   el('dailyAwardOptions').innerHTML=rows.map(([label,amounts,key])=>'<div class="individual-reward-row"><strong>'+label+'</strong>'+amounts.map(amount=>{
+     const checked=draft[key]===amount;
+     return '<button type="button" class="individual-reward-choice" data-award-group="'+key+'" data-award-value="'+amount+'" aria-pressed="'+checked+'" aria-checked="'+checked+'"><span class="individual-radio" aria-hidden="true">'+(checked?'✓':'')+'</span>'+rewardFlower()+'<span class="'+(amount>0?'positive':'negative')+'">'+(amount>0?'+':'')+amount+'</span></button>';
+   }).join('')+'</div>').join('');
+ }
+ function openAward(mode,id){
+   const cls=reportTabState.dailyClass,date=reportTabState.date,rows=dailyMockRows(cls,date);
+   if(!isDailyDateAvailable(date)||!rows.length)return;
+   const key=mode==='quick'?quickKey(cls,date):personKey(cls,date,id),row=rows.find(r=>r.id===id);
+   if(records[key]||(mode==='individual'&&!row?.learned))return;
+   closePop();draft={mode,cls,date,id,key,learned:1,unlearned:-1,amount:1};
+   el('dailyAwardTitle').textContent=mode==='quick'?'快速奖扣':'奖扣红花-'+row.name;
+   renderAwardOptions();el('dailyAwardDialog').showModal();
+ }
+ el('dailyAwardOptions').addEventListener('click',e=>{
+   const b=e.target.closest('[data-award-group]');if(!b||!draft)return;
+   const key=b.dataset.awardGroup,amount=Number(b.dataset.awardValue);
+   if(![1,2,3,-1,-2,-3].includes(amount))return;
+   draft[key]=amount;renderAwardOptions();
+   el('dailyAwardOptions').querySelector('[data-award-group="'+key+'"][data-award-value="'+amount+'"]')?.focus();
+ });
+ el('dailyAwardCancel').addEventListener('click',()=>el('dailyAwardDialog').close());
+ el('dailyAwardDialog').addEventListener('close',()=>{draft=null;});
+ el('dailyAwardConfirm').addEventListener('click',()=>{
+   if(!draft||records[draft.key])return;
+   const rows=dailyMockRows(draft.cls,draft.date);
+   if(!isDailyDateAvailable(draft.date)||!rows.length||draft.cls!==reportTabState.dailyClass||draft.date!==reportTabState.date)return;
+   const recipients=draft.mode==='quick'?rows.map(r=>({studentId:r.id,amount:r.learned?draft.learned:draft.unlearned})):rows.filter(r=>r.id===draft.id&&r.learned).map(r=>({studentId:r.id,amount:draft.amount}));
+   if(!recipients.length)return;
+   records[draft.key]={mode:draft.mode,classId:draft.cls,date:draft.date,recipients,confirmedAt:new Date().toISOString()};
+   saveRecords();el('dailyAwardDialog').close();renderDaily();toast('已完成模拟奖扣');
+ });
+ const personal={date:'',cls:'',id:'',scroll:0};
+ function getStudentRow(cls,date,id){return dailyMockRows(cls,date).find(r=>r.id===id);}
+ function hash(text){let n=0;for(const c of String(text))n=(n*31+c.charCodeAt(0))>>>0;return n;}
+ function achievement(cls,date,id){
+   const r=getStudentRow(cls,date,id);if(!r||!r.learned)return {videos:0,cards:0,questions:0,accuracy:null,newPoints:0,breakthroughs:0};
+   const seed=hash(id+'|'+date);
+   return {videos:r.questions?seed%3:1+seed%2,cards:(seed>>>3)%4,questions:r.questions,accuracy:r.accuracy,newPoints:r.newPoints,breakthroughs:r.questions?r.newPoints+seed%3:0};
+ }
+ function statusRows(cls,date,id){
+   const r=getStudentRow(cls,date,id);if(!r?.questions)return [];
+   const keys=Object.keys(points).filter(k=>/^m\d+$/.test(k)),seed=hash(id+'|'+date),count=Math.min(keys.length,r.questions,Math.max(r.newPoints,Math.min(5,1+seed%5)));
+   return Array.from({length:count},(_,i)=>{
+     const key=keys[(seed+i)%keys.length],before=i<r.newPoints?2+(seed+i)%3:(seed+i)%5,after=i<r.newPoints?(seed+i)%2:Math.max(0,before-i%2);
+     const practiced=Math.floor(r.questions/count)+(i<r.questions%count?1:0);
+     return {key,before,after,cumulative:practiced+(seed+i*17)%91};
+   });
+ }
+ function tagLevel(band){const l=levels[band];return l?'<span class="daily-status-level" style="color:'+l.color+';background:'+l.bg+'">'+escapeHTML(l.name)+'</span>':'—';}
+ function metric(label,value,unit,previous,compare=true){
+   const delta=value===null||previous===null||previous===undefined?null:value-previous;
+   const deltaText=compare&&delta!==null&&delta!==0?'<span class="daily-ach-delta '+(delta<0?'down':'')+'">'+(delta>0?'+':'')+delta+(unit==='%'?'%':unit)+(delta>0?' ↑':' ↓')+'</span>':'';
+   return '<div class="daily-ach-metric"><div class="daily-ach-label">'+label+'</div><div class="daily-ach-value">'+(value===null?'—':value+'<span class="daily-ach-unit">'+unit+'</span>')+deltaText+'</div></div>';
+ }
+ function renderPersonal(){
+   const classes=classList(),dates=dailyGeneratedDates(),first=dates[0],last=dates.at(-1);
+   if(!dates.includes(personal.date))personal.date=last;
+   if(!classes.some(c=>c.id===personal.cls))personal.cls=classes[0]?.id||'';
+   const rows=dailyMockRows(personal.cls,personal.date);
+   if(!rows.some(r=>r.id===personal.id))personal.id=rows.find(r=>r.learned)?.id||rows[0]?.id||'';
+   el('dailyPersonalClass').innerHTML=classes.map(c=>'<option value="'+escapeHTML(c.id)+'">'+escapeHTML(c.name)+'</option>').join('');el('dailyPersonalClass').value=personal.cls;
+   el('dailyPersonalStudent').innerHTML=rows.map(r=>'<option value="'+escapeHTML(r.id)+'">'+escapeHTML(r.name)+'</option>').join('')||'<option value="">暂无学生</option>';
+   el('dailyPersonalStudent').value=personal.id;el('dailyPersonalStudent').disabled=!rows.length;
+   const date=el('dailyPersonalDate');date.min=first;date.max=last;date.value=personal.date;el('dailyPersonalPrev').disabled=personal.date===first;el('dailyPersonalNext').disabled=personal.date===last;
+   const a=achievement(personal.cls,personal.date,personal.id),prevDate=shiftReportDate(personal.date,-1),p=isDailyDateAvailable(prevDate)?achievement(personal.cls,prevDate,personal.id):{};
+   const group=(title,body)=>'<div class="daily-ach-card"><h3>'+title+'</h3><div class="daily-ach-card-body">'+body+'</div></div>';
+   el('dailyAchievementGrid').innerHTML=group('资源学习类',metric('视频课程',a.videos,'个',p.videos)+metric('知识点卡片',a.cards,'个',p.cards))+group('题目练习类',metric('答题数量',a.questions,'题',p.questions)+metric('正确率',a.accuracy,'%',p.accuracy))+group('学习结果类',metric('新掌握',a.newPoints,'个',null,false)+metric('等级突破',a.breakthroughs,'次',null,false));
+   el('dailyStatusNote').textContent='以下是该学生 '+personal.date+' 练习过的知识点，可查看学前、学后的掌握程度变化。';
+   const list=statusRows(personal.cls,personal.date,personal.id);
+   el('dailyStatusRows').innerHTML=list.map(r=>'<tr><td>数学</td><td>'+escapeHTML(points[r.key])+'</td><td>'+tagLevel(r.after)+'</td><td>'+tagLevel(r.before)+'</td><td>'+r.cumulative+'</td></tr>').join('')||'<tr><td colspan="5" class="empty">当日暂无知识点练习记录</td></tr>';
+ }
+ function openPersonal(id){
+   const r=getStudentRow(reportTabState.dailyClass,reportTabState.date,id);if(!r?.learned)return;
+   closePop();personal.date=reportTabState.date;personal.cls=reportTabState.dailyClass;personal.id=id;personal.scroll=shell.scrollTop||window.scrollY;
+   el('reportHeader').hidden=true;el('reportTabs').hidden=true;el('dailyMain').hidden=true;el('dailyPersonalPage').hidden=false;
+   renderPersonal();shell.scrollTop=0;window.scrollTo(0,0);
+ }
+ function closePersonal(){
+   closePop();el('dailyPersonalPage').hidden=true;el('reportHeader').hidden=false;el('reportTabs').hidden=false;el('dailyMain').hidden=false;el('reportMain').hidden=true;renderDaily();shell.scrollTop=personal.scroll;if(!shell.scrollTop)window.scrollTo(0,personal.scroll);
+ }
+ el('dailyPersonalBack').addEventListener('click',closePersonal);el('dailyPersonalClose').addEventListener('click',closePersonal);
+ el('dailyPersonalClass').addEventListener('change',e=>{personal.cls=e.target.value;personal.id='';renderPersonal();});
+ el('dailyPersonalStudent').addEventListener('change',e=>{personal.id=e.target.value;renderPersonal();});
+ el('dailyPersonalDate').addEventListener('change',e=>{if(isDailyDateAvailable(e.target.value))personal.date=e.target.value;renderPersonal();});
+ function movePersonalDate(step){const dates=dailyGeneratedDates(),next=dates[dates.indexOf(personal.date)+step];if(next){personal.date=next;renderPersonal();}}
+ el('dailyPersonalPrev').addEventListener('click',()=>movePersonalDate(-1));el('dailyPersonalNext').addEventListener('click',()=>movePersonalDate(1));
+ el('dailyMain').addEventListener('click',e=>{
+   const b=e.target.closest('[data-daily-action]');if(!b||b.disabled)return;
+   if(b.dataset.dailyAction==='report')openPersonal(b.dataset.studentId);else openAward(b.dataset.dailyAction,b.dataset.studentId);
+ });
+ if(!el('dailyMain').hidden)renderDaily();
+})();
+
 </script></body></html>
