@@ -802,9 +802,13 @@ function aggregateDailyPointRows(rows){
 }
 function dailyMockRows(classId,date){
  const stamp=Number(date.replaceAll('-',''));
- return students.filter(s=>s.cls===classId).map((student,i)=>{
+ // Demo only: four learners per class/date keep the learning-detail preview compact.
+ // Preserve the current roster and synchronize all daily aggregates with these mock learning records.
+ const roster=students.filter(s=>s.cls===classId);
+ const learnerIds=new Set(roster.map((student,i)=>({id:student.id,seed:((stamp%97)*13+i*19+Number(classId)*7)%97})).sort((a,b)=>a.seed-b.seed).slice(0,4).map(r=>r.id));
+ return roster.map((student,i)=>{
    const seed=((stamp%97)*13+i*19+Number(classId)*7)%97;
-   const learned=seed%5!==0&&seed%11!==0,resourceOnly=learned&&seed%7===0;
+   const learned=learnerIds.has(student.id),resourceOnly=learned&&seed%7===0;
    const questions=learned&&!resourceOnly?8+seed%29:0,correct=questions?Math.round(questions*(.55+(seed%43)/100)):0;
    const newPoints=questions?seed%9:0,practiceDetails=dailyMockPointDetails(student.id,date,questions,correct,newPoints);
    return {id:student.id,name:student.name,learned,questions,accuracy:questions?Math.round(correct/questions*100):null,minutes:learned?12+seed%51:0,newPoints,progressPoints:practiceDetails.filter(p=>p.after<p.before).length,regressPoints:practiceDetails.filter(p=>p.after>p.before).length,practiceDetails};
