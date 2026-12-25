@@ -530,6 +530,59 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 #dailyMain .daily-point-table th:first-child{width:46%}
 #dailyMain .daily-point-table th:nth-child(2),#dailyMain .daily-point-table th:nth-child(3){width:27%}
 #dailyMain .daily-point-table td.empty{text-align:center}
+
+/* Teaching diagnosis: visual layer only. The chapter report retains its own layout. */
+#reportHeader.daily-mode{height:66px;background:#60ca90}
+#reportHeader.daily-mode h1{font-size:21px;font-weight:600;margin-top:9px}
+#reportHeader.daily-mode .back{top:26px;font-size:16px}
+#reportTabs .diagnosis-placeholder{display:none}
+#reportTabs .diagnosis-label{display:none}
+#reportTabs.diagnosis-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;height:48px;padding:0 8%;background:white;border-bottom:1px solid #edf0ee}
+#reportTabs.diagnosis-tabs .diagnosis-placeholder{display:block;color:#666;cursor:default;opacity:1}
+#reportTabs.diagnosis-tabs .diagnosis-label{display:inline}
+#reportTabs.diagnosis-tabs .legacy-daily-label,#reportTabs.diagnosis-tabs #chapterTab{display:none}
+#reportTabs.diagnosis-tabs button{font-size:16px;padding:0 4px;white-space:nowrap}
+#reportTabs.diagnosis-tabs #dailyTab{color:#46b983;font-weight:700}
+#reportTabs.diagnosis-tabs #dailyTab:after{width:38px;height:3px;bottom:0}
+#reportTabs.diagnosis-tabs .daily-tab-anno{left:auto;right:1.5%;top:50%}
+#dailyMain{background:#f4f5f5;padding:14px 2.5% 28px;gap:14px}
+#dailyMain .daily-filters{background:transparent;border:0;box-shadow:none;padding:0;justify-content:flex-start;gap:16px;flex-wrap:wrap}
+#dailyMain .daily-date-control{gap:0;background:#fff;border:1px solid #e6e9e7;border-radius:5px;min-height:42px}
+#dailyMain .daily-date-arrow{border:0;background:transparent;width:34px;height:40px;color:#4c5a51;border-radius:0}
+#dailyMain .daily-date-arrow:disabled{color:#c7cec9;cursor:default}
+#dailyMain .daily-date-field{border:0;border-radius:0;min-height:40px}
+#dailyMain .daily-date-field input{width:166px;padding:7px 5px;color:#344039}
+#dailyMain .daily-date-control #a50{margin:0 6px 0 0}
+#dailyMain .daily-subject-display{height:42px;min-width:102px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e6e9e7;border-radius:5px;color:#344039;font-size:15px}
+#dailyMain .daily-class{height:42px;width:170px;border-color:#e6e9e7}
+#dailyMain .daily-chapter-entry{margin-left:auto;white-space:nowrap;border:1px solid #d9e9df;background:#fff;color:#41996f;border-radius:5px;padding:8px 13px;font-size:14px}
+#dailyMain .daily-overview-panel,#dailyMain .daily-detail-panel,#dailyMain .daily-point-panel{padding:16px 20px 18px;border-radius:8px;background:white;box-shadow:0 1px 4px rgba(31,65,46,.035)}
+#dailyMain .section-head{min-height:30px;margin-bottom:16px}
+#dailyMain .section-head h2{font-size:17px;font-weight:650}
+#dailyMain .section-head:before{left:-20px;background:#60ca90}
+#dailyMain .daily-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#dailyMain .daily-rate{min-height:220px;border-radius:7px;background:radial-gradient(ellipse at 4% 5%,#e2faed 0,transparent 50%),linear-gradient(145deg,#f6fcf8,#dff7ee)}
+#dailyMain .daily-rate svg{width:min(100%,184px)}
+#dailyMain .daily-rate #a52{bottom:6px}
+#dailyMain .daily-roster{min-height:220px;border-radius:7px;padding:0 0 9px;overflow:hidden;background:linear-gradient(160deg,#f3fcf7,#edf8f3)}
+#dailyMain .daily-roster.unlearned{background:linear-gradient(160deg,#fffaf0,#fcf8ed)}
+#dailyMain .daily-roster h3{min-height:51px;display:flex;align-items:center;text-align:left;gap:5px;margin:0 0 8px;padding:10px 12px;background:linear-gradient(100deg,#dcf8ea,#c7f4e0);font-size:16px;color:#253b30}
+#dailyMain .daily-roster.unlearned h3{background:linear-gradient(100deg,#fff3d9,#fce9bf);color:#493d27}
+#dailyMain .daily-roster h3 .roster-mark{margin-left:auto;width:33px;height:33px;flex:none;opacity:.86}
+#dailyMain .daily-names{padding:0 9px;gap:7px;max-height:172px;overflow:auto;align-content:start}
+#dailyMain .daily-names>span{background:#e6f4ec;border-radius:3px;padding:7px 2px;font-size:13px;color:#4e6457}
+#dailyMain .unlearned .daily-names>span{background:#f9eed8;color:#77664d}
+#dailyMain #dailyQuickAward{background:#60ca90;border-radius:4px;padding:5px 12px;font-size:13px}
+#dailyMain .daily-table,#dailyMain .daily-point-table{border-collapse:collapse}
+#dailyMain .daily-table th:nth-child(n),#dailyMain .daily-point-table th:nth-child(n){background:#f4f4f4;color:#4a514d;font-weight:500;text-align:center;padding:13px 6px}
+#dailyMain .daily-table td:nth-child(n),#dailyMain .daily-point-table td:nth-child(n){border-bottom:1px solid #f0f2f1;text-align:center;padding:16px 7px;color:#5e6560}
+#dailyMain .daily-point-table th:first-child,#dailyMain .daily-point-table td:first-child{text-align:left;padding-left:16px}
+#dailyMain .daily-table .student-row-actions{justify-content:center;gap:12px}
+#dailyMain .daily-table .student-action{color:#53b986}
+#dailyMain .daily-table .student-action:disabled{color:#aab5ae}
+#dailyMain .foot{padding-top:12px}
+@media(max-width:900px){#reportTabs.diagnosis-tabs{padding:0 5%}#reportTabs.diagnosis-tabs button{font-size:14px}#dailyMain .daily-overview{gap:10px}#dailyMain .daily-roster h3{padding:9px 8px;font-size:14px}#dailyMain .daily-roster h3 .roster-mark{width:26px;height:26px}#dailyMain .daily-names{gap:5px;padding:0 6px}#dailyMain .daily-names>span{font-size:12px}}
+@media(max-width:600px){#reportTabs.diagnosis-tabs{padding:0 3% 0 0;height:44px}#reportTabs.diagnosis-tabs button{font-size:12px;white-space:normal;line-height:1.25}#reportTabs.diagnosis-tabs .daily-tab-anno{right:0}#dailyMain .daily-filters{gap:8px}#dailyMain .daily-subject-display{min-width:65px;height:40px}#dailyMain .daily-class{width:145px}#dailyMain .daily-chapter-entry{margin-left:0}#dailyMain .daily-overview{grid-template-columns:repeat(2,minmax(0,1fr))}#dailyMain .daily-rate{grid-column:1/-1;min-height:175px}#dailyMain .daily-roster{min-height:175px}#dailyMain .daily-names{max-height:135px}#dailyMain .daily-overview-panel,#dailyMain .daily-detail-panel,#dailyMain .daily-point-panel{padding:12px}#dailyMain .section-head:before{left:-12px}}
 </style></head><body><div class="shell">
 
 <section id="tabletHome" class="tablet-home" aria-label="教师平板首页">
@@ -543,11 +596,11 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
  <div class="home-pagination" aria-hidden="true"><i></i><i class="active"></i><i></i></div>
 </section>
 
-<header class="top" id="reportHeader" hidden><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" id="reportHomeBack">❮ 返回</button><h1>同步学</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
+<header class="top" id="reportHeader" hidden><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><button class="navbtn back" id="reportHomeBack">❮ 返回</button><h1 id="reportTitle">同步学</h1><div class="book-entry"><button type="button" class="textbook-trigger" id="bookTrigger" aria-haspopup="dialog" aria-expanded="false"><span id="bookLabel"></span><span class="book-switch" aria-hidden="true">⇄</span></button><span id="a19"></span></div></header>
 
-<nav class="tabs report-tabs" id="reportTabs" hidden role="tablist" aria-label="报告类型"><button type="button" id="dailyTab" class="active" data-report-tab="daily" role="tab" aria-controls="dailyMain" aria-selected="true">日报告</button><button type="button" id="chapterTab" data-report-tab="chapter" role="tab" aria-controls="reportMain" aria-selected="false">章节报告</button><span id="a49" class="daily-tab-anno"></span></nav>
-<main id="dailyMain" hidden><section class="panel daily-filters"><div class="daily-date-control"><button type="button" id="dailyPrev" class="daily-date-arrow" aria-label="前一天">‹</button><label class="daily-date-field"><input type="date" id="dailyDate" aria-label="报告日期"></label><button type="button" id="dailyNext" class="daily-date-arrow" aria-label="后一天">›</button><span id="a50"></span></div><div class="selectbox daily-class"><select id="dailyClass" aria-label="班级"></select><span id="a51"></span></div></section>
-<section class="panel daily-overview-panel"><div class="section-head"><h2>学习概况</h2><div class="daily-award-entry"><button type="button" class="greenbtn" id="dailyQuickAward" data-daily-action="quick">快速奖扣</button><span id="a63"></span></div></div><div class="daily-overview"><div class="daily-rate"><div id="dailyRate"></div><span id="a52"></span></div><div class="daily-roster"><h3><span id="dailyLearnedTitle"></span><span id="a53"></span></h3><div class="daily-names" id="dailyLearnedNames"></div></div><div class="daily-roster"><h3><span id="dailyUnlearnedTitle"></span><span id="a54"></span></h3><div class="daily-names" id="dailyUnlearnedNames"></div></div></div></section>
+<nav class="tabs report-tabs" id="reportTabs" hidden role="tablist" aria-label="报告类型"><button type="button" class="diagnosis-placeholder" role="tab" aria-selected="false" disabled>班级作业分析</button><button type="button" class="diagnosis-placeholder" role="tab" aria-selected="false" disabled>班级行为分析</button><button type="button" class="diagnosis-placeholder" role="tab" aria-selected="false" disabled>红花激励统计</button><button type="button" id="dailyTab" class="active" data-report-tab="daily" role="tab" aria-controls="dailyMain" aria-selected="true"><span class="legacy-daily-label">日报告</span><span class="diagnosis-label">自主学习情况</span></button><button type="button" id="chapterTab" data-report-tab="chapter" role="tab" aria-controls="reportMain" aria-selected="false">章节报告</button><span id="a49" class="daily-tab-anno"></span></nav>
+<main id="dailyMain" hidden><section class="panel daily-filters"><div class="daily-date-control"><button type="button" id="dailyPrev" class="daily-date-arrow" aria-label="前一天">‹</button><label class="daily-date-field"><input type="date" id="dailyDate" aria-label="报告日期"></label><button type="button" id="dailyNext" class="daily-date-arrow" aria-label="后一天">›</button><span id="a50"></span></div><div class="daily-subject-display" aria-label="当前学科：数学">数学</div><div class="selectbox daily-class"><select id="dailyClass" aria-label="班级"></select><span id="a51"></span></div><button type="button" class="daily-chapter-entry" id="dailyChapterEntry">章节报告 ›</button></section>
+<section class="panel daily-overview-panel"><div class="section-head"><h2>学习概况</h2><div class="daily-award-entry"><button type="button" class="greenbtn" id="dailyQuickAward" data-daily-action="quick">快速奖扣</button><span id="a63"></span></div></div><div class="daily-overview"><div class="daily-rate"><div id="dailyRate"></div><span id="a52"></span></div><div class="daily-roster learned"><h3><span id="dailyLearnedTitle"></span><span id="a53"></span><svg class="roster-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="8" width="22" height="28" rx="4" fill="#fff" opacity=".83" transform="rotate(-9 18 22)"/><path d="M12 19h12m-12 5h9m-9 5h8" stroke="#a7dfc0" stroke-width="2" stroke-linecap="round"/><path d="m25 3 10 4v8q0 8-10 12-10-4-10-12V7Z" fill="#67c996"/><path d="m20 14 4 4 6-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></h3><div class="daily-names" id="dailyLearnedNames"></div></div><div class="daily-roster unlearned"><h3><span id="dailyUnlearnedTitle"></span><span id="a54"></span><svg class="roster-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="7" width="22" height="29" rx="4" fill="#fff" opacity=".8" transform="rotate(8 17 21)"/><path d="M11 17h11m-10 6h8m-8 6h9" stroke="#edce94" stroke-width="2" stroke-linecap="round"/><circle cx="26" cy="14" r="9" fill="#ffe6b0" stroke="#dfa95b" stroke-width="3"/><path d="m32 21 6 8" stroke="#dfa95b" stroke-width="4" stroke-linecap="round"/></svg></h3><div class="daily-names" id="dailyUnlearnedNames"></div></div></div></section>
 <section class="panel daily-detail-panel"><div class="section-head"><h2>学习详情</h2></div><div class="table-wrap"><table class="daily-table"><thead><tr><th>学生姓名<span id="a55"></span></th><th>学习时长(min)<span id="a58"></span><button type="button" class="sort daily-sort" data-daily-sort="minutes" aria-label="按学习时长排序">▲▼</button></th><th>答题数(道)<span id="a57"></span><button type="button" class="sort daily-sort" data-daily-sort="questions" aria-label="按答题数排序">▲▼</button></th><th>答题正确率<span id="a56"></span><button type="button" class="sort daily-sort" data-daily-sort="accuracy" aria-label="按答题正确率排序">▲▼</button></th><th>新掌握知识点(个)<span id="a59"></span><button type="button" class="sort daily-sort" data-daily-sort="newPoints" aria-label="按新掌握知识点排序">▲▼</button></th><th>进步知识点(个)<button type="button" class="sort daily-sort" data-daily-sort="progressPoints" aria-label="按进步知识点排序">▲▼</button></th><th>退步知识点(个)<button type="button" class="sort daily-sort" data-daily-sort="regressPoints" aria-label="按退步知识点排序">▲▼</button></th><th>操作<span id="a64"></span><span id="a65"></span></th></tr></thead><tbody id="dailyRows"></tbody></table></div><div class="foot">模拟数据<span id="a60"></span></div></section>
 <section class="panel daily-point-panel"><div class="section-head"><h2>知识点练习详情</h2></div><div class="table-wrap"><table class="daily-point-table"><thead><tr><th>知识点名称</th><th>当日答题人数<button type="button" class="sort daily-sort" data-daily-point-sort="students" aria-label="按当日答题人数排序">▲▼</button></th><th>当日答题正确率<button type="button" class="sort daily-sort" data-daily-point-sort="accuracy" aria-label="按当日答题正确率排序">▲▼</button></th></tr></thead><tbody id="dailyPointRows"></tbody></table></div><div class="foot">模拟数据</div></section></main>
 <main id="reportMain" hidden><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-arrow">⌄</span></button><span id="a22"></span></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select id="classSelect" aria-label="班级"></select><span class="filter-anno" id="a21"></span></div></section>
@@ -843,11 +896,14 @@ function switchReportTab(mode){
  closePop();closeScope();reportTabState.mode=mode;
  $('dailyMain').hidden=mode!=='daily';$('reportMain').hidden=mode!=='chapter';
  $('reportHeader').classList.toggle('daily-mode',mode==='daily');
+ $('reportTabs').classList.toggle('diagnosis-tabs',mode==='daily');
+ $('reportTitle').textContent=mode==='daily'?'教学诊断':'同步学';
  document.querySelectorAll('[data-report-tab]').forEach(b=>{const active=b.dataset.reportTab===mode;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
  if(mode==='daily')renderDaily();else render();
  const shell=document.querySelector('.shell');shell.scrollTop=0;window.scrollTo(0,0);
 }
 $('reportTabs').addEventListener('click',e=>{const b=e.target.closest('[data-report-tab]');if(b&&b.dataset.reportTab!==reportTabState.mode)switchReportTab(b.dataset.reportTab);});
+$('dailyChapterEntry').addEventListener('click',()=>switchReportTab('chapter'));
 $('dailyDate').addEventListener('change',e=>{if(isDailyDateAvailable(e.target.value))reportTabState.date=e.target.value;renderDaily();});
 function moveDailyDate(step){
  const dates=dailyGeneratedDates(),index=dates.indexOf(reportTabState.date),next=dates[index+step];
@@ -1100,8 +1156,8 @@ function explainDaily(id){
  const rows=dailyMockRows(reportTabState.dailyClass,reportTabState.date||localDateString(new Date())),learned=rows.filter(r=>r.learned),total=rows.length;
  const fields={
  '49':{title:'报告类型切换',sections:[
- ['显示说明','同步学页面包含日报告、章节报告两个Tab，不提供周报告。从平板首页点击同步学进入报告，默认展示日报告；支持返回平板首页。日报告按日期、班级统计，不受教材及章节筛选限制；章节报告沿用原有业务规则。'],
- ['操作说明','切换Tab时分别保留本次进入页面后的筛选结果，返回对应报告时恢复原选择。'],
+ ['显示说明','从平板首页点击同步学进入报告，默认展示教学诊断中的自主学习情况（日报告）；班级作业分析、班级行为分析、红花激励统计仅作顶部导航示意，不实现对应页面。筛选栏右侧保留章节报告入口，支持切回日报告及返回平板首页。不提供周报告。日报告按日期、班级统计，不受教材及章节筛选限制；章节报告沿用原有业务规则。'],
+ ['操作说明','切换日报告与章节报告时分别保留本次进入页面后的筛选结果，返回对应报告时恢复原选择。'],
  ['数据来源','页面报告类型及各自筛选条件。']
  ]},
  '50':{title:'日期选择',sections:[
@@ -1190,7 +1246,7 @@ function explainHome(id){
  ['数据来源','当前登录教师所在学校标识及学校同步学应用开通状态。']
  ]},
  '62':{title:'同步学报告类型及数据时效',sections:[
- ['显示说明','点击同步学应用入口进入同步学页面，包含日报告和章节报告两个Tab，默认选中日报告。'],
+ ['显示说明','点击同步学应用入口默认进入教学诊断的自主学习情况（日报告），保留章节报告入口；两个报告的数据时效规则不变。'],
  ['日报告','更新时间与学生端保持一致。每个学习日的日报最早于次日生成后可查看，当天的日报不可查看；仅开放已生成的历史日期。'],
  ['章节报告','统计时间与学生端保持一致。教师今日查看的章节报告统计截止到昨日23:59:59的学习情况，今日产生的学习数据不纳入今日展示的章节报告，待次日学生端完成对应计算后更新。'],
  ['示例','12月23日查看报告：最晚可查看已生成的12月22日日报；章节报告统计截至12月22日23:59:59的学习情况，不含12月23日的学习数据。'],
