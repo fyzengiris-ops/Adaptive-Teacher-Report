@@ -596,6 +596,97 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 #dailyMain .daily-pagination button[aria-current="page"]{background:#60ca90;color:#fff;border-color:#60ca90;font-weight:600}
 #dailyMain .daily-pagination button:disabled{color:#c4cbc6;background:#fafbfa;cursor:default}
 #dailyMain .daily-pagination .page-arrow{font-size:21px}
+/* Chapter diagnosis: result graph on the left, subject hierarchy on the right. */
+#reportMain .chapter-redesign{padding:0;border:1px solid #e3ebe6;border-radius:15px;overflow:hidden;box-shadow:0 5px 22px #2545340a;background:#fff}
+#reportMain .chapter-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:13px 22px 12px;background:linear-gradient(105deg,#f2faf5 0%,#fff 64%);border-bottom:1px solid #e6efe9}
+#reportMain .chapter-eyebrow,#reportMain .chapter-pane-kicker{display:block;font-size:11px;letter-spacing:.11em;font-weight:700;color:#2c8860}
+#reportMain .chapter-hero h2{font-size:22px;line-height:1.28;margin:3px 0;color:#203b2d;letter-spacing:.01em}
+#reportMain .chapter-hero p,#reportMain .chapter-pane-heading p{margin:0;font-size:12px;line-height:1.5;color:#788d80}
+#reportMain .chapter-hero-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;color:#547265;font-size:12px;max-width:45%}
+#reportMain .chapter-hero-meta span{border:1px solid #d7e8dd;background:#fff;border-radius:999px;padding:5px 10px;white-space:nowrap}
+#reportMain .chapter-spotlight{display:grid;grid-template-columns:195px minmax(0,1fr);gap:12px;align-items:stretch;margin:10px 20px 12px;padding:9px;border:1px solid #eee8dc;border-radius:12px;background:#fffcf7}
+#reportMain .spotlight-intro{padding:3px 2px 2px 4px}
+#reportMain .spotlight-intro small{display:block;font-size:11px;letter-spacing:.08em;color:#a57339;font-weight:700}
+#reportMain .spotlight-intro strong{display:block;font-size:15px;color:#3e3b2e;margin:2px 0}
+#reportMain .spotlight-intro p{margin:0;font-size:11px;line-height:1.5;color:#8d897d}
+#reportMain .spotlight-items{display:flex;align-items:stretch;gap:9px;overflow-x:auto;padding-bottom:2px}
+#reportMain .spotlight-point{flex:1 0 145px;min-width:0;max-width:240px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;text-align:left;border:1px solid #ebdfcb;border-radius:9px;padding:7px 10px;background:#fff;color:#34473a;min-height:64px}
+#reportMain .spotlight-point:hover,#reportMain .spotlight-point:focus-visible{border-color:#bd925a;box-shadow:0 0 0 2px #e6c79533}
+#reportMain .spotlight-point .spotlight-name{font-size:13px;font-weight:650;line-height:1.3}
+#reportMain .spotlight-point .spotlight-score{font-size:16px;font-weight:700;color:#9a6137}
+#reportMain .spotlight-point .spotlight-evidence{font-size:11px;color:#809086}
+#reportMain .spotlight-pending{background:#f7f8f7;border-color:#e3e8e4}
+#reportMain .spotlight-pending .spotlight-score{font-size:12px;color:#6e7c73}
+#reportMain .chapter-dual{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(305px,1fr);gap:0;border-top:1px solid #e7ede9;align-items:stretch}
+#reportMain .chapter-relation-pane{min-width:0;padding:13px 20px 16px 24px}
+#reportMain .chapter-tree-pane{min-width:0;border-left:1px solid #e5ece7;background:#fbfdfb;padding:13px 18px 20px;display:flex;flex-direction:column}
+#reportMain .chapter-tree-pane .chapter-pane-heading{order:0}
+#reportMain .chapter-tree-pane .knowledge-tree{order:1}
+#reportMain .chapter-tree-pane .chapter-point-detail{order:2}
+#reportMain .chapter-tree-pane.has-selection .chapter-point-detail{order:1;margin-top:0;margin-bottom:12px}
+#reportMain .chapter-tree-pane.has-selection .knowledge-tree{order:2}
+#reportMain .chapter-pane-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;margin-bottom:8px}
+#reportMain .chapter-pane-heading h3{font-size:17px;color:#294534;margin:4px 0 3px;line-height:1.3}
+#reportMain .chapter-graph-count{font-size:12px;border-radius:999px;background:#eaf6ee;color:#337d55;padding:5px 10px;white-space:nowrap}
+#reportMain .chapter-relation-pane .graph-window{min-height:350px;background:radial-gradient(circle at 52% 42%,#f8fcf9,#fff 74%);border:1px solid #dce9df;border-radius:11px}
+#reportMain .chapter-relation-pane .graph-track{display:flex;align-items:center;min-height:348px}
+#reportMain .chapter-relation-pane .graph-legend{padding:10px 0 0;margin:0;font-size:11px;gap:6px 10px}
+#reportMain .chapter-relation-pane .graph-legend .graph-gem{width:10px;height:10px;border-radius:3px;clip-path:none}
+#reportMain .chapter-relation-pane .network-module-label{font-size:12px;color:#6e8b79;pointer-events:none}
+#reportMain .chapter-result-node,#reportMain .chapter-result-node.in-scope,#reportMain .chapter-result-node.unknown,#reportMain .chapter-result-node.is-leaf-focus,#reportMain .chapter-result-node.related:not(.is-leaf-focus){width:156px;height:72px;min-height:72px;transform:translate(-50%,-50%);flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:9px 10px;border:1px solid #d9e6dc;border-left:4px solid var(--node-color);border-radius:10px;background:#fff;box-shadow:0 3px 10px #31513d12;text-align:left;color:#304b38}
+#reportMain .chapter-result-node .gem-wrap{width:23px;height:23px;flex:0 0 23px}
+#reportMain .chapter-result-node .knowledge-gem{width:21px;height:21px}
+#reportMain .chapter-result-node .node-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:3px}
+#reportMain .chapter-result-node .orbit-name{font-size:13px;font-weight:700;line-height:1.25;max-width:110px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#reportMain .chapter-result-node .node-result{font-size:11px;color:#617669;white-space:nowrap}
+#reportMain .chapter-result-node.attention{box-shadow:0 0 0 2px #e9bd733b,0 4px 12px #31513d13}
+#reportMain .chapter-result-node.attention:after{content:'关注';position:absolute;right:5px;top:-10px;background:#ab7042;color:#fff;font-size:9px;line-height:1;padding:4px 5px;border-radius:4px}
+#reportMain .chapter-result-node.is-leaf-focus{border-color:#31946b;box-shadow:0 0 0 3px #54bd8b55,0 5px 14px #285a3b20;z-index:5}
+#reportMain .chapter-result-node.related:not(.is-leaf-focus){box-shadow:0 0 0 2px #8eb4d05a,0 3px 10px #31513d12}
+#reportMain .chapter-result-node.module-muted{opacity:.33}
+#reportMain .network-link.module-muted{opacity:.18!important}
+#reportMain .chapter-result-node:hover{transform:translate(-50%,-50%) translateY(-2px)}
+#reportMain .chapter-result-node:focus-visible{outline:2px solid #267e56;outline-offset:3px}
+#reportMain .chapter-result-node:focus-visible .gem-wrap{outline:0}
+#reportMain .knowledge-tree{border:1px solid #e2eae4;background:#fff;border-radius:10px;padding:11px 9px;max-height:404px;overflow:auto;scrollbar-width:thin}
+#reportMain .tree-scope-note{font-size:10px;color:#9aa99d;padding:1px 8px 7px}
+#reportMain .knowledge-root{font-size:12px;font-weight:700;color:#59806a;padding:6px 8px 8px;letter-spacing:.03em}
+#reportMain .knowledge-module{margin:0 0 8px}
+#reportMain .knowledge-module-button{width:100%;display:flex;align-items:center;gap:7px;text-align:left;border:0;border-radius:7px;background:#f1f7f3;color:#305740;padding:8px 9px;min-height:42px}
+#reportMain .knowledge-module-button:hover,#reportMain .knowledge-module-button.is-highlighted{background:#e1f1e7}
+#reportMain .knowledge-module-button strong{font-size:12px;flex:1;min-width:0}
+#reportMain .knowledge-module-button small{font-size:10px;color:#669376;white-space:nowrap}
+#reportMain .knowledge-module-button .tree-chevron{font-size:15px;transition:transform .15s}
+#reportMain .knowledge-module-button[aria-expanded=true] .tree-chevron{transform:rotate(90deg)}
+#reportMain .knowledge-leaves{padding:5px 1px 2px 14px;border-left:1px solid #dce8df;margin-left:15px}
+#reportMain .knowledge-leaf{width:100%;display:flex;align-items:center;gap:7px;text-align:left;border:0;border-radius:6px;background:transparent;color:#617367;padding:7px 5px;min-height:34px;font-size:12px}
+#reportMain .knowledge-leaf:disabled{color:#b3beb6;cursor:default}
+#reportMain .knowledge-leaf:hover:not(:disabled),#reportMain .knowledge-leaf.is-selected{background:#eaf6ee;color:#246a49}
+#reportMain .knowledge-leaf .tree-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--tree-color)}
+#reportMain .knowledge-leaf .tree-name{flex:1;min-width:0;line-height:1.3}
+#reportMain .knowledge-leaf .tree-value{font-size:10px;white-space:nowrap;color:#6b8071}
+#reportMain .chapter-point-detail{margin-top:14px;border:1px solid #dce9df;border-radius:10px;background:#fff;padding:13px}
+#reportMain .chapter-detail-caption{font-size:11px;font-weight:700;letter-spacing:.08em;color:#42825d;margin-bottom:5px}
+#reportMain .chapter-point-detail .focus-info{background:none;border:0;padding:0;max-height:none;overflow:visible;color:#526b58}
+#reportMain .chapter-point-detail .focus-info h3{font-size:18px}
+#reportMain .chapter-point-detail .focus-info .focus-main-score{font-size:27px}
+#reportMain .chapter-point-detail .focus-stat{border-bottom:1px solid #edf1ee;padding-bottom:7px}
+#reportMain .chapter-detail-empty{font-size:12px;line-height:1.6;color:#92a196;margin:0;padding:10px 0}
+#reportMain .point-student-summary{margin-top:10px;border-top:1px solid #e9eee9;padding-top:10px}
+#reportMain .point-student-summary>summary{font-size:12px;color:#337c54;font-weight:700;cursor:pointer;list-style:none;min-height:28px;display:flex;align-items:center;justify-content:space-between}
+#reportMain .point-student-summary>summary::-webkit-details-marker{display:none}
+#reportMain .point-student-summary>summary:after{content:'展开 ›';font-size:11px;color:#7b9b85}
+#reportMain .point-student-summary[open]>summary:after{content:'收起⌄'}
+#reportMain .point-student-band{margin-top:4px;border:1px solid #ecf0ec;border-radius:6px;background:#fcfdfc}
+#reportMain .point-student-band summary{display:flex;align-items:center;gap:6px;padding:7px 8px;font-size:11px;cursor:pointer;list-style:none;min-height:32px}
+#reportMain .point-student-band summary::-webkit-details-marker{display:none}
+#reportMain .point-student-band summary b{margin-left:auto;font-size:11px}
+#reportMain .point-student-band .student-names{padding:0 8px 8px;font-size:11px;line-height:1.6;color:#718477}
+#reportMain .point-band-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--band-color)}
+#reportMain .chapter-point-jump{border:0;background:transparent;color:#315f44;font-size:14px;font-weight:600;padding:8px 0;text-align:left}
+#reportMain .chapter-point-jump:hover{color:#238355;text-decoration:underline}
+@media(max-width:1000px){#reportMain .chapter-dual{grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr)}#reportMain .chapter-spotlight{grid-template-columns:160px minmax(0,1fr)}#reportMain .chapter-relation-pane{padding:16px 14px}#reportMain .chapter-tree-pane{padding:16px 12px}}
+@media(max-width:760px){#reportMain .chapter-hero{padding:16px;align-items:flex-start;flex-direction:column;gap:8px}#reportMain .chapter-hero-meta{max-width:none;justify-content:flex-start}#reportMain .chapter-spotlight{margin:12px;display:block}#reportMain .spotlight-items{margin-top:10px}#reportMain .chapter-dual{grid-template-columns:1fr}#reportMain .chapter-tree-pane{border-left:0;border-top:1px solid #e5ece7}#reportMain .chapter-relation-pane .graph-window{min-height:330px}#reportMain .chapter-relation-pane .graph-track{min-height:328px}}
 </style></head><body><div class="shell">
 
 <section id="tabletHome" class="tablet-home" aria-label="教师平板首页">
@@ -618,9 +709,9 @@ main > .panel .table-wrap th:nth-child(4){width:19%}
 <section class="panel daily-point-panel"><div class="section-head"><h2>知识点练习详情<span id="dpA01"></span></h2></div><div class="table-wrap"><table class="daily-point-table"><thead><tr><th>知识点名称<span id="dpA02"></span></th><th>当日答题人数<span id="dpA03"></span><button type="button" class="sort daily-sort" data-daily-point-sort="students" aria-label="按当日答题人数排序">▲▼</button></th><th>当日答题正确率<span id="dpA04"></span><button type="button" class="sort daily-sort" data-daily-point-sort="accuracy" aria-label="按当日答题正确率排序">▲▼</button></th></tr></thead><tbody id="dailyPointRows"></tbody></table></div><div class="daily-list-footer"><div class="foot">模拟数据</div><nav class="daily-pagination" id="dailyPointPager" aria-label="知识点练习详情分页"></nav></div></section></main>
 <main id="reportMain" hidden><section class="panel filters"><div class="selectbox scope multi" id="scopeBox"><div class="scope-top"><button id="scopeToggle" class="scope-toggle" type="button" aria-expanded="false" aria-controls="scopeMenu"><span class="scope-text" id="scopeText"></span><span class="scope-arrow">⌄</span></button><span id="a22"></span></div><div class="point-tags" id="pointTags"></div><div id="scopeMenu" class="scope-menu" hidden><div class="menu-heading"><strong>选择章节 / 小节</strong></div><div class="menu-scroll" id="chapterOptions"></div><div class="menu-actions"><small id="draftCount"></small><div><button type="button" class="linkbtn" id="scopeCancel">取消</button><button type="button" class="greenbtn" id="scopeApply">确定</button></div></div></div></div><div class="selectbox small"><select id="classSelect" aria-label="班级"></select><span class="filter-anno" id="a21"></span></div></section>
 <section class="panel report-empty" id="reportEmpty" hidden><div class="empty-symbol" aria-hidden="true">▤</div><h2>暂无报告</h2><p>请选择班级、教材版本及章节后查看同步学报告</p></section>
-<section class="panel map-panel report-result" hidden><div class="section-head graph-heading"><h2>知识图谱</h2><div class="focus-toolbar" id="graphPath" aria-label="知识图谱路径"></div><div class="graph-view-switch" role="group" aria-label="知识图谱展示范围"><button type="button" data-graph-view="chapter" aria-pressed="false">章节树</button><button type="button" data-graph-view="knowledge" aria-pressed="true">知识树</button><span id="a23"></span></div></div><div class="focus-layout" id="graphLayout"><div class="graph-window" id="graphWindow" tabindex="0" aria-label="知识图谱，支持横向滚动或拖动"><div class="graph-track" id="graphTrack"></div></div><aside class="focus-info" id="graphInfo" aria-label="当前图谱焦点详情" hidden></aside></div><div class="graph-legend" id="graphLegend"></div></section>
-<section class="panel report-result" hidden><div class="section-head"><h2>成绩概况</h2><div class="actions"><button type="button" class="greenbtn" id="quickReward" aria-haspopup="dialog">快速奖扣</button><span id="a28"></span><button class="linkbtn" id="detail">查看详情 〉</button></div></div><div class="overview"><div class="overall" id="overall"></div><div class="right-overview"><div class="rings" id="rings"></div><div class="roster" id="roster"></div><div class="pending" id="pending"></div></div></div></section>
-<section class="panel report-result" hidden><div class="section-head"><h2>学习详情</h2><div class="legend" id="legend"></div></div><div class="table-wrap"><table><thead><tr><th>知识点名称<span id="a11"></span></th><th>班级掌握度<span id="a12"></span><button class="sort" id="sort" aria-label="切换班级掌握度排序">▲▼</button></th><th>已评估人数<span id="a15"></span></th><th>累计练习题次<span id="a16"></span></th></tr></thead><tbody id="pointRows"></tbody></table></div><div class="foot">数据更新时间：2026-12-22 凌晨（模拟）<span id="a18"></span></div></section>
+<section class="panel map-panel report-result chapter-redesign" hidden><div class="chapter-hero"><div><span class="chapter-eyebrow">教材章节学情</span><h2>知识点掌握结果</h2><p>先看本次范围内的知识点，再沿学科知识树理解它们的模块归属。</p></div><div class="chapter-hero-meta" id="chapterScopeMeta"></div></div><div class="chapter-spotlight" id="chapterSpotlight"></div><div class="chapter-dual" id="graphLayout"><div class="chapter-relation-pane"><div class="chapter-pane-heading"><div><span class="chapter-pane-kicker">01 / 本次教材范围</span><h3>末级知识点与前后置关系 <span id="a23"></span></h3><p>节点显示班级掌握结果，箭头表示知识点的前后置方向。</p></div><span class="chapter-graph-count" id="chapterGraphCount"></span></div><div class="focus-toolbar" id="graphPath" aria-label="知识图谱路径" hidden></div><div class="graph-window" id="graphWindow" tabindex="0" aria-label="所选章节知识点关系图，支持横向滚动或拖动"><div class="graph-track" id="graphTrack"></div></div><div class="graph-legend" id="graphLegend"></div></div><aside class="chapter-tree-pane" aria-label="学段学科知识树"><div class="chapter-pane-heading"><div><span class="chapter-pane-kicker">02 / 学科归属</span><h3>学段学科知识树 <span id="a27"></span></h3><p>展开模块，查看本次教材范围的知识点归属。</p></div></div><div id="knowledgeTree" class="knowledge-tree"></div><div class="chapter-point-detail"><div class="chapter-detail-caption">选中知识点</div><div class="focus-info" id="graphInfo" aria-label="当前知识点结果依据及学生分布"></div></div></aside></div></section>
+<section class="panel report-result" hidden><div class="section-head"><h2>班级学生概况</h2><div class="actions"><button type="button" class="greenbtn" id="quickReward" aria-haspopup="dialog">快速奖扣</button><span id="a28"></span><button class="linkbtn" id="detail">查看学生详情 〉</button></div></div><div class="overview"><div class="overall" id="overall"></div><div class="right-overview"><div class="rings" id="rings"></div><div class="roster" id="roster"></div><div class="pending" id="pending"></div></div></div></section>
+<section class="panel report-result" hidden><div class="section-head"><h2>知识点结果明细</h2><div class="legend" id="legend"></div></div><div class="table-wrap"><table><thead><tr><th>知识点名称<span id="a11"></span></th><th>班级掌握度<span id="a12"></span><button class="sort" id="sort" aria-label="切换班级掌握度排序">▲▼</button></th><th>已评估人数<span id="a15"></span></th><th>累计练习题次<span id="a16"></span></th></tr></thead><tbody id="pointRows"></tbody></table></div><div class="foot">数据更新时间：2026-12-22 凌晨（模拟）<span id="a18"></span></div></section>
 </main><section id="studentDetailsPage" class="student-details-page" hidden>
 <header class="top student-details-top"><div class="status"><span>▣</span><span>◉ ▰ 10:50</span></div><div class="student-details-nav"><button type="button" id="studentDetailsBack">❮ 返回</button><button type="button" id="studentDetailsClose">关闭</button></div><h1 id="studentDetailsTitle"></h1></header>
 <main class="student-details-main"><section class="panel student-details-table-panel"><div class="student-details-heading"><div class="student-details-heading-title"><h2>学生知识点掌握度详情</h2><span id="a29"></span></div><div class="student-details-range"><span class="student-range-label">章节范围</span><details class="student-range-details" id="studentRangeDetails"><summary aria-label="查看已选章节范围"><span id="studentDetailsScope"></span><span class="student-range-chevron" aria-hidden="true">⌄</span></summary><div class="student-range-popup"><div class="student-range-popup-head"><strong>已选范围</strong><button type="button" id="studentRangeClose" aria-label="关闭章节范围">×</button></div><div id="studentRangeList" class="student-range-list"></div></div></details></div></div><div class="table-wrap student-details-table-wrap"><table class="student-details-table"><thead><tr><th>姓名<span id="a31"></span></th><th>已评估知识点<span id="a32"></span></th><th>整体掌握等级<span id="a33"></span></th><th>精通<span id="a34"></span></th><th>熟练掌握<span id="a35"></span></th><th>基本掌握<span id="a36"></span></th><th>初步掌握<span id="a37"></span></th><th>未掌握<span id="a38"></span></th><th>红花累计数量<span id="a39"></span></th><th>操作<span id="a40"></span><span id="a41"></span></th></tr></thead><tbody id="studentDetailsRows"></tbody></table></div></section></main>
@@ -958,12 +1049,13 @@ function render(){
  const ready=Boolean(state.cls&&book&&selectedKeys(state.selected).length);
  $('reportEmpty').hidden=ready;
  document.querySelectorAll('.report-result').forEach(el=>el.hidden=!ready);
- if(!ready){state.report=null;$('pointTags').innerHTML='';$('graphInfo').hidden=true;$('pending').hidden=true;return;}
+ if(!ready){state.report=null;$('pointTags').innerHTML='';$('graphInfo').innerHTML='';$('knowledgeTree').innerHTML='';$('chapterSpotlight').innerHTML='';$('pending').hidden=true;return;}
  const classStudents=students.filter(s=>s.cls===state.cls),keys=selectedKeys(state.selected),r=state.report=calculate(classStudents,keys,attempts),n=r.completed.length,total=r.rows.length;
  renderRewardButton();
  $('pointTags').innerHTML='<span class="point-chip" style="color:'+levels[0].color+';background:'+levels[0].bg+'">精通 '+r.pointCounts[0]+' 个</span>';
  $('pointTags').insertAdjacentHTML('beforeend',ann('01'));
  $('scopeText').textContent=selectionLabel(state.subject,state.selected);$('scopeText').title=$('scopeText').textContent;
+ renderChapterSpotlight(r,keys);
  renderGraph(r,keys);
  $('overall').innerHTML='<div class="big">'+pct(r.overall)+'</div><div class="muted">整体掌握度 '+ann('02')+'</div><div class="extremes"><div class="metric muted">最高掌握度 <strong>'+pct(r.highest)+'</strong>'+ann('03')+'</div><div class="metric muted">最低掌握度 <strong>'+pct(r.lowest)+'</strong>'+ann('04')+'</div></div><div class="coverage">已评估人数 <strong>'+n+'/'+total+'人</strong>'+ann('05')+'</div>';
  $('rings').innerHTML=levels.map((l,i)=>{
@@ -978,10 +1070,25 @@ function render(){
  ['11','12','15','16','18','19','21','22','23','28'].forEach(id=>$('a'+id).innerHTML=ann(id));
  let sorted=[...r.points];if(state.sort)sorted.sort((a,b)=>a.value===null?b.value===null?0:1:b.value===null?-1:state.sort*(a.value-b.value));
  $('sort').textContent=state.sort===1?'▲':state.sort===-1?'▼':'▲▼';
- $('pointRows').innerHTML=sorted.map((p,i)=>'<tr><td>'+points[p.key]+'</td><td>'+pct(p.value)+tag(p)+(i===0?ann('13'):'')+'</td><td>'+p.n+'/'+total+'人</td><td>'+p.count+'</td></tr>').join('');
+ $('pointRows').innerHTML=sorted.map((p,i)=>'<tr><td><button type="button" class="chapter-point-jump" data-point-jump="'+p.key+'">'+points[p.key]+' ↗</button></td><td>'+pct(p.value)+tag(p)+(i===0?ann('13'):'')+'</td><td>'+p.n+'/'+total+'人</td><td>'+p.count+'</td></tr>').join('');
 }
 // Graph UI state is independent from the report's selected curriculum range.
-const graphFocus={mode:'subject',root:null,module:null,leaf:null,expanded:false,signature:'',view:'knowledge'};
+const graphFocus={mode:'subject',root:null,module:null,leaf:null,expanded:false,signature:'',view:'chapter'};
+const knowledgeTreeState={signature:'',expanded:new Set(),highlight:null};
+function chapterPriority(r){
+ const scored=[...r.points].filter(p=>p.value!==null).sort((a,b)=>a.value-b.value||a.key.localeCompare(b.key,'en',{numeric:true}));
+ // Relative low end for the visual prototype only; formal attention criteria are pending.
+ const candidates=scored.filter(p=>p.band>=2&&p.n>=Math.max(1,Math.ceil(r.rows.length/2)));
+ return candidates.slice(0,Math.min(3,Math.max(1,Math.ceil(scored.length/4))));
+}
+function renderChapterSpotlight(r,keys){
+ const priority=chapterPriority(r),total=r.rows.length,pending=r.points.filter(p=>p.n<Math.max(1,Math.ceil(total/2)));
+ $('chapterScopeMeta').innerHTML='<span>'+keys.length+' 个末级知识点</span><span>'+r.points.filter(p=>p.value!==null).length+' 个已有掌握结果</span>';
+ $('chapterGraphCount').textContent=keys.length+' 个知识点';
+ const cards=priority.map(p=>'<button type="button" class="spotlight-point" data-focus-point="'+p.key+'"><span class="spotlight-name">'+points[p.key]+'</span><span class="spotlight-score">'+pct(p.value)+' · '+levels[p.band].name+'</span><span class="spotlight-evidence">已评估 '+p.n+'/'+total+' 人 · 定位节点 ↗</span></button>').join('');
+ const pendingCard=pending.length?'<button type="button" class="spotlight-point spotlight-pending" data-focus-point="'+pending[0].key+'"><span class="spotlight-name">'+(total?pending.length+' 个知识点评估覆盖较少':'当前班级暂无学生')+'</span><span class="spotlight-score">'+(total?'与低掌握结果分开看':'暂无知识点掌握结果')+'</span><span class="spotlight-evidence">定位 '+points[pending[0].key]+' ↗</span></button>':'';
+ $('chapterSpotlight').innerHTML='<div class="spotlight-intro"><small>本次范围 · 结果先行</small><strong>先看需要关注的点</strong><p>原型按评估覆盖和掌握度提示；正式规则待确认。</p></div><div class="spotlight-items">'+(cards||'<span class="spotlight-evidence">当前范围暂无需突出展示的知识点</span>')+pendingCard+'</div>';
+}
 // Demonstration relationships only: prerequisite -> subsequent point.
 const demoRelations={
  math:[['m1','m2'],['m2','m3'],['m3','m4'],['m3','m9'],['m6','m9'],['m4','m7'],['m3','m7'],['m7','m8'],['m4','m8'],['m7','m13'],['m8','m13'],['m7','m10'],['m5','m11'],['m10','m11'],['m10','m12'],['m13','m19'],['m14','m15'],['m14','m16'],['m16','m17'],['m17','m19'],['m18','m19']],
@@ -1018,6 +1125,8 @@ function graphNav(kind,id){
  else if(kind==='leaf'){
    if(!keys.includes(id))return;
    const m=moduleOf(id);if(!m)return;
+   knowledgeTreeState.highlight=null;
+   knowledgeTreeState.expanded.add(m.id);
    // Selecting a visible leaf does not change the current module grouping.
    if(!visibleGraphModules(keys).some(x=>x.id===m.id)){graphFocus.mode='module';graphFocus.root=m.root;graphFocus.module=m.id;graphFocus.expanded=true;}
    graphFocus.leaf=graphFocus.leaf===id?null:id;
@@ -1028,10 +1137,12 @@ function gemIcon(){
  return '<svg class="knowledge-gem" viewBox="0 0 40 40" aria-hidden="true"><polygon points="12,2 28,2 38,12 38,28 28,38 12,38 2,28 2,12" fill="var(--node-color)"/><polygon points="12,2 28,2 24,9 14,10 2,12" fill="#fff" opacity=".45"/><polygon points="2,12 14,10 10,20 2,28" fill="#fff" opacity=".25"/><polygon points="28,2 38,12 31,19 24,9" fill="#fff" opacity=".16"/><polygon points="38,12 38,28 28,38 29,27 31,19" fill="#000" opacity=".15"/><polygon points="2,28 10,20 16,30 12,38" fill="#000" opacity=".10"/><polygon points="12,38 16,30 29,27 28,38" fill="#000" opacity=".22"/><polygon points="14,10 24,9 31,19 29,27 16,30 10,20" fill="#fff" opacity=".13"/><path d="M10 12 L28 21 M12 21 L29 29" stroke="#fff" stroke-width="4.1" stroke-linecap="round" opacity=".80"/><path d="M12 3 H27 M3 13 V26" stroke="#fff" opacity=".32" stroke-width="1.2" fill="none"/></svg>';
 }
 function graphNode(id,label,x,y,options={}){
- const {active=true,band=null,focused=false,related=false}=options;
- const cls=['network-node',active?'in-scope':'out-scope',active&&band===null?'unknown':'',focused?'is-leaf-focus':'',active&&related?'related':''].filter(Boolean).join(' ');
+ const {active=true,band=null,focused=false,related=false,showResult=false,score=null,status='',moduleId='',attention=false}=options;
+ const cls=['network-node',active?'in-scope':'out-scope',active&&band===null?'unknown':'',focused?'is-leaf-focus':'',active&&related?'related':'',showResult?'chapter-result-node':'',attention?'attention':''].filter(Boolean).join(' ');
  const color=active&&band!==null?levels[band].color:'#c7ceca';
- return '<button type="button" class="'+cls+'" data-graph-kind="leaf" data-graph-id="'+id+'" style="left:'+x+'px;top:'+y+'px;--node-color:'+color+'" aria-pressed="'+focused+'" '+(active?'':'disabled aria-disabled="true"')+'><span class="gem-wrap" aria-hidden="true">'+gemIcon()+'</span><span class="orbit-name">'+label+'</span></button>';
+ const outcome=band!==null?pct(score)+' · '+levels[band].name:status==='pending'?'待评估':'未练习';
+ const copy=showResult?'<span class="node-copy"><span class="orbit-name">'+label+'</span><span class="node-result">'+outcome+'</span></span>':'<span class="orbit-name">'+label+'</span>';
+ return '<button type="button" class="'+cls+'" data-graph-kind="leaf" data-graph-id="'+id+'" data-module-id="'+moduleId+'" style="left:'+x+'px;top:'+y+'px;--node-color:'+color+'" aria-label="'+label+(showResult?'，'+outcome:'')+'" aria-pressed="'+focused+'" '+(active?'':'disabled aria-disabled="true"')+'><span class="gem-wrap" aria-hidden="true">'+gemIcon()+'</span>'+copy+'</button>';
 }
 function networkOrder(ids,relations,selected){
  // Stable topological order for the illustrative prerequisite DAG.
@@ -1048,12 +1159,12 @@ function networkEdge(a,b,kind,lane,markerPrefix='network'){
  const side=b.x>=a.x?1:-1;
  let d;
  if(a.region===b.region&&a.row===b.row&&Math.abs(a.col-b.col)===1){
-   const sx=a.x+side*16,ex=b.x-side*19,mid=(sx+ex)/2;
+   const sx=a.x+side*(a.half||16),ex=b.x-side*(b.half||19),mid=(sx+ex)/2;
    d='M'+sx+' '+a.y+' Q'+mid+' '+(a.y+((lane%3)-1)*14)+' '+ex+' '+b.y;
  }else{
    const shift=(lane%5-2)*3,sy=a.y-32+shift,ty=b.y-32+shift;
    const out=a.x+side*a.cell/2,into=b.x-side*b.cell/2;
-   const sx=a.x+side*16,ex=b.x-side*19;
+   const sx=a.x+side*(a.half||16),ex=b.x-side*(b.half||19);
    const route=[[sx,a.y],[out,a.y],[out,sy],[into,sy],[into,ty],[into,b.y],[ex,b.y]];
    const p=route.filter((x,i)=>i===0||x[0]!==route[i-1][0]||x[1]!==route[i-1][1]);
    d='M'+p[0].join(' ');
@@ -1065,13 +1176,13 @@ function networkEdge(a,b,kind,lane,markerPrefix='network'){
    }
    d+=' L'+p[p.length-1].join(' ');
  }
- return '<path d="'+d+'" stroke="'+col+'" stroke-width="'+weight+'" opacity="'+opacity+'" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#'+markerPrefix+'-'+kind+')"/>';
+ return '<path class="network-link" data-source-module="'+a.region+'" data-target-module="'+b.region+'" d="'+d+'" stroke="'+col+'" stroke-width="'+weight+'" opacity="'+opacity+'" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#'+markerPrefix+'-'+kind+')"/>';
 }
 function makeNetworkCanvas(r,keys,options={}){
  const focusState=options.focusState||graphFocus,markerPrefix=options.markerPrefix||'network';
  const selected=new Set(keys),report=new Map(r.points.map(p=>[p.key,p])),relations=demoRelations[state.subject]||[],focus=focusState.leaf;
  const ms=visibleGraphModules(keys,focusState),single=focusState.mode==='module',available=Math.max(420,$(options.windowId||'graphWindow').clientWidth-2);
- const gap=24,pad=14,cell=166,rowH=94,head=single?12:49;
+ const gap=24,pad=14,cell=options.showResults?190:166,rowH=options.showResults?118:94,head=single?12:49;
  const specs=ms.map(m=>{
    const source=moduleKeys(m),visible=focusState.view==='chapter'?source.filter(k=>selected.has(k)):source;
    const ids=networkOrder(visible,relations,selected);
@@ -1092,8 +1203,8 @@ function makeNetworkCanvas(r,keys,options={}){
    }
    ids.forEach((k,j)=>{
      const row=Math.floor(j/cols),col=j%cols,x=left+10+cell*(col+.5),y=head+33+row*rowH;
-     const p=report.get(k);positions.set(k,{x,y,row,col,cell,region:m.id,left,right});
-     buttons+=graphNode(k,points[k],x,y,{active:selected.has(k),band:p?.band??null,focused:focus===k,related:related.has(k)});
+     const p=report.get(k);positions.set(k,{x,y,row,col,cell,half:options.showResults?78:16,region:m.id,left,right});
+     buttons+=graphNode(k,points[k],x,y,{active:selected.has(k),band:p?.band??null,score:p?.value??null,status:p?.status??'',focused:focus===k,related:related.has(k),showResult:options.showResults,moduleId:m.id,attention:options.priorityIds?.has(k)});
    });
    left=right+gap;
  });
@@ -1121,6 +1232,10 @@ function renderGraphInfo(r,keys){
    html='<p class="focus-kicker">当前知识点 '+ann('24')+'</p><h3>'+points[k]+'</h3><p class="focus-parent">'+path+'</p>';
    if(p){
      html+='<div class="focus-main-score">'+pct(p.value)+'</div><div class="focus-status">'+(p.band!==null?levels[p.band].name:p.status==='pending'?'待评估':'未练习')+' · 班级掌握度</div>'+graphStat('已评估人数',p.n+'/'+r.rows.length+'人')+graphStat('累计练习题次',p.count);
+     const bands=levels.map((l,i)=>({name:l.name,color:l.color,students:r.rows.filter(s=>{const v=s.mastery[k];return typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100&&(v>=95?0:v>=80?1:v>=60?2:v>=40?3:4)===i;})}));
+     const unassessed=r.rows.filter(s=>{const v=s.mastery[k];return typeof v!=='number'||!Number.isFinite(v)||v<0||v>100;});
+     const bandRow=b=>'<details class="point-student-band"><summary><i class="point-band-dot" style="--band-color:'+b.color+'"></i><span>'+b.name+'</span><b>'+b.students.length+'人</b></summary><div class="student-names">'+(b.students.length?b.students.map(s=>s.name).join('、'):'暂无学生')+'</div></details>';
+     html+='<details class="point-student-summary"><summary>查看该知识点的学生掌握分布</summary>'+bands.map(bandRow).join('')+bandRow({name:'未形成结果',color:'#aab6ad',students:unassessed})+'</details>';
    }else html+='<div class="focus-scope-off">非所选章节范围</div>';
 
  }else if(graphFocus.mode==='module'&&m){
@@ -1135,16 +1250,36 @@ function renderGraphInfo(r,keys){
  }
  $('graphInfo').innerHTML=html;
 }
+function renderKnowledgeTree(r,keys){
+ const sig=state.subject+':'+state.book+':'+keys.join(','),selected=new Set(keys),report=new Map(r.points.map(p=>[p.key,p])),all=modules[state.subject];
+ if(knowledgeTreeState.signature!==sig){knowledgeTreeState.signature=sig;knowledgeTreeState.expanded=new Set(includedModules(state.subject,keys).map(m=>m.id));knowledgeTreeState.highlight=null;}
+ if(graphFocus.leaf){const m=moduleOf(graphFocus.leaf);if(m)knowledgeTreeState.expanded.add(m.id);}
+ const roots=[...new Set(all.map(m=>m.root))];
+ $('knowledgeTree').innerHTML='<div class="tree-scope-note">'+(state.subject==='math'?'数学':'英语')+' · 原型知识树</div>'+roots.map(root=>'<div class="knowledge-root-group"><div class="knowledge-root">'+root+'</div>'+all.filter(m=>m.root===root).map(m=>{
+   const ids=moduleKeys(m),hit=ids.filter(k=>selected.has(k)),open=knowledgeTreeState.expanded.has(m.id);
+   const leaves=open?'<div class="knowledge-leaves">'+ids.map(k=>{
+     const p=report.get(k),inside=selected.has(k),active=graphFocus.leaf===k,color=inside&&p?.band!==null?levels[p.band].color:'#b9c5bc',value=inside?(p?.value!==null?pct(p?.value):p?.status==='pending'?'待评估':'未练习'):'';
+     return '<button type="button" class="knowledge-leaf'+(active?' is-selected':'')+'" data-tree-leaf="'+k+'" '+(inside?'':'disabled aria-disabled="true"')+' title="'+(inside?'定位知识点':'不在本次教材范围')+'"><i class="tree-dot" style="--tree-color:'+color+'"></i><span class="tree-name">'+points[k]+'</span><span class="tree-value">'+value+'</span></button>';
+   }).join('')+'</div>':'';
+   return '<div class="knowledge-module"><button type="button" class="knowledge-module-button'+(knowledgeTreeState.highlight===m.id?' is-highlighted':'')+'" data-tree-module="'+m.id+'" aria-expanded="'+open+'"><span class="tree-chevron" aria-hidden="true">›</span><strong>'+m.name+'</strong><small>命中 '+hit.length+'/'+ids.length+'</small></button>'+leaves+'</div>';
+ }).join('')+'</div>').join('');
+ syncGraphModuleHighlight();
+}
+function syncGraphModuleHighlight(){
+ const active=knowledgeTreeState.highlight;
+ $('graphWindow').querySelectorAll('.chapter-result-node').forEach(el=>el.classList.toggle('module-muted',Boolean(active&&el.dataset.moduleId!==active)));
+ $('graphWindow').querySelectorAll('.network-link').forEach(el=>el.classList.toggle('module-muted',Boolean(active&&el.dataset.sourceModule!==active&&el.dataset.targetModule!==active)));
+}
 let lastGraphView='';
 function renderGraph(r,keys,navigating=false){
  const sig=state.subject+':'+state.book+':'+keys.join(',');
  if(graphFocus.signature!==sig){graphReset(keys);graphFocus.signature=sig;}
  const hasLeaf=Boolean(graphFocus.leaf&&keys.includes(graphFocus.leaf));
  const view=[sig,graphFocus.view,graphFocus.mode,graphFocus.root,graphFocus.module,graphFocus.expanded,hasLeaf].join('|'),win=$('graphWindow'),prev=win.scrollLeft;
- $('graphInfo').hidden=!hasLeaf;
- $('graphLayout').classList.toggle('has-leaf-detail',hasLeaf);
- const canvas=makeNetworkCanvas(r,keys);
+ document.querySelector('.chapter-tree-pane').classList.toggle('has-selection',hasLeaf);
+ const canvas=makeNetworkCanvas(r,keys,{showResults:true,priorityIds:new Set(chapterPriority(r).map(p=>p.key))});
  $('graphTrack').innerHTML=canvas.html;
+ $('chapterGraphCount').textContent=keys.length+' 个知识点'+(canvas.width>win.clientWidth?' · 左右拖动':'');
  if(lastGraphView===view){win.scrollLeft=prev;}else{
    const target=graphFocus.leaf&&canvas.positions.get(graphFocus.leaf);
    win.scrollLeft=target?Math.max(0,target.x-win.clientWidth/2):0;
@@ -1164,7 +1299,9 @@ function renderGraph(r,keys,navigating=false){
  $('graphPath').hidden=graphFocus.view==='chapter';
  document.querySelectorAll('[data-graph-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.graphView===graphFocus.view)));
  $('graphLegend').innerHTML=levels.map(l=>'<span class="legend-item"><i class="graph-gem" style="--gem:'+l.color+'"></i>'+l.name+'</span>').join('')+'<span class="legend-item"><i class="selected-gray"><i class="graph-gem" style="--gem:#b9c0bd"></i></i>未评估</span>';
- if(hasLeaf)renderGraphInfo(r,keys);else $('graphInfo').innerHTML='';
+ $('a27').innerHTML=ann('27');
+ if(hasLeaf)renderGraphInfo(r,keys);else $('graphInfo').innerHTML='<p class="chapter-detail-empty">点击左侧知识点，查看掌握结果的依据、学生分布和所属模块。</p>';
+ renderKnowledgeTree(r,keys);
 }
 function renderScopeMenu(){
  $('chapterOptions').innerHTML=currentChapters().map((ch,i)=>{
@@ -1387,18 +1524,17 @@ function explain(id){
  ['统计范围','汇总当前所选章节或小节绑定的末级知识点，按知识点ID去重，具体同字段11。'],
  ['数据来源','配置后台当前所选已发布教材版本的教材体系知识树及末级知识点绑定关系。']
  ]},
- '23':{title:'章节树 / 知识树切换',sections:[
- ['默认展示','默认展示知识树。'],
- ['章节树','仅展示当前所选章节或小节绑定的末级知识点及相互连接。\n隐藏标题后的知识模块路径。'],
- ['知识树','定位所选知识点最近的共同上级模块，显示上级路径（详见字段27）。\n单模块：直接展示该模块下全部末级知识点。\n多模块：在同一图谱内分区展示相关模块及其末级知识点，上级模块不显示掌握度。'],
- ['节点与连接线','所选章节内：知识点按掌握等级着色；未评估使用灰色宝石及绿色描边。\n章节外：节点及相关连接线弱化，节点不可点击；两端均为章节外的关系默认不展示。\n连接线：箭头表示前后置方向，不按前置、后置区分颜色。'],
- ['操作说明','点击切换按钮改变图谱展示范围。\n知识树支持通过上级路径及模块名称切换层级。\n切换模式时清除节点选中状态、收起侧边栏，不改变教材、章节、班级及报告统计范围。'],
- ['数据来源','配置后台教材体系知识树、通用知识树、末级知识点绑定及前后置关系；班级知识点掌握度及等级（字段12、13）。']
+ '23':{title:'教材知识点结果与前后置关系',sections:[
+ ['显示说明','左侧仅呈现当前教材章节或小节范围绑定的去重末级知识点。每个节点直接显示班级掌握度与等级；无有效结果时显示待评估或未练习。'],
+ ['连线说明','箭头表示知识点的前后置方向。仅展示当前范围内两端知识点均存在的连线；模块归属由右侧学科知识树表达，不与前后置连线混淆。'],
+ ['关注提示','原型仅演示基于已有等级、已评估人数和本范围相对低位的突出显示。正式关注规则待产品确认，覆盖不足的知识点应单独提示，不据此判定薄弱。'],
+ ['操作说明','点击节点查看结果依据和学生掌握分布，右侧知识树同步定位其所属模块；再次点击收起。教材、章节或班级切换后重新计算。'],
+ ['数据来源','配置后台教材章节与末级知识点绑定、知识点前后置关系、学生端知识点掌握结果。']
  ]},
- '24':{title:'知识点详情侧边栏',sections:[
- ['显示说明','默认隐藏侧边栏，图谱全宽展示。选中所选章节内的末级知识点后，显示该知识点名称、所属知识模块路径、班级掌握度、掌握等级、已评估人数和累计练习题次。无有效掌握度显示—，不赋予掌握等级；已评估人数显示人数/班级总人数。不重复展示直接前置或后置知识点。'],
+ '24':{title:'知识点结果依据与学生分布',sections:[
+ ['显示说明','选中所选范围内末级知识点后，右侧先展示该知识点名称、所属知识模块路径、班级掌握度、掌握等级、已评估人数和累计练习题次；可继续展开该知识点下各掌握等级的学生人数和名单。无有效掌握度显示—，不赋予掌握等级。'],
  ['字段口径','班级掌握度同字段12，掌握等级同字段13，已评估人数同字段15，累计练习题次同字段16。'],
- ['操作说明','点击知识点展开侧边栏；切换知识点时同步更新；再次点击同一知识点收起侧边栏。切换章节、模块或图谱模式时清除选中状态；章节外灰色知识点不可点击。'],
+ ['操作说明','点击左侧节点或右侧知识树中的本次范围知识点进行定位；切换知识点时同步更新结果与学生分布，再次点击同一节点收起结果。范围外知识点不可点击。'],
  ['数据来源','通用知识树中的知识点名称及上级路径；当前报告对应知识点的统计结果。']
  ]},
  '25':{title:'尚未形成整体评估结果人数',sections:[
@@ -1414,11 +1550,11 @@ function explain(id){
  ['操作说明','点击关闭收起弹窗，不改变原筛选项及报告数据。'],
  ['数据来源','当前班级学生名单、当前所选范围末级知识点、学生最新知识点掌握度、个人整体掌握度及等级（字段09、10）。']
  ]},
- '27':{title:'知识模块层级路径',sections:[
- ['显示条件','仅在知识树模式且已形成当前报告范围时显示，位于知识图谱标题后方；章节树模式隐藏。'],
- ['显示说明','根据当前所选章节绑定的去重末级知识点，在通用知识树中定位最近的共同上级知识模块，并按从上级到下级的顺序显示路径。\n同一模块：例如均归属有理数，显示数与代数 ＞ 有理数，图谱展示有理数下全部末级知识点。\n不同同级模块：例如分别归属有理数、整式，显示共同上级数与代数，图谱内分区显示有理数及整式。\n跨知识领域：提升至共同学科层级，展示相关领域及模块。模块名称不代表掌握等级，不展示掌握度。'],
- ['操作说明','点击上级路径按钮扩大展示层级；点击图谱中的模块名称进入对应模块，路径随之更新。恢复所选范围时回到当前章节对应的初始层级。\n层级切换清除末级知识点选中状态并关闭侧边栏，但不改变所选章节或统计范围；章节内知识点保持着色，章节外知识点置灰且不可点击。'],
- ['数据来源','配置后台通用知识树的父子层级关系、教材体系知识树与末级知识点绑定关系。']
+ '27':{title:'学段学科知识树及教材映射',sections:[
+ ['显示说明','右侧按知识领域、知识模块、末级知识点展示学科知识树；自动展开本次教材范围命中的模块，范围内知识点高亮，范围外知识点仅作结构背景。当前原型仅含部分演示树数据，正式系统需接入完整配置。'],
+ ['模块说明','模块上的“命中 X/Y”表示当前教材范围命中的末级知识点数量 / 该模块下的末级知识点数量。模块仅表示归属，不直接赋予整体掌握度；不能用局部命中点推断整个模块的掌握情况。'],
+ ['操作说明','点击模块展开或折叠并突出左图中属于该模块的范围内知识点；点击范围内末级知识点，左图与结果依据同步定位。范围外知识点不可点击，不改变当前教材统计范围。'],
+ ['数据来源','配置后台学科知识树、教材章节与末级知识点绑定关系，以及当前班级的知识点掌握结果。']
  ]},
  '28':{title:'快速奖扣',sections:[
  ['显示条件','同时满足以下条件才显示奖扣入口：\n① 当前所选范围为单个完整章节或单个小节。\n② 当前班级学生总人数大于0。\n③ 当前班级全部学生均已形成当前所选范围内的个人整体评估结果，即字段05已评估人数等于班级学生总人数。\n多个章节、多个部分小节或章节与其他小节混合选择时，不显示入口；未达到全员评估条件时，也不显示入口。'],
@@ -1806,7 +1942,20 @@ function stopDrag(){if(dragging?.moved){blockGraphClick=true;setTimeout(()=>bloc
 graphWindow.addEventListener('pointerup',stopDrag);graphWindow.addEventListener('pointercancel',stopDrag);graphWindow.addEventListener('lostpointercapture',stopDrag);
 graphWindow.addEventListener('pointerleave',()=>{if(dragging&&!dragging.moved)stopDrag();});
 graphWindow.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){graphWindow.scrollBy({left:e.key==='ArrowLeft'?-180:180});e.preventDefault();}});
-document.querySelector('.map-panel').addEventListener('click',e=>{const toggle=e.target.closest('[data-graph-view]');if(toggle){if(toggle.dataset.graphView!==graphFocus.view){graphFocus.view=toggle.dataset.graphView;graphReset();renderGraph(state.report,selectedKeys(state.selected),true);}return;}const b=e.target.closest('[data-graph-kind]');if(!b||b.disabled||blockGraphClick)return;graphNav(b.dataset.graphKind,b.dataset.graphId);});
+document.querySelector('.map-panel').addEventListener('click',e=>{
+ const focus=e.target.closest('[data-focus-point]');if(focus){graphNav('leaf',focus.dataset.focusPoint);$('graphWindow').scrollIntoView({behavior:'smooth',block:'center'});return;}
+ const treeLeaf=e.target.closest('[data-tree-leaf]');if(treeLeaf&&!treeLeaf.disabled){graphNav('leaf',treeLeaf.dataset.treeLeaf);return;}
+ const treeModule=e.target.closest('[data-tree-module]');if(treeModule){
+   const id=treeModule.dataset.treeModule,selectedModule=graphFocus.leaf?moduleOf(graphFocus.leaf)?.id:null;
+   if(!knowledgeTreeState.expanded.has(id)){knowledgeTreeState.expanded.add(id);knowledgeTreeState.highlight=id;}
+   else if(knowledgeTreeState.highlight===id&&selectedModule!==id){knowledgeTreeState.expanded.delete(id);knowledgeTreeState.highlight=null;}
+   else knowledgeTreeState.highlight=id;
+   renderKnowledgeTree(state.report,selectedKeys(state.selected));return;
+ }
+ const toggle=e.target.closest('[data-graph-view]');if(toggle){if(toggle.dataset.graphView!==graphFocus.view){graphFocus.view=toggle.dataset.graphView;graphReset();renderGraph(state.report,selectedKeys(state.selected),true);}return;}
+ const b=e.target.closest('[data-graph-kind]');if(!b||b.disabled||blockGraphClick)return;graphNav(b.dataset.graphKind,b.dataset.graphId);
+});
+$('pointRows').addEventListener('click',e=>{const b=e.target.closest('[data-point-jump]');if(!b)return;graphNav('leaf',b.dataset.pointJump);$('graphWindow').scrollIntoView({behavior:'smooth',block:'center'});});
 $('classSelect').addEventListener('change',e=>{state.cls=e.target.value;saveFilterPreferences();render();});$('sort').addEventListener('click',()=>{state.sort=state.sort===1?-1:1;render();});$('detail').addEventListener('click',openStudentDetails);$('closeDetails').addEventListener('click',()=>{closePop();$('details').close();});$('details').addEventListener('close',()=>{closePop();document.body.appendChild(pop);});window.addEventListener('resize',placePop);window.addEventListener('scroll',placePop,true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.anchor){const a=state.anchor;closePop();a.focus();}});restoreFilterPreferences();render();
 
 /* Integrated daily report addon. Local demo awards, not a live reward service. */
